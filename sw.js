@@ -1,6 +1,6 @@
 // Keeps the wiki usable without internet: the list, and the pages of the releases in your collection.
 const VERSION = 'dw-v1', IMAGES = 'dw-img1', BASE = new URL('./', self.location).href;
-const SHELL = ['', 'css/style.css', 'css/page.css', 'js/site.js', 'js/search.js', 'js/app.js', 'js/car.js', 'data/minigt.json', 'data/tarmac.json', 'data/poprace.json', 'data/almostreal.json', 'manifest.webmanifest', 'img/icons/icon.svg', 'img/icons/icon-192.png'].map(p => BASE + p);
+const SHELL = ['', 'css/style.css', 'css/page.css', 'js/site.js', 'js/search.js', 'js/app.js', 'js/car.js', 'js/counts.js', 'data/order.json', 'data/minigt.json', 'data/tarmac.json', 'data/poprace.json', 'data/almostreal.json', 'manifest.webmanifest', 'img/icons/icon.svg', 'img/icons/icon-192.png'].map(p => BASE + p);
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
