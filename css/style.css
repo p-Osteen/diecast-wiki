@@ -391,7 +391,7 @@ button.prog-row:active{background:var(--panel-2)}
   .tabs :is(button,a){padding:6px 9px;font-size:14px;gap:4px}
   .theme-btn{margin-left:var(--s2)}
 }
-@media (min-width:721px) and (max-width:900px){.tabs .tcount,.tabs .wide{display:none}}
+@media (min-width:721px) and (max-width:900px){.tabs .tcount,.tabs .wide{display:none}.tabs .cap{text-transform:capitalize}}
 @media (max-width:720px){
   .ranges{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:var(--s3) calc(-1*var(--s4)) 0;padding:0 var(--s4)}
   .range{height:44px;flex:none}
