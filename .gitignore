@@ -1,40 +1,9 @@
-# Byte-compiled / optimized / DLL files
+# Downloaded pages and working files (tools/collect/seed.zip holds what is needed to start without them)
+/cache/
 __pycache__/
-*.py[cod]
-*$py.class
-
-# Environment / Secrets (NEVER commit your token)
-.env
-
-# Environments
+*.pyc
+.pytest_cache/
 .venv/
-venv/
-ENV/
-env/
-
-# Databases (SQLite binary, not needed in Git)
-database/products.db
-
-# Local image cache (images stored as URLs, not downloaded)
-images/
-
-# Output exports, HTML caching and log files
-exports/*
-cache/*
-logs/*
-
-# Audit reports (generated locally)
-reports/
-
-# IDE settings
+.env
 .vscode/
 .idea/
-.gemini/
-scratch_*
-raw_*
-test_image.jpg
-
-/reference_htmls/
-
-# SQLite side files
-database/products.db-*

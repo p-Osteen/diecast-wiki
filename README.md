@@ -1,139 +1,46 @@
-# MINI GT 1:64 Scale Catalog CLI Panel & Dashboard
+# Diecast Wiki
 
-A professional-grade, concurrent Python-based cataloging system designed to crawl, maintain, deduplicate, and host a comprehensive catalog of MINI GT 1:64 scale product releases. The system compiles data from multiple sources (Official website, MyMiniGT, and Fandom Wiki) into a local SQLite database, resolves LHD/RHD duplicates by source priority, and automatically builds/deploys a premium, responsive static dashboard to GitHub Pages.
+An unofficial database of **MINI GT**, **Tarmac Works**, **Pop Race** and **Almost Real / AR Box** releases:
+https://p-osteen.github.io/diecast-wiki/
 
----
+Every release is compared across independent sources (makers, collectors' catalogues, fan wikis, distributors, news and shops).
+Its page notes what is not confirmed yet and where release dates differ. The sources per brand are listed in [tools/SOURCES.md](tools/SOURCES.md).
 
-## Key Features
+## What is in it
 
-1. **High-Performance BeautifulSoup Crawler**:
-   * Scrapes concurrently from three sources: the Official site, MyMiniGT, and Fandom Wiki.
-   * Utilizes local raw HTML caching in `cache/html/` to enable near-instantaneous incremental scrapes.
-   * Saves only valid 1:64 scale diecast models.
-   * Excludes accessories, container boxes, and figurines (purging A-prefix item codes).
-   * Fully supports scrape resumption via state tracking in `cache/crawler_state.json`.
+| Brand | Sorted by | Kinds of release |
+| --- | --- | --- |
+| MINI GT | Regular releases, limited and special editions, exclusives, event, dinner, gift and charity cars, OEM models, Kaido House, James Bond 007, BBR × MINI GT, Qube Carz, sets, custom builds | Regular, limited, special, exclusive, event, dinner, gift (not for sale), charity, OEM and dealer, custom |
+| Tarmac Works | HOBBY64, HOBBY64+, GLOBAL64, ROAD64, COLLAB64, TRUCKS64, HOBBY43 | Regular, special, exclusive, event model, dinner car, members only |
+| Pop Race | Regular releases, limited and special editions, exclusives, event and dinner cars, Enigma, Dark Chrome, TS Exclusives, convention series | Regular, limited, special, exclusive, event, dinner |
+| Almost Real | AR Box 1:64, Kaizo 1:64, Almost Real 1:43, Almost Real 1:18 | Regular, limited, exclusive, event |
 
-   * Listing pages, sitemaps and wiki tables are always fetched live, because that is where new releases appear. Only single-product pages come from the cache (refreshed after 30 days).
+Joint releases (Tarmac Works × MINI GT, BBR × Almost Real, Schuco, Minichamps …) appear under both brands and in the Collaboration filter.
 
-   Sources per brand, best first:
+## Updating
 
-   | Brand | Sources |
-   | --- | --- |
-   | MINI GT / Kaido House | Official site, MyMiniGT, Fandom wiki, retailers, kaidohouse.com |
-   | Pop Race | Fandom wiki, DiecastSociety, retailers |
-   | Tarmac Works | Official shop, Fandom wiki, retailers |
-   | INNO64 | Official shop (WooCommerce Store API), Fandom wiki, retailers |
-   | Trends Hobby | [Trends Hobby Wiki](https://p-osteen.github.io/trends-hobby/) only, mirrored as-is |
+    pip install -r requirements.txt
+    python tools/update.py
 
-   Retailers (Treasured Models, Downskale, Mobile Garage HK; see `crawler/retailers.py`) only add models that carry the manufacturer's code and never overwrite better sources. Fandom's `/wiki/` pages answer scripts with a bot check, so everything is read through `api.php`.
+Needs Python 3.11+ and Node 20+. It reads the sources, compares them, checks and stores new photos as WebP, and builds the pages.
+It stops by itself when a brand would suddenly lose releases. `.github/workflows/update-catalogue.yml` does the same every Monday.
+**To test on your computer**, double-click `test-local.bat`: it runs the checks and opens the site as it will look on GitHub Pages.
 
-2. **Automated Duplicate Resolution (Cross-Source Merge)**:
-   * Strips trailing LHD/RHD suffix variations (e.g. standardizing `MGT00011R` and `MGT00022L` to their base numbers) to identify duplicate models.
-   * Resolves duplicate entries across crawler sources, keeping exactly one record based on source priority:
-     1. `https://minigt.tsm-models.com/` (Official)
-     2. `https://myminigt.com/` (MyMiniGT)
-     3. `https://minigt.fandom.com/wiki/MINI_GT` (Fandom)
-   * If priorities are identical (e.g., LHD and RHD versions are both from the Official source), the standard suffix-free item number is preferred.
-   * Retains the winner's data exactly as-is, discarding remaining duplicate records without merging image galleries or combining metadata.
+**To correct something by hand**, add it to `data/corrections.json` and run `python tools/update.py --offline`:
 
-3. **Advanced Grouped Series Sorting**:
-   * Sorts the entire database systematically into continuous blocks by series prefix:
-     1. **`MGT` Series**: Standard releases sorted numerically (`MGT00000` to `MGT64044`).
-     2. **`KHMG`/`KH` Series**: Kaido House releases sorted numerically.
-     3. **`OEM` Series**: Normalized automatically to `OEM-YY-NN` for display/sorting and sorted numerically.
-     4. **Remaining Series**: Sorted alphabetically by prefix (e.g. `BL`, `S`, `XX`) and naturally by number.
-     5. **Malformed/Abnormal Items**: Excessively long concatenated strings (e.g. `EUNOSROADSTER...`) are pushed to the very bottom of the catalog, preserving their original names.
+    { "MGT00719": { "name": "Better name", "why": "printed on the box" }, "PR640999": { "hide": true } }
 
-4. **Static Catalog Dashboard (`index.html`, `static/app.js`)**:
-   * Hosted for free on GitHub Pages, no build step.
-   * One tab per brand; opens on MINI GT with the newest releases first.
-   * Search ignores accents, hyphens and spaces inside codes (`gtr` finds GT-R, `t64003re` finds T64-003-RE).
-   * Filters show live counts and only offer values that still give results. The view is kept in the URL.
-   * Detail view with all photos and facts, and a print dialog for everything, the current results or a selection.
-   * Missing values are shown as "-".
-   * Pre-orders are listed first and can be filtered. A model counts as pre-order when a source says so, unless a shop already sells it normally or its release year has passed.
+The key is the last part of the page's address. Any field can be set: `name`, `make`, `model`, `range`, `type`, `status`, `date` (`2026-06`), `exclusive`, `limited`, `with`.
+`why` is for you: it isn't shown on the site. Pages, `data/<brand>.json` and photos are made by the tools, so changes made directly in them are lost.
 
-5. **Automated Git Deployment Pipeline (`deploy.py`)**:
-   * Packages the deduplicated data into `database/products.json`.
-   * Stages, commits, and pushes updates to your GitHub repository, automatically triggering GitHub Pages builds.
+## How it is built
 
-6. **Weekly Update (`.github/workflows/update-catalog.yml`)**:
-   * Runs `python app.py --update` every Monday and commits new models. Nothing is published if the tests fail or a brand shrinks by more than 5%.
+| Folder | What it does |
+| --- | --- |
+| `tools/collect/` | One reader per kind of source. `sources.py` lists them, `codes.py` turns every spelling of a product code into one, `text.py` reads dates, run sizes and exclusives. Sites that refuse automated visits or forbid them in `robots.txt` are not read |
+| `tools/catalogue/` | `merge.py` compares the sources, `categories.py` holds each brand's own categories, `cars.py` finds make and model, `photos.py` checks the photos and stores WebP copies |
+| `tools/build.mjs` | Makes `data/`, `r/` (releases), `models/`, `tools/SOURCES.md`, the sitemap and the 404 page |
+| `index.html`, `js/`, `css/`, `sw.js` | The website. No build step, no tracking, no login. A visitor's collection stays in their browser |
+| `tests/` | `python -m pytest` |
 
----
-
-## Project Structure
-
-```
-TSM/
-│
-├── cache/
-│   ├── html/                 # Cached raw product HTML pages
-│   └── crawler_state.json    # Saved crawler queue for pausing/resuming
-│
-├── crawler/
-│   ├── crawler.py            # Concurrent fetching, caching and merge rules
-│   ├── brand_*.py            # Sources and page parsers, one file per brand
-│   └── retailers.py          # Shop catalogs shared by all brands
-│
-├── database/
-│   ├── db_manager.py         # SQLite connection manager, custom sorting & deduplication
-│   ├── models.py             # SQLAlchemy schema defining the Product table
-│   ├── products.db           # Local SQLite database (gitignored, rebuilt from the JSON files if missing)
-│   ├── products_<brand>.json # Catalogs the website loads
-│   └── products.json         # Copy of the MINI GT catalog
-│
-├── tests/                    # Offline tests for the parsing rules (python -m pytest)
-│
-├── logs/
-│   └── crawler.log           # Crawling activity and deduplication logging
-│
-├── static/
-│   ├── app.js                # Search, filters, cards, detail view and printing
-│   └── styles.css            # Theme and layout
-│
-├── app.py                    # Interactive CLI Control Panel
-├── deploy.py                 # Automated git synchronization script
-├── index.html                # Premium static dashboard frontend
-├── catalog_print.html        # Print-preview template grid
-├── requirements.txt          # Python package requirements
-└── README.md                 # Project documentation
-```
-
----
-
-## Getting Started
-
-### 1. Install Dependencies
-Ensure you have Python 3.11+ installed. Run:
-```bash
-pip install -r requirements.txt
-```
-
-### 2. Configure Environment
-Create a `.env` file in the root folder and add your GitHub Access Token for automated deploys:
-```env
-GITHUB_TOKEN=your_github_personal_access_token_here
-```
-
-### 3. Run the CLI Control Panel
-Start the control panel:
-```bash
-python app.py
-```
-This launches the interactive menu:
-```
-======================================
-   MINI GT 1:64 Scale Catalog Panel   
-======================================
-  1. Scrape / Update Catalog
-  2. Resume Interrupted Scrape
-  3. Deploy to GitHub Pages
-  4. Start Preview Server
-  5. Clear All Data
-  6. Exit
-======================================
-```
-* **Option 1**: Performs a fresh crawl, deduplicates the database, compiles the JSON, and deploys it to GitHub Pages.
-* **Option 4**: Boots a local HTTP preview server at `http://127.0.0.1:8000` to test the website locally.
-* **Option 5**: Safely wipes the SQLite database, JSON, and logs.
+Photos belong to the makers, shops and collectors who took them. `data/photos.json` keeps where each one came from.

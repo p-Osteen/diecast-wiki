@@ -1,0 +1,15 @@
+{
+  "name": "Diecast Wiki",
+  "short_name": "Diecast Wiki",
+  "description": "A database of MINI GT, Tarmac Works, Pop Race and Almost Real diecast releases, checked against several independent sources.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f1",
+  "theme_color": "#111214",
+  "icons": [
+    { "src": "img/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

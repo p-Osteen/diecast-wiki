@@ -1,119 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#080c17">
-  <title>1:64 Diecast Catalog</title>
-  <meta name="description" content="1:64 scale diecast catalog for MINI GT, Pop Race, Tarmac Works, INNO64 and Trends Hobby — browse, filter, and print.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/styles.css?v=2.1.3">
-  <script src="static/app.js?v=2.1.3" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="description" content="A database of MINI GT, Tarmac Works, Pop Race and Almost Real diecast models with photos, product codes, release dates and event exclusives.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
+<title>Diecast Wiki: MINI GT, Tarmac Works, Pop Race and Almost Real releases</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Diecast Wiki">
+<meta property="og:title" content="Diecast Wiki: MINI GT, Tarmac Works, Pop Race and Almost Real releases">
+<meta property="og:description" content="A database of MINI GT, Tarmac Works, Pop Race and Almost Real diecast models with photos, product codes, release dates and event exclusives.">
+<meta property="og:url" content="https://p-osteen.github.io/diecast-wiki/">
+<meta property="og:image" content="https://p-osteen.github.io/diecast-wiki/img/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://p-osteen.github.io/diecast-wiki/">
+<script src="js/site.js"></script>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="skip-link" href="#productGrid">Skip to models</a>
-
-<header class="site-header">
-  <h1 class="site-title">Diecast Catalog <span class="scale-chip">1:64</span></h1>
-  <nav class="brand-tabs" id="brandTabs" aria-label="Model maker"></nav>
-  <button class="btn" id="btnPrint" type="button">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
-    Print
-  </button>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="./" data-view="all">
+      <img class="logo" src="img/icons/icon.svg" alt="" width="32" height="32">
+      <strong>Diecast Wiki</strong>
+    </a>
+    <nav class="tabs" id="tabs" aria-label="Brands">
+      <button data-view="all" class="active">All<span class="wide">releases</span> <span class="tcount" data-count="all"></span></button>
+      <button data-view="minigt">MINI GT <span class="tcount" data-count="minigt"></span></button>
+      <button data-view="tarmac">Tarmac Works <span class="tcount" data-count="tarmac"></span></button>
+      <button data-view="poprace">Pop Race <span class="tcount" data-count="poprace"></span></button>
+      <button data-view="almostreal">Almost Real <span class="tcount" data-count="almostreal"></span></button>
+      <button data-view="collection"><span class="wide">My </span><span class="cap">collection</span> <span class="tcount" data-count="collection"></span></button>
+    </nav>
+    <button type="button" class="theme-btn" id="themeBtn" data-act="theme" aria-label="Switch theme" title="Switch theme">
+      <svg class="i-moon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <svg class="i-sun" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
 </header>
 
-<div class="toolbar">
-  <div class="search">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-    <input type="text" inputmode="search" id="searchInput" aria-label="Search models" placeholder="Search name or code" autocomplete="off" spellcheck="false">
-    <button id="clearSearch" type="button" aria-label="Clear search" hidden>×</button>
-  </div>
-  <button class="btn" id="btnFilters" type="button" aria-expanded="false" aria-controls="filterSidebar">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
-    <span>Filters<span id="filterCount"></span></span>
-  </button>
-  <select id="sortSelect" class="select" aria-label="Sort models">
-    <option value="newest">Newest first</option>
-    <option value="oldest">Oldest first</option>
-    <option value="added">Recently added</option>
-    <option value="code">Item code</option>
-    <option value="a-z">Name A–Z</option>
-    <option value="z-a">Name Z–A</option>
-  </select>
-  <p class="result-count" id="resultCount" role="status">Loading…</p>
-</div>
-
-<div class="layout">
-  <div class="scrim" id="scrim"></div>
-  <aside class="sidebar" id="filterSidebar" aria-label="Filters">
-    <div class="sidebar-head">
-      <h2>Filters</h2>
-      <button class="btn btn-small" id="btnReset" type="button" hidden>Clear all</button>
-      <button class="icon-btn sidebar-close" id="btnCloseFilters" type="button" aria-label="Close filters">×</button>
-    </div>
-    <div class="sidebar-body" id="filters"></div>
-  </aside>
-  <main class="content">
-    <div class="product-grid" id="productGrid" tabindex="-1"></div>
-    <div id="loadSentinel"></div>
-  </main>
-</div>
-
-<div class="selection-bar" id="selectionBar" hidden>
-  <span id="selCount" role="status"></span>
-  <button class="btn btn-small" id="btnClearSel" type="button">Clear</button>
-  <button class="btn btn-small btn-primary" id="btnPrintSel" type="button">Print selected</button>
-</div>
-
-<dialog class="detail" id="detail" aria-labelledby="detailName">
-  <button class="icon-btn dialog-close" type="button" data-close aria-label="Close">×</button>
-  <div class="detail-photo">
-    <img id="detailImg" src="data:," alt="">
-    <button class="icon-btn photo-nav prev" type="button" data-step="-1" aria-label="Previous photo">‹</button>
-    <button class="icon-btn photo-nav next" type="button" data-step="1" aria-label="Next photo">›</button>
-    <span class="photo-count" id="detailCount" role="status"></span>
-  </div>
-  <div class="detail-info">
-    <p class="code" id="detailCode"></p>
-    <h2 id="detailName"></h2>
-    <dl id="detailFacts"></dl>
-    <p id="detailText"></p>
-  </div>
-</dialog>
-
-<dialog class="print-dialog" id="printDialog" aria-labelledby="printTitle">
-  <button class="icon-btn dialog-close" type="button" data-close aria-label="Close">×</button>
-  <h2 id="printTitle">Print catalog</h2>
-  <form id="printForm" method="dialog">
-    <fieldset>
-      <legend>Models to print</legend>
-      <div class="segments">
-        <label><input type="radio" name="scope" value="all" checked><span>All</span></label>
-        <label><input type="radio" name="scope" value="filtered"><span>Current results</span></label>
-        <label><input type="radio" name="scope" value="selected"><span>Selected</span></label>
+<main class="wrap">
+  <h1 class="sr">Diecast Wiki: MINI GT, Tarmac Works, Pop Race and Almost Real release database</h1>
+  <p class="intro">Diecast Wiki is an unofficial fan database of MINI GT, Tarmac Works, Pop Race and Almost Real releases.</p>
+  <section id="stats" class="stats" aria-label="Catalogue summary"></section>
+  <nav id="ranges" class="ranges" aria-label="Product ranges"></nav>
+  <section id="controls" class="controls">
+    <div class="row">
+      <div class="search">
+        <svg class="search-ico" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1.5a5.5 5.5 0 1 0 3.4 9.8l3.4 3.4 1.1-1.1-3.4-3.4A5.5 5.5 0 0 0 7 1.5Zm0 1.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z" fill="currentColor"/></svg>
+        <input id="q" type="search" placeholder="Search name, model or code" autocomplete="off" aria-label="Search releases" aria-keyshortcuts="/">
       </div>
-    </fieldset>
-    <label class="field" id="printBrandField">Car brand
-      <select class="select" id="printBrand"></select>
-    </label>
-    <fieldset>
-      <legend>Models per row</legend>
-      <div class="segments">
-        <label><input type="radio" name="cols" value="2"><span>2</span></label>
-        <label><input type="radio" name="cols" value="3"><span>3</span></label>
-        <label><input type="radio" name="cols" value="4" checked><span>4</span></label>
-        <label><input type="radio" name="cols" value="5"><span>5</span></label>
-        <label><input type="radio" name="cols" value="6"><span>6</span></label>
+      <select id="jump" class="jump" aria-label="Jump to a month or event"></select>
+      <button id="filtersBtn" type="button" class="btn" data-act="filters" aria-expanded="false" aria-controls="filters"><span id="filtersLbl">Filters</span><svg class="chev" width="11" height="7" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="seg" role="group" aria-label="Layout">
+        <button type="button" data-act="layout" data-id="grid" aria-label="Grid view" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z" fill="currentColor"/></svg></button>
+        <button type="button" data-act="layout" data-id="list" aria-label="List view" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z" fill="currentColor"/></svg></button>
       </div>
-    </fieldset>
-    <div class="dialog-foot">
-      <span id="printCount" role="status"></span>
-      <button class="btn btn-primary" id="btnExport" type="submit">Open print preview</button>
     </div>
-  </form>
-</dialog>
+    <div class="row filters" id="filters"></div>
+    <div id="chips" class="chips hidden" aria-label="Active filters"></div>
+  </section>
+
+  <section id="view"></section>
+  <noscript><p><a href="r/">View all releases by model</a></p></noscript>
+</main>
+
+<button id="toTop" type="button" class="totop" data-act="top" aria-label="Back to top" tabindex="-1"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10l4.5-4.5 4.5 4.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+<footer class="wrap foot">
+  <span id="snap"></span><a href="r/">All releases by model</a> · Unofficial fan site. Images belong to their owners.
+</footer>
+
+<dialog id="tip" aria-labelledby="tipName"><h2 id="tipName">Back up your collection</h2>
+<p>iPhones and iPads may delete saved data if the wiki is not opened for about a week. A backup file lets you restore your collection at any time.</p>
+<div><button type="button" class="btn" data-act="tip">Not now</button><button type="button" class="btn main" data-act="tip" data-id="save">Save backup</button></div></dialog>
+
+<script src="js/search.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

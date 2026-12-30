@@ -1,0 +1,20 @@
+{
+ "440102": {
+  "name": "McLaren P1 GTR",
+  "make": "McLaren",
+  "model": "P1 GTR",
+  "why": "the codes 440101 to 440108 are the McLaren P1 GTR range"
+ },
+ "850630021": {
+  "hide": true,
+  "why": "a diorama, not a car"
+ },
+ "MGT00100": {
+  "same_as": "C100",
+  "why": "one source gives this custom build a regular MINI GT number, another lists it as C100"
+ },
+ "C100": {
+  "name": "Porsche 911 (992) Carrera 4S TechArt Stage 3 Level Performance Lizard Green / Black",
+  "why": "name completed from both sources that list it"
+ }
+}

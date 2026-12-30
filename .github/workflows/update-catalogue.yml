@@ -1,0 +1,47 @@
+name: Update catalogue
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"   # Mondays, 03:17 UTC
+  workflow_dispatch:        # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+
+concurrency: update-catalogue
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Pages read in earlier weeks, so only new ones are downloaded
+      - uses: actions/cache@v4
+        with:
+          path: cache
+          key: sources-${{ github.run_id }}
+          restore-keys: sources-
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q tests
+      # Fails, and publishes nothing, if a brand would lose more than 3% of its releases
+      - run: python tools/update.py
+      - run: python -m pytest -q tests
+      - name: Publish changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data img r models js/counts.js tools/SOURCES.md sitemap.xml robots.txt 404.html
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+          else
+            git commit -q -m "Weekly catalogue update"
+            git push
+          fi
