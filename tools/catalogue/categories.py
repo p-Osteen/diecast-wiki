@@ -50,7 +50,7 @@ def range_of(brand, code, name, lines, groups):
             return "Kaido House"
         if code.startswith("BBR"):
             return "BBR × MINI GT"
-        if code.startswith("QZ"):
+        if code.startswith(("QZ", "QUBE")):
             return "Qube Carz"
         if code.startswith("MGTS"):
             return "Sets"

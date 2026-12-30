@@ -29,8 +29,6 @@ TODAY = datetime.date.today()
 NOW = TODAY.strftime("%Y-%m")
 owner = lambda r: BY_ID[r["source"]].get("owner", r["source"])
 rank = lambda r: BY_ID[r["source"]]["rank"]
-# Listings of these shops never say "pre-order", so they do not prove that a car is out
-SILENT = {"silkroad", "livecar", "momaco", "modelcars", "dmw", "bachmann", "supertoys", "kollectibles", "lot57", "minimodelshop"}
 
 # ---------------------------------------------------------------- comparing names
 
@@ -97,65 +95,133 @@ def month_number(date):
 
 
 exact = lambda d: 2 if len(d) >= 7 and d[5] != "Q" else 1 if len(d) >= 7 else 0
-ORDER = {"MINI GT": ["myminigt", "wiki-minigt", "hlj"], "Tarmac Works": ["wiki-tarmac", "hobbysearch", "hlj"], "Pop Race": ["wiki-poprace", "hlj", "hobbysearch"], "Almost Real": ["hlj"]}
+ORDER = {"MINI GT": ["hlj", "wiki-minigt"], "Tarmac Works": ["wiki-tarmac", "hobbysearch", "hlj"], "Pop Race": ["hlj", "hobbysearch", "wiki-poprace"], "Almost Real": ["hlj"]}
+IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+# These shops put a car up when it is announced and do not say that it is a pre-order, so a listing there proves nothing about its release
+EARLY = {"mch", "downskale", "minigteu", "mobilegarage", "metro", "hanzdriven", "lot57", "jrcollectibles", "littlelucas", "topcollectibles", "awesomediecast", "minimodelshop", "torquetribe", "weye"}
+LEAD = {"Almost Real": 1.0}  # months between the announcement and the first cars in the shops: hardly ever less than this ...
+LATE = {"Pop Race": 24}      # ... and a shop that lists it even later (15 months, Pop Race takes longer) is selling old stock
+
+
+def moment(listed):
+    """A shop's time stamp as Indian time: '2026-12-28T14:20', or '2026-12-28' when only the day is known."""
+    if len(listed) <= 10:
+        return listed
+    return datetime.datetime.fromisoformat(listed).astimezone(IST).strftime("%Y-%m-%dT%H:%M")
+
+
+def months(date):
+    """Like month_number, with the day as a fraction."""
+    return None if not date else month_number(date) + (int(date[8:10]) / 31 if len(date) >= 10 and date[5] != "Q" else 0.5)
+
+
+SOLD_AT_ONCE = {"Custom build", "Event exclusive", "Event model", "Dinner car", "Gift car (not for sale)", "Members only"}  # shown and handed over on the same day
+
+
+def said_date(r):
+    """A date a catalogue or wiki gives. Japanese shops write the last day of the month when they only know the month."""
+    d = r["date"]
+    if len(d) == 10 and (datetime.date.fromisoformat(d) + datetime.timedelta(days=1)).day == 1:
+        return d[:7]
+    return d
+
+
+def vague(r):
+    """A listing without a code that only resembles this car: good enough for a photo, not for saying that the car is out."""
+    return not r["code"] and r.get("match", 1) < 0.9
+
+
+def arrivals(brand, rows, told):
+    """[(moment, row)]: when shops had the car in stock, earliest first."""
+    out = []
+    for r in rows:
+        if not r.get("listed") or r.get("pre") or r.get("again") or vague(r):
+            continue
+        at, eta = moment(r["listed"]), r.get("eta") or ""
+        if exact(eta) and month_number(eta) > month_number(at) + 1:  # it still promises a later arrival
+            continue
+        lead = months(at) - told if told else None
+        if not r.get("now"):
+            if r["source"] in EARLY and lead is None or lead is not None and not LEAD.get(brand, 1.5) <= lead <= LATE.get(brand, 15):
+                continue
+        elif lead is not None and lead > LATE.get(brand, 15):
+            continue
+        out.append((at, r))
+    out.sort(key=lambda x: x[0] if len(x[0]) > 10 else x[0] + "U")  # on the same day, a listing with the time comes first
+    # The first listing needs company: another shop within ten weeks. One that stands alone long before the others was a pre-order
+    for i, (at, r) in enumerate(out):
+        if len({owner(x) for _, x in out}) == 1 or r["source"] in ("tarmac", "kaido") or any(owner(x) != owner(r) and months(a) - months(at) <= 2.5 for a, x in out[i:]):
+            return out[i:]
+    return out[-1:]
 
 
 def pick_date(brand, rows):
-    """(date, basis, owners who agree, dates that differ by more than half a year)"""
+    """What the sources know about the release: date, moment (Indian time), basis, owners who agree, dates that differ by more than half a year, first announcement"""
+    told = min((months(d) for d in [*(r["announced"] for r in rows if r.get("announced")), *(r["first"] for r in rows if r.get("pre") and r.get("first"))]), default=None)
+    news = min((r["announced"][:7] for r in rows if r.get("announced")), key=month_number, default=None)
+    shops = arrivals(brand, rows, told)
     said = {}
     for r in rows:
-        if r.get("date") and (r["source"] not in said or exact(r["date"]) > exact(said[r["source"]])):
-            said[r["source"]] = r["date"]
+        if r.get("date") and not r.get("pre") and month_number(r["date"]) <= month_number(NOW) and not (len(r["date"]) == 10 and r["date"] > TODAY.isoformat()):
+            d = said_date(r)
+            # Checked against what shops had: Japan's exact days are right, but the last day of a month is only a plan, and so are the quarters in Pop Race's wiki
+            plan = r["source"] in ("hlj", "hobbysearch") and d != r["date"] or r["source"] == "wiki-poprace" and exact(d) < 2
+            if plan and (shops or month_number(NOW) - month_number(d) <= 9) or told and exact(d) and not 0.5 <= months(d) - told <= 24 and r["source"] in ("hlj", "hobbysearch"):
+                continue
+            if r["source"] not in said or exact(d) > exact(said[r["source"]]) or exact(d) == exact(said[r["source"]]) and d < said[r["source"]]:
+                said[r["source"]] = d
+    result = dict(date=None, at=None, basis="", dated=set(), off={}, told=news, shops=shops)
     if said:
         order = ORDER[brand]
         ranked = sorted(said, key=lambda s: (-(exact(said[s]) == 2), order.index(s) if s in order else 9))
-        best = ranked[0]
-        # The date most sources are close to wins over the usual order
         near = lambda s: sum(abs(month_number(said[o]) - month_number(said[s])) <= (6 if 0 in (exact(said[o]), exact(said[s])) else 4) for o in said)
-        best = max(ranked, key=lambda s: (exact(said[s]) == 2, near(s), -ranked.index(s)))
-        value = month_number(said[best])
-        agree = {s for s in said if abs(month_number(said[s]) - value) <= (6 if exact(said[s]) == 0 else 4)}
-        # Japan often gets a car months later and lists restocks again, so a later date there is no contradiction
-        off = {s: said[s] for s in said if abs(month_number(said[s]) - value) > (12 if 0 in (exact(said[s]), exact(said[best])) else 6) and not (s in ("hlj", "hobbysearch") and month_number(said[s]) > value)}
-        shop = min((r["listed"][:7] for r in rows if r.get("listed") and rank(r) == 6), default=None)
-        if shop and -2 <= month_number(shop) - value <= 4:  # the first shops had it in stock around then
-            agree.add("shops")
-        return said[best], "release", agree, off
-    waiting = [r for r in rows if r.get("eta") and r.get("pre")]
-    if waiting:
-        by = {}
-        for r in waiting:
-            by[owner(r)] = r["eta"]
-        values = sorted(by.values(), key=month_number)
-        return values[len(values) // 2], "planned", set(by), {}
-    official = min((r["first"][:7] for r in rows if r["source"] in ("tarmac", "kaido") and r.get("first")), default=None)
-    if official:
-        return official, "maker's shop", {"tarmac"}, {}
-    sold = sorted({owner(r): r["listed"][:7] for r in sorted(rows, key=lambda r: r.get("listed") or "", reverse=True) if r.get("listed")}.items(), key=lambda x: x[1])
-    if sold:
-        return sold[0][1], "first seen in shops", {sold[0][0]}, {}
-    told = min((r["announced"][:7] for r in rows if r.get("announced")), default=None)
-    return (told, "announced", {"dcs"}, {}) if told else (None, "", set(), {})
+        best = said[max(ranked, key=lambda s: (exact(said[s]) == 2, near(s), -ranked.index(s)))]  # the date most sources are close to wins over the usual order
+        result.update(date=best, basis="release")
+    if shops:
+        first, date = shops[0][0], result["date"]
+        gap = months(first) - months(date) if date else 0
+        many = len({owner(r) for at, r in shops if months(at) - months(first) <= 2.5}) >= 4
+        # A shop's time stamp is the most exact proof, unless a catalogue knows of an earlier day, or of a month well before it and few shops say otherwise
+        if not date or exact(date) < 2 and gap <= 6 or gap <= (0 if len(date) == 10 else 1.6) or many and len(date) < 10:
+            # Confirmed: a shop whose shelves were read today sells it, the maker's own shop has it, a catalogue agrees, or two shops do
+            alone = not date and len({owner(r) for _, r in shops}) == 1 and not any(r.get("now") or r["source"] in ("tarmac", "kaido") for _, r in shops)
+            result.update(date=first[:10], at=first if len(first) > 10 else None, basis="first seen in shops" if alone else "release")
+    if result["date"]:
+        value = month_number(result["date"])
+        result["dated"] = {BY_ID[s].get("owner", s) for s in said if abs(month_number(said[s]) - value) <= (6 if exact(said[s]) == 0 else 4)} | {owner(r) for at, r in shops if abs(month_number(at) - value) <= 4}
+        result["off"] = {s: said[s] for s in said if abs(month_number(said[s]) - value) > (12 if 0 in (exact(said[s]), exact(result["date"])) else 6) and not (s in ("hlj", "hobbysearch") and month_number(said[s]) > value)}
+        return result
+    waiting = {owner(r): r["eta"] for r in rows if r.get("eta") and (r.get("pre") or r["source"] in EARLY)}
+    waiting.update({owner(r): said_date(r) for r in rows if r.get("date") and (r.get("pre") or r["source"] in ("hlj", "hobbysearch", "wiki-poprace"))})
+    if waiting and (not told or month_number(NOW) - told <= 24):
+        values = sorted(waiting.values(), key=month_number)
+        return result | dict(date=values[len(values) // 2], basis="planned", dated=set(waiting))
+    late = min((moment(r["listed"]) for r in rows if r.get("listed") and not r.get("pre") and r["source"] not in EARLY), default=None)
+    if news:
+        return result | dict(date=news, basis="announced")
+    if late:
+        return result | dict(date=late[:7], basis="first seen in shops")
+    return result
 
 
-def pick_status(rows, date, basis):
-    if any(r.get("cancelled") for r in rows) and not any(r["source"] == "tsm" and r.get("status") == "Released" for r in rows) and not (basis == "release" and any(r["source"] in ("hlj", "hobbysearch") and r.get("date") and not r.get("pre") and month_number(r["date"]) >= month_number("2024") for r in rows)):
-        # Tarmac Works brought some cancelled cars back years later: then several shops have them
-        if rows[0]["brand"] != "Tarmac Works" or len({owner(r) for r in rows if r.get("listed")}) < 2:
+def pick_status(rows, when):
+    date, basis = when["date"], when["basis"]
+    selling = any(r.get("now") and not vague(r) for r in rows)  # a shop whose shelves were read today sells it
+    if any(r.get("cancelled") for r in rows) and not selling and not any(r["source"] == "tsm" and r.get("status") == "Released" for r in rows):
+        # Some cancelled cars came back years later: then several shops have them, or Japan gives the exact day
+        if len({owner(r) for _, r in when["shops"]}) < 2 and not any(r["source"] in ("hlj", "hobbysearch") and r.get("date") and not r.get("pre") and len(said_date(r)) == 10 for r in rows):
             return "cancelled"
     waiting = {owner(r) for r in rows if r.get("pre")}
-    sold = {owner(r) for r in rows if r.get("listed") and r["source"] not in SILENT}
     maker = next((r.get("status") for r in rows if r["source"] == "tsm"), None)
-    if basis in ("release", "planned") and date and month_number(date) > month_number(NOW):
-        if len(sold) > len(waiting) and len(sold) >= 3:  # shops already have it, whatever was planned
-            return "released"
-        return "preorder" if waiting or sold or maker == "Pre-Order" else "announced"
-    if maker == "Pre-Order" and len(sold) < 2 or basis == "planned" and len(waiting) >= len(sold) or waiting and len(waiting) > len(sold) and basis != "release":
-        return "preorder"
-    if basis == "release" and waiting and not sold and month_number(NOW) - month_number(date) <= 3 and len(waiting) >= 2:
-        return "preorder"
-    if basis == "announced" and not sold and month_number(NOW) - month_number(date) <= 15:
-        return "announced"
+    if selling or basis == "release":
+        return "released"
+    if maker == "Released" and basis != "planned":
+        return "released"
+    if basis == "planned":
+        return "preorder" if waiting or maker == "Pre-Order" else "announced"
+    age = month_number(NOW) - month_number(when["told"] or date) if when["told"] or date else 99
+    if age <= 14 and basis != "first seen in shops":
+        return "preorder" if waiting or maker == "Pre-Order" else "announced"
     return "released"
 
 
@@ -204,7 +270,7 @@ def build(brand, code, rows, weights):
     differ = [r for r, b in names if weights.overlap(centre, b) < 0.5]
     good = agree + nameless
     order = PREFER[brand]
-    options = [r for r in agree if readable(r["name"])] or agree
+    options = [r for r in agree if readable(r["name"]) and not r.get("rough")] or [r for r in agree if not r.get("rough")] or agree
     known = collections.Counter(w for r in agree for w in tokens(r["name"]))
     def shares(r):  # words nobody else uses are noise, words everybody uses are needed
         words = tokens(r["name"])
@@ -215,8 +281,10 @@ def build(brand, code, rows, weights):
     def quality(r):
         return (not cars.identify(r["name"])[1], shares(r) < 0.55 * best and rank(r) > 1, order.index(r["source"]) if r["source"] in order else 20, -shares(r))
     name = nice(min(options, key=quality)["name"])
-    date, basis, dated, off = pick_date(brand, good)
-    status = pick_status(good, date, basis)
+    when = pick_date(brand, good)
+    status = pick_status(good, when)
+    if status == "released" and when["basis"] == "planned":  # on sale before the planned month; no shop says since when
+        when.update(date=when["told"], basis="announced" if when["told"] else "")
     owners = {owner(r) for r in good}
     groups = {g for r in good for g in [r.get("group"), *r.get("groups", [])] if g}
     lines = [r["line"] for r in good if r.get("line")]
@@ -266,10 +334,12 @@ def build(brand, code, rows, weights):
     # One shop prints "Limited Edition to 6,960 pieces" on ordinary cars: a run size makes a limited edition only when the maker, a catalogue, a wiki or the news gives it
     kind = categories.type_of(brand, code, words, groups, where, any(r.get("limited") for r in good if rank(r) <= 5))
     line = line or categories.BY_TYPE[kind]
+    if status == "announced" and when["basis"] == "announced" and kind in SOLD_AT_ONCE:
+        status = "released"
     scale = codes.ar_scale(code) if brand == "Almost Real" else vote([r.get("scale") or "1:64" for r in good])[0]
     return {
         "brand": brand, "code": code, "name": name, "make": make, "model": model, "range": line, "type": kind, "status": status, "scale": "1:43" if code.startswith("T43") else scale,
-        "date": date, "basis": basis, "dated": len({BY_ID[s].get("owner", s) if s in BY_ID else s for s in dated}), "dates": off,
+        "date": when["date"], "at": when["at"], "announced": when["told"], "basis": when["basis"], "dated": len(when["dated"]), "dates": when["off"],
         "exclusive": where or "", "limited": limited, "limited_by": limited_by, "with": categories.partners_of(brand, code, " | ".join([name, *lines, *[r["title"] for r in good if rank(r) <= 5], *[w for w, n in partner_words.items() if n > 1 or sellers == 1]]), [r.get("note", "") for r in good]), "versions": {k: len(v) for k, v in versions.items()},
         "maker": vote([r["maker"] for r in good if r.get("maker")])[0], "barcode": sorted({r["barcode"] for r in good if r.get("barcode")}),
         "pictures": pictures, "chase": chase, "confirmed": len(owners), "coded": len({owner(r) for r in good if r["code"]}), "evidence": evidence,
@@ -291,7 +361,10 @@ def load():
         if os.path.basename(path)[:-5] in BY_ID:
             rows += json.load(open(path, encoding="utf-8"))
     out, known = [], {codes.key(r["code"]) for r in rows if r["brand"] == "Tarmac Works"}
+    boxes = {m[1]: r["code"] for r in rows if r["code"].startswith("QZ") and (m := re.search(r"Qube Carz\W*#(\d{3})\b", r["title"], re.I))}  # Qube Carz: the number on the box and the code
     for r in rows:
+        if r["code"].startswith("QUBE-"):
+            r["code"] = boxes.get(r["code"][5:], r["code"])
         if r["brand"] == "Tarmac Works" and re.search(r"[A-Z0-9]C$", r["code"]) and re.search(r"\bchase\b", r["title"], re.I) and codes.key(r["code"][:-1]) in known:
             r["code"] = r["code"][:-1]  # some shops add a C to the code of the chase car
             r["versions"] = [*r["versions"], *(["Chase"] if "Chase" not in r["versions"] else [])]
@@ -377,7 +450,7 @@ def merge(rows):
                 numbers = {w for w in words if w.isdigit() and len(w) < 4}, {w for w in other if w.isdigit() and len(w) < 4}
                 colours = words & COLOURS, other & COLOURS
                 if (not all(numbers) or numbers[0] & numbers[1]) and (not all(colours) or colours[0] & colours[1]) and (r.get("scale") or one["scale"]) in (one["scale"], "?"):
-                    group.append(r)
+                    group.append(r | {"match": scored[0][0]})
                     notes[f"{brand}: matched by name"] += 1
                     continue
             # A show car: the same model from the same show, in a colour that fits, is the same car
@@ -387,7 +460,7 @@ def merge(rows):
                         and same_colour(words, tokens(one["name"]) | one["words"]) and "set" not in r["title"].lower()
                         and (place and show_name(one["exclusive"]) == place or weights.likeness(car_only(words), car_only(tokens(one["name"]))) >= 0.9 and not one["exclusive"] and one["type"] != "Regular")]
                 if len(fits) == 1:
-                    made[fits[0]][1].append(r)
+                    made[fits[0]][1].append(r | {"match": 0.75})
                     notes[f"{brand}: show car matched"] += 1
                     continue
             lost.append((r, words))
@@ -423,6 +496,14 @@ def merge(rows):
 def slug(text):
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     return re.sub(r"-{2,}", "-", re.sub(r"[^A-Za-z0-9]+", "-", text)).strip("-")
+
+
+def newest(r):
+    if not r["date"]:
+        return ""
+    if exact(r["date"]) == 2:
+        return r.get("at") or r["date"]
+    return f"{r['date'][:4]}-{int(r['date'][6]) * 3:02d}" if exact(r["date"]) else f"{r['date']}-00"
 
 
 def finish(releases, corrections):
@@ -463,7 +544,9 @@ def finish(releases, corrections):
                 a["range"] = categories.BY_TYPE[b["type"]] if a["range"] == "Regular releases" else a["range"]
             out.remove(b)
     order = list(categories.BRANDS)
-    out.sort(key=lambda r: (order.index(r["brand"]), -(month_number(r["date"]) or 0), r["code"]))
+    out.sort(key=lambda r: r["code"], reverse=True)
+    out.sort(key=newest, reverse=True)  # by day and time; a month without a day comes after the days of that month
+    out.sort(key=lambda r: order.index(r["brand"]))
     return out
 
 

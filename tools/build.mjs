@@ -17,7 +17,7 @@ const slug = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toL
 const num = n => Number(n).toLocaleString('en'), many = (n, one) => `${num(n)} ${one}${n === 1 ? '' : 's'}`;
 function when(d) {
   let m;
-  if ((m = /^(\d{4})-(\d{2})(?:-\d{2})?$/.exec(d || ''))) return `${MONTHS[+m[2] - 1]} ${m[1]}`;
+  if ((m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(d || ''))) return `${m[3] ? +m[3] + ' ' : ''}${MONTHS[+m[2] - 1]} ${m[1]}`;
   if ((m = /^(\d{4})-(Q[1-4])$/.exec(d || ''))) return `${m[2]} ${m[1]}`;
   return d || '';
 }
@@ -43,7 +43,7 @@ const VERSIONS = ['LHD', 'RHD', 'Blister', 'Box', 'Mijo Exclusives packaging', '
 const versionsOf = r => { const k = Object.keys(r.versions); return [...VERSIONS.filter(v => k.includes(v)), ...k.filter(v => !VERSIONS.includes(v)).sort()]; };
 for (const b of BRANDS) {
   const releases = catalogue.filter(r => r.brand === b.name).map(r => {
-    const o = { id: r.id, c: r.code, n: r.name, k: r.make, m: r.model, g: r.range, t: r.type, s: r.status, d: r.date || '', b: BASIS[r.basis], x: r.exclusive, l: r.limited || 0, w: r.with, v: versionsOf(r).map(v => / packaging$/.test(v) && !/^Mijo/.test(v) ? 'James Bond language pack' : v).filter((v, i, a) => a.indexOf(v) === i),
+    const o = { id: r.id, c: r.code, n: r.name, k: r.make, m: r.model, g: r.range, t: r.type, s: r.status, d: r.date || '', i: r.at ? r.at.slice(11) : '', b: BASIS[r.basis], x: r.exclusive, l: r.limited || 0, w: r.with, v: versionsOf(r).map(v => / packaging$/.test(v) && !/^Mijo/.test(v) ? 'James Bond language pack' : v).filter((v, i, a) => a.indexOf(v) === i),
       p: gallery(r).length + chaseOf.get(r).length, e: r.scale, pb: r.maker || '', h: hasThumb(r) ? 1 : 0, a: (r.also || []).join(' ') };
     const EMPTY = { e: '1:64', t: 'Regular', s: 'released' };
     for (const k in o) if (k !== 'id' && (o[k] === EMPTY[k] || !(k in EMPTY) && (!o[k] || Array.isArray(o[k]) && !o[k].length))) delete o[k];
@@ -131,13 +131,13 @@ const KIND = { official: 'Maker', catalogue: 'Catalogue', wiki: 'Fan wiki', dist
 const RANK = ['official', 'catalogue', 'wiki', 'distributor', 'news', 'shop'];
 const owners = r => [...new Set(Object.keys(r.evidence).map(s => SOURCES[s].owner || s))];
 
-const WHEN = { planned: 'Expected', 'first seen in shops': 'In shops by', announced: 'Reported' };
+const WHEN = { planned: 'Expected', 'first seen in shops': 'In shops by' };
 // What is not certain about a release, as one short row among its details
 function noteOf(r) {
   const n = [];
   if (r.status === 'cancelled') n.push(r.why ? `Cancelled: ${r.why.replace(/^cancell?ed[\s:,-]*/i, '').replace(/[.\s]+$/, '') || 'before it was released'}` : 'Announced, but cancelled before it was released');
   else if (r.level === 1) n.push('Not confirmed yet, listed in one place only');
-  const other = [...new Set(Object.values(r.dates).map(when))].filter(d => d !== when(r.date));
+  const other = [...new Set(Object.values(r.dates).map(d => when(d.slice(0, 7))))].filter(d => d !== when((r.date || '').slice(0, 7)));
   if (other.length) n.push(`The release date is also given as ${other.join(' and ')}`);
   return n.join('. ');
 }
@@ -148,7 +148,7 @@ for (const brand of NAMES) byBrand[brand].forEach((r, at) => {
   const link = (o, text) => `<a class="kvlink" href="${up}${esc(hash({ view: id, ...o }))}">${esc(text)}</a>`;
   const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
   const what = r.type === 'Regular' ? 'regular release' : r.type.toLowerCase();
-  const desc = cut([`${r.name}: ${brand} ${scale} diecast model, ${what}.`, r.code && `Product code ${r.code}.`, r.date && r.status === 'cancelled' ? 'Cancelled.' : `${r.status === 'preorder' || r.status === 'announced' ? 'Expected' : 'Released'} ${when(r.date)}.`, r.limited && `Limited to ${num(r.limited)} pieces.`].filter(Boolean).join(' ').replace(/ {2,}/g, ' '), 160);
+  const desc = cut([`${r.name}: ${brand} ${scale} diecast model, ${what}.`, r.code && `Product code ${r.code}.`, r.date && r.status === 'cancelled' ? 'Cancelled.' : `${r.basis === 'announced' ? 'Announced' : r.status === 'preorder' || r.status === 'announced' ? 'Expected' : 'Released'} ${when(r.date)}.`, r.limited && `Limited to ${num(r.limited)} pieces.`].filter(Boolean).join(' ').replace(/ {2,}/g, ' '), 160);
   const c = crumbs(up, [['Home', ''], group ? [group.name, `models/${group.key}/`] : ['All releases', 'r/'], [r.name, url]]);
   const others = group ? group.list.filter(x => x !== r).sort((a, b) => (b.brand === brand) - (a.brand === brand) || String(b.date || '').localeCompare(String(a.date || ''))) : [];
   const near = [byBrand[brand][at - 1], byBrand[brand][at + 1]], thumb = `${up}img/thumbs/${esc(encodeURIComponent(r.id))}.webp`, alt = `${r.name}, ${brand} diecast`;
@@ -177,7 +177,8 @@ for (const brand of NAMES) byBrand[brand].forEach((r, at) => {
       r.code ? `<dt>Product code</dt><dd class="sku">${esc(r.code)}</dd>` : row('Product code', '<span class="approx">Not known</span>'),
       row('Brand', `${link({}, brand)} · ${link({ range: r.range }, r.range)}`),
       row('Model', [r.make && link({ make: r.make }, r.make), r.model && link({ make: r.make, model: r.model }, r.model)].filter(Boolean).join(' · ')),
-      row(String(r.date || '') > updated.slice(0, 7) + '-99' || /Q/.test(r.date || '') && r.status === 'preorder' ? 'Expected' : r.status === 'cancelled' ? 'Was planned for' : WHEN[r.basis] || 'Release date', r.date ? `${esc(when(r.date))}${r.gaps.includes('date') ? ' <span class="approx">(not confirmed)</span>' : ''}` : r.status === 'released' ? '<span class="approx">Not known</span>' : 'TBA'),
+      row('Announced', r.basis === 'announced' ? esc(when(r.date)) : r.announced && !(r.date || '').startsWith(r.announced) ? esc(when(r.announced)) : ''),
+      row(r.basis === 'planned' && r.status !== 'cancelled' ? 'Expected' : r.status === 'cancelled' && r.date ? 'Was planned for' : WHEN[r.basis] || 'Release date', r.date && r.basis !== 'announced' ? `${esc(when(r.date))}${r.at ? `, ${r.at.slice(11)} IST` : ''}${r.basis === 'first seen in shops' ? ' <span class="approx">(not confirmed)</span>' : ''}` : r.status === 'cancelled' ? '' : r.status === 'released' ? '<span class="approx">Not known</span>' : 'TBA'),
       row(r.type === 'Event exclusive' ? 'Event' : 'Exclusive to', r.exclusive && link({ at: r.exclusive.replace(/ 20\d\d$/, '') }, r.exclusive.replace(/ exclusive(?= \(|$)/, ''))),
       row('Together with', r.with.map(w => link({ with: w }, w)).join(', ')),
       row('Limited to', r.limited && `${num(r.limited)} pcs`),
@@ -206,7 +207,7 @@ const makes = [...new Set(groups.map(g => g.make))].sort((a, b) => a.localeCompa
 {
   const c = crumbs('../', [['Home', ''], ['All releases', 'r/']]), desc = `${num(catalogue.length)} diecast releases of ${num(groups.length)} car models by ${NAMES.join(', ')}.`;
   const tile = g => { const r = g.list.find(hasThumb); return `<li><a href="../models/${g.key}/"><span class="pimg">${r ? `<img src="../img/thumbs/${esc(encodeURIComponent(r.id))}.webp" alt="" loading="lazy" decoding="async">` : ''}</span><b>${esc(g.name)}</b><small>${many(g.list.length, 'release')}</small></a></li>`; };
-  save('r/index.html', shell({ title: 'All releases by model | Diecast Wiki', path: 'r/', up: '../', desc, head: c.ld, body: `${c.html}\n<h1>All releases by model</h1>\n<p class="plead">${many(catalogue.length, 'release')} across ${many(groups.length, 'model')}. Updated ${esc(when(updated))}.</p>\n${makes.map(m => `<section><h2>${esc(m)}</h2><ul class="pgrid">${groups.filter(g => g.make === m).map(tile).join('')}</ul></section>`).join('\n')}` }));
+  save('r/index.html', shell({ title: 'All releases by model | Diecast Wiki', path: 'r/', up: '../', desc, head: c.ld, body: `${c.html}\n<h1>All releases by model</h1>\n<p class="plead">${many(catalogue.length, 'release')} across ${many(groups.length, 'model')}. Updated ${esc(when(updated.slice(0, 7)))}.</p>\n${makes.map(m => `<section><h2>${esc(m)}</h2><ul class="pgrid">${groups.filter(g => g.make === m).map(tile).join('')}</ul></section>`).join('\n')}` }));
 }
 
 /* Which independent sources stand behind each brand: for whoever looks after the wiki, not a page of the site */

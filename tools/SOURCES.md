@@ -1,23 +1,23 @@
 # Sources
 
-Made by `tools/build.mjs`. 47 independent sources in all. Two websites of one company count as one. Last read on 2026-12-30.
+Made by `tools/build.mjs`. 53 independent sources in all. Two websites of one company count as one. Last read on 2026-12-30.
 
 | Brand | Independent sources | Releases | 3 or more sources | 2 sources | 1 source | Date not confirmed | Dates differ | No code | No photo |
 |---|---|---|---|---|---|---|---|---|---|
-| MINI GT | 42 | 2,072 | 1,513 | 124 | 435 | 39 | 177 | 12 | 16 |
-| Tarmac Works | 36 | 1,577 | 1,092 | 153 | 332 | 283 | 16 | 32 | 9 |
-| Pop Race | 35 | 733 | 523 | 80 | 130 | 119 | 22 | 65 | 4 |
-| Almost Real | 27 | 290 | 54 | 54 | 182 | 248 | 0 | 17 | 90 |
+| MINI GT | 47 | 2,063 | 1,517 | 122 | 424 | 546 | 17 | 12 | 16 |
+| Tarmac Works | 39 | 1,582 | 1,096 | 154 | 332 | 216 | 17 | 37 | 10 |
+| Pop Race | 39 | 732 | 524 | 80 | 128 | 109 | 10 | 64 | 5 |
+| Almost Real | 27 | 290 | 54 | 54 | 182 | 240 | 0 | 17 | 90 |
 
-## MINI GT: 42 independent sources
+## MINI GT: 47 independent sources
 
 | Source | Kind | Country | Releases it confirms |
 |---|---|---|---|
 | [MINI GT (TSM-Model)](https://minigt.tsm-models.com/) | Maker | Hong Kong | 1,210 |
 | [Kaido House shop](https://kaidohouse.com/) | Maker | United States | 80 |
-| [My MiniGT](https://myminigt.com/) | Catalogue | Community | 2,023 |
+| [My MiniGT](https://myminigt.com/) | Catalogue | Community | 2,025 |
 | [modelcar.com price guide](https://www.modelcar.com/) | Catalogue | Netherlands | 572 |
-| [HobbyLink Japan](https://www.hlj.com/) | Catalogue | Japan | 434 |
+| [HobbyLink Japan](https://www.hlj.com/) | Catalogue | Japan | 542 |
 | [MINI GT Wiki (Fandom)](https://minigt.fandom.com/) | Fan wiki | Community | 1,066 |
 | [Bachmann Europe (UK distributor)](https://www.bachmann.co.uk/category/die-cast-and-readymade/minigt) | Distributor | United Kingdom | 397 |
 | [DiecastSociety news](https://diecastsociety.com/) | News | Canada | 907 |
@@ -26,7 +26,7 @@ Made by `tools/build.mjs`. 47 independent sources in all. Two websites of one co
 | [Anthony's Diecasts](https://anthonysdiecasts.com.au/) | Shop | Australia | 926 |
 | [Mobile Garage HK](https://www.mobilegaragehk.com/) | Shop | Hong Kong | 835 |
 | [Treasured Models](https://treasuredmodels.com/) | Shop | Canada | 789 |
-| [Krazy Caterpillar](https://krazycaterpillar.com/) | Shop | India | 761 |
+| [Krazy Caterpillar](https://krazycaterpillar.com/) | Shop | India | 764 |
 | [Downskale](https://downskale.com/) | Shop | United States | 685 |
 | [Diecast Model Cars Wholesale (modelcars.com)](https://modelcars.com/) | Shop | United States | 602 |
 | [minigt.eu shop](https://www.minigt.eu/) | Shop | Czech Republic | 478 |
@@ -34,29 +34,34 @@ Made by `tools/build.mjs`. 47 independent sources in all. Two websites of one co
 | [GT Hobby Store](https://gthobbystore.us/) | Shop | United States | 370 |
 | [Little Lucas Toys](https://littlelucastoys.com/) | Shop | United States | 331 |
 | [Model Cars Houston](https://modelcarshouston.com/) | Shop | United States | 310 |
-| [Top Collectibles](https://topcollectibles.com/) | Shop | United States | 309 |
+| [Top Collectibles](https://topcollectibles.com/) | Shop | United States | 307 |
 | [Momaco](https://www.momaco.fr/en/) | Shop | France | 306 |
 | [Hanz Driven](https://hanzdriven.com/) | Shop | Canada | 290 |
 | [House of Cars Virginia](https://houseofcarsvirginia.com/) | Shop | United States | 280 |
-| [Diecast Silk Road](https://diecastsilkroad.com/) | Shop | India | 247 |
+| [Diecast Silk Road](https://diecastsilkroad.com/) | Shop | India | 246 |
 | [JR Collectibles](https://jrcollectibles.eu/) | Shop | European Union | 244 |
 | [Diecast USA](https://diecastusa.com/) | Shop | United States | 214 |
 | [JCar Diecast](https://www.jcardiecast.com/) | Shop | United States | 190 |
-| [Tooney Wheels](https://tooneywheels.in/) | Shop | India | 141 |
-| [Kollectibles](https://kollectibles.in/) | Shop | India | 138 |
-| [The Super Toys](https://thesupertoys.in/) | Shop | India | 131 |
+| [1isto64](https://1isto64.com/) | Shop | India | 157 |
+| [Kollectibles](https://kollectibles.in/) | Shop | India | 139 |
+| [Tooney Wheels](https://tooneywheels.in/) | Shop | India | 136 |
 | [Mini Model Shop](https://minimodelshop.co.uk/) | Shop | United Kingdom | 131 |
-| [Toy Marche](https://www.toymarche.com/) | Shop | India | 123 |
-| [Not a Toy](https://www.notatoy.in/) | Shop | India | 112 |
+| [The Super Toys](https://thesupertoys.in/) | Shop | India | 128 |
+| [Not a Toy](https://www.notatoy.in/) | Shop | India | 120 |
+| [Toy Marche](https://www.toymarche.com/) | Shop | India | 113 |
+| [Karz and Dolls](https://www.karzanddolls.com/) | Shop | India | 111 |
 | [Lot 57 Supplies](https://lot57suppliesdiecastshop.com/) | Shop | United States | 105 |
-| [Karz and Dolls](https://www.karzanddolls.com/) | Shop | India | 97 |
 | [Weye Model Cars](https://weyemodelcars.com/) | Shop | Hong Kong | 79 |
-| [Torque Tribe](https://torquetribe.in/) | Shop | India | 74 |
+| [Torque Tribe](https://torquetribe.in/) | Shop | India | 73 |
 | [303 Diecast Shop](https://www.303diecastshop.in/) | Shop | India | 64 |
+| [Mini Toys World](https://minitoysworld.com/) | Shop | India | 45 |
 | [Hobbytech Toys](https://www.hobbytechtoys.com.au/) | Shop | Australia | 29 |
 | [Awesome Diecast](https://www.awesomediecast.com/) | Shop | United States | 22 |
+| [Toycra](https://toycra.com/) | Shop | India | 20 |
+| [Automania](https://automania.co.in/) | Shop | India | 1 |
+| [Gift Galaxy](https://www.giftgalaxy.in/) | Shop | India | 1 |
 
-## Tarmac Works: 36 independent sources
+## Tarmac Works: 39 independent sources
 
 | Source | Kind | Country | Releases it confirms |
 |---|---|---|---|
@@ -66,7 +71,7 @@ Made by `tools/build.mjs`. 47 independent sources in all. Two websites of one co
 | [Tarmac Works Wiki (Fandom)](https://tarmacworks.fandom.com/) | Fan wiki | Community | 580 |
 | [DiecastSociety news](https://diecastsociety.com/) | News | Canada | 166 |
 | [LiveCarModel](https://livecarmodel.com/) | Shop | United States | 1,022 |
-| [Mobile Garage HK](https://www.mobilegaragehk.com/) | Shop | Hong Kong | 806 |
+| [Mobile Garage HK](https://www.mobilegaragehk.com/) | Shop | Hong Kong | 807 |
 | [Anthony's Diecasts](https://anthonysdiecasts.com.au/) | Shop | Australia | 559 |
 | [Diecast Models Wholesale](https://www.diecastmodelswholesale.com/), [Diecast Model Cars Wholesale (modelcars.com)](https://modelcars.com/) | Shop | United States | 488 |
 | [1-64 Specialist](https://www.1-64specialist.com/) | Shop | Italy | 396 |
@@ -80,24 +85,27 @@ Made by `tools/build.mjs`. 47 independent sources in all. Two websites of one co
 | [Mini Model Shop](https://minimodelshop.co.uk/) | Shop | United Kingdom | 162 |
 | [Metro Hobbies](https://www.metrohobbies.com.au/) | Shop | Australia | 159 |
 | [Momaco](https://www.momaco.fr/en/) | Shop | France | 134 |
-| [Little Lucas Toys](https://littlelucastoys.com/) | Shop | United States | 111 |
-| [Top Collectibles](https://topcollectibles.com/) | Shop | United States | 90 |
+| [Little Lucas Toys](https://littlelucastoys.com/) | Shop | United States | 112 |
+| [Miniature Toy Shop](https://miniaturetoyshop.com/) | Shop | India | 100 |
+| [Top Collectibles](https://topcollectibles.com/) | Shop | United States | 91 |
 | [House of Cars Virginia](https://houseofcarsvirginia.com/) | Shop | United States | 86 |
 | [Hanz Driven](https://hanzdriven.com/) | Shop | Canada | 78 |
+| [1isto64](https://1isto64.com/) | Shop | India | 68 |
 | [303 Diecast Shop](https://www.303diecastshop.in/) | Shop | India | 61 |
 | [JCar Diecast](https://www.jcardiecast.com/) | Shop | United States | 61 |
+| [Mini Toys World](https://minitoysworld.com/) | Shop | India | 45 |
 | [Diecast USA](https://diecastusa.com/) | Shop | United States | 38 |
 | [Karz and Dolls](https://www.karzanddolls.com/) | Shop | India | 35 |
-| [Torque Tribe](https://torquetribe.in/) | Shop | India | 30 |
+| [Torque Tribe](https://torquetribe.in/) | Shop | India | 31 |
 | [Hobbytech Toys](https://www.hobbytechtoys.com.au/) | Shop | Australia | 30 |
 | [Kollectibles](https://kollectibles.in/) | Shop | India | 20 |
 | [Lot 57 Supplies](https://lot57suppliesdiecastshop.com/) | Shop | United States | 20 |
 | [Awesome Diecast](https://www.awesomediecast.com/) | Shop | United States | 16 |
 | [Tooney Wheels](https://tooneywheels.in/) | Shop | India | 5 |
-| [Weye Model Cars](https://weyemodelcars.com/) | Shop | Hong Kong | 3 |
+| [Weye Model Cars](https://weyemodelcars.com/) | Shop | Hong Kong | 4 |
 | [The Super Toys](https://thesupertoys.in/) | Shop | India | 2 |
 
-## Pop Race: 35 independent sources
+## Pop Race: 39 independent sources
 
 | Source | Kind | Country | Releases it confirms |
 |---|---|---|---|
@@ -109,33 +117,37 @@ Made by `tools/build.mjs`. 47 independent sources in all. Two websites of one co
 | [LiveCarModel](https://livecarmodel.com/) | Shop | United States | 421 |
 | [Treasured Models](https://treasuredmodels.com/) | Shop | Canada | 374 |
 | [Anthony's Diecasts](https://anthonysdiecasts.com.au/) | Shop | Australia | 362 |
-| [Mobile Garage HK](https://www.mobilegaragehk.com/) | Shop | Hong Kong | 325 |
+| [Mobile Garage HK](https://www.mobilegaragehk.com/) | Shop | Hong Kong | 324 |
 | [Downskale](https://downskale.com/) | Shop | United States | 245 |
 | [minigt.eu shop](https://www.minigt.eu/) | Shop | Czech Republic | 233 |
 | [Hanz Driven](https://hanzdriven.com/) | Shop | Canada | 232 |
 | [Diecast Models Wholesale](https://www.diecastmodelswholesale.com/), [Diecast Model Cars Wholesale (modelcars.com)](https://modelcars.com/) | Shop | United States | 229 |
 | [GT Hobby Store](https://gthobbystore.us/) | Shop | United States | 225 |
-| [Top Collectibles](https://topcollectibles.com/) | Shop | United States | 196 |
+| [Top Collectibles](https://topcollectibles.com/) | Shop | United States | 195 |
 | [Metro Hobbies](https://www.metrohobbies.com.au/) | Shop | Australia | 176 |
-| [JR Collectibles](https://jrcollectibles.eu/) | Shop | European Union | 166 |
 | [Little Lucas Toys](https://littlelucastoys.com/) | Shop | United States | 165 |
+| [JR Collectibles](https://jrcollectibles.eu/) | Shop | European Union | 165 |
 | [Diecast USA](https://diecastusa.com/) | Shop | United States | 149 |
 | [1-64 Specialist](https://www.1-64specialist.com/) | Shop | Italy | 138 |
 | [Krazy Caterpillar](https://krazycaterpillar.com/) | Shop | India | 137 |
+| [Miniature Toy Shop](https://miniaturetoyshop.com/) | Shop | India | 108 |
 | [Diecast Silk Road](https://diecastsilkroad.com/) | Shop | India | 70 |
 | [JCar Diecast](https://www.jcardiecast.com/) | Shop | United States | 68 |
 | [House of Cars Virginia](https://houseofcarsvirginia.com/) | Shop | United States | 54 |
 | [303 Diecast Shop](https://www.303diecastshop.in/) | Shop | India | 52 |
 | [Karz and Dolls](https://www.karzanddolls.com/) | Shop | India | 49 |
+| [Mini Toys World](https://minitoysworld.com/) | Shop | India | 38 |
 | [Lot 57 Supplies](https://lot57suppliesdiecastshop.com/) | Shop | United States | 34 |
 | [Torque Tribe](https://torquetribe.in/) | Shop | India | 33 |
 | [Tooney Wheels](https://tooneywheels.in/) | Shop | India | 24 |
 | [Toy Marche](https://www.toymarche.com/) | Shop | India | 20 |
+| [1isto64](https://1isto64.com/) | Shop | India | 17 |
 | [Weye Model Cars](https://weyemodelcars.com/) | Shop | Hong Kong | 15 |
 | [Not a Toy](https://www.notatoy.in/) | Shop | India | 12 |
 | [Awesome Diecast](https://www.awesomediecast.com/) | Shop | United States | 12 |
 | [Kollectibles](https://kollectibles.in/) | Shop | India | 5 |
 | [The Super Toys](https://thesupertoys.in/) | Shop | India | 3 |
+| [Gift Galaxy](https://www.giftgalaxy.in/) | Shop | India | 1 |
 
 ## Almost Real: 27 independent sources
 
@@ -155,16 +167,16 @@ Made by `tools/build.mjs`. 47 independent sources in all. Two websites of one co
 | [Diecast Silk Road](https://diecastsilkroad.com/) | Shop | India | 18 |
 | [1-64 Specialist](https://www.1-64specialist.com/) | Shop | Italy | 17 |
 | [STM Diecast](https://stmdiecast.com/) | Shop | United States | 12 |
-| [Downskale](https://downskale.com/) | Shop | United States | 9 |
 | [Weye Model Cars](https://weyemodelcars.com/) | Shop | Hong Kong | 9 |
+| [Downskale](https://downskale.com/) | Shop | United States | 9 |
 | [JR Collectibles](https://jrcollectibles.eu/) | Shop | European Union | 7 |
 | [Mini Model Shop](https://minimodelshop.co.uk/) | Shop | United Kingdom | 6 |
 | [303 Diecast Shop](https://www.303diecastshop.in/) | Shop | India | 5 |
 | [minigt.eu shop](https://www.minigt.eu/) | Shop | Czech Republic | 5 |
 | [House of Cars Virginia](https://houseofcarsvirginia.com/) | Shop | United States | 4 |
-| [Metro Hobbies](https://www.metrohobbies.com.au/) | Shop | Australia | 3 |
 | [Model Cars Houston](https://modelcarshouston.com/) | Shop | United States | 3 |
 | [The Super Toys](https://thesupertoys.in/) | Shop | India | 3 |
+| [Metro Hobbies](https://www.metrohobbies.com.au/) | Shop | Australia | 3 |
 | [Tooney Wheels](https://tooneywheels.in/) | Shop | India | 2 |
 | [JCar Diecast](https://www.jcardiecast.com/) | Shop | United States | 2 |
 | [Awesome Diecast](https://www.awesomediecast.com/) | Shop | United States | 1 |

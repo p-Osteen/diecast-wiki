@@ -49,7 +49,7 @@ def _mini(text, loose):
         elif kind in ("MGTAC", "MGTOM"):
             code = f"{kind}{number:02d}"
         elif kind == "QZ":
-            code = f"QZ{number:05d}" if len(m[3]) > 3 else f"QZ{number:03d}01"  # QZ001 is the first colour, QZ00101
+            code = f"QZ{number:05d}" if len(m[3]) > 3 else f"QUBE-{number:03d}"  # three digits are the number on the box, not the code (merge.py knows which is which)
         else:
             if len(m[3]) < 3 or number > 9999 and number // 1000 != 64:
                 continue

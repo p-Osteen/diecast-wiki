@@ -379,6 +379,7 @@ button.prog-row:active{background:var(--panel-2)}
 .range:active{transform:scale(.96)}
 .range[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--panel)}
 .range[aria-pressed="true"] small{color:inherit;opacity:.7}
+.more-link{margin-left:auto;background:none;border:0;padding:0;font:inherit;font-size:14px;font-weight:500;letter-spacing:0;color:var(--reg);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .pill.st.announced{color:var(--exc)}
 .pill.st.cancelled{color:var(--bad)}
 .pill.type{background:var(--exc-bg);color:var(--exc)}

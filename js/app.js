@@ -24,7 +24,7 @@
   function fmtDate(d, short) {
     if (!d) return '';
     let m;
-    if ((m = /^(\d{4})-(\d{2})(-\d{2})?$/.exec(d))) { const n = MONTHS[+m[2] - 1]; return `${short ? n.slice(0, 3) : n} ${m[1]}`; }
+    if ((m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(d))) { const n = MONTHS[+m[2] - 1]; return `${m[3] ? +m[3] + ' ' : ''}${short ? n.slice(0, 3) : n} ${m[1]}`; }
     if ((m = /^(\d{4})-(Q[1-4])$/.exec(d))) return `${m[2]} ${m[1]}`;
     return d;
   }
@@ -191,7 +191,7 @@
   let nth = 0;                                      // the first photos on the page load at once, the rest when they come near
   const carUrl = id => `r/${encodeURIComponent(id)}/`;
   const NOW = new Date().toISOString().slice(0, 7) + '-99';
-  const WHEN = { r: 'Release', p: 'Expected', s: 'In shops by', m: 'Release', a: 'Reported' };
+  const WHEN = { r: 'Release', p: 'Expected', s: 'In shops by', a: 'Announced' };
   function card(r) {
     const special = r.t !== 'Regular', extra = [r.x && '★ ' + r.x, r.w.length && '× ' + r.w.slice(0, 2).join(', '), r.l && r.l.toLocaleString('en') + ' pcs'].filter(Boolean).join(' · ');
     const img = r.h ? `<img ${nth++ < 6 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" src="img/thumbs/${esc(encodeURIComponent(r.id))}.webp" alt="${esc(r.n)}">` : `<div class="noimg">Image not available</div>`;
@@ -202,7 +202,7 @@
         <h3 title="${esc(r.n)}">${esc(r.n).replace(/ – /g, '\u00a0– ')}</h3>
         <div class="sku">${r.c ? `<code>${esc(r.c)}</code>` : ''}${r.k ? `<span>${esc(r.k)}</span>` : ''}</div>
         <div class="evt" title="${esc(extra)}">${esc(extra) || '&nbsp;'}</div>
-        <dl class="dates"><div><dt>${r.s === 'cancelled' ? 'Was planned' : r.sk > NOW ? 'Expected' : WHEN[r.b] || 'Release'}</dt><dd>${r.d ? esc(fmtDate(r.d, true)) : r.s === 'released' ? 'Not known' : 'TBA'}</dd></div><div><dt>${brand() ? esc(brand().range) : 'Brand'}</dt><dd title="${esc(r.g)}">${esc(brand() ? rangeOf(r) : BRANDS[r.brand].name)}</dd></div></dl>
+        <dl class="dates"><div><dt>${r.s === 'cancelled' ? 'Was planned' : r.sk > NOW && r.b !== 'a' ? 'Expected' : WHEN[r.b] || 'Release'}</dt><dd${r.i ? ` title="${esc(fmtDate(r.d))}, ${esc(r.i)} IST"` : ''}>${r.d ? esc(fmtDate(r.d, true)) : r.s === 'released' ? 'Not known' : 'TBA'}</dd></div><div><dt>${brand() ? esc(brand().range) : 'Brand'}</dt><dd title="${esc(r.g)}">${esc(brand() ? rangeOf(r) : BRANDS[r.brand].name)}</dd></div></dl>
       </div></a>`;
   }
   const STEP = 48;
@@ -235,6 +235,14 @@
     const i = plan.findIndex(g => String(g.k) === k); if (i < 0) return;
     drawTo(plan.slice(0, i).reduce((n, g) => n + g.items.length, 0) + 24);
     document.getElementById(groupId(plan[i].k)).scrollIntoView({ behavior: reduceMotion() || i > 3 ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  // What came out last: only cars whose release is confirmed, by the day and time the first shop had them
+  const RECENT = 8;
+  function recent(all) {
+    if (inList() || filtering() || st.group !== 'date' || st.sort !== 'desc') return '';
+    const list = sorted(all.filter(r => r.s === 'released' && r.d.length === 10 && r.b === 'r')).slice(0, RECENT);
+    return list.length < 4 ? '' : `<section class="group" id="recent"><h2>Recent releases <button type="button" class="more-link" data-act="stat" data-id="released">View all released</button></h2><div class="grid ${layout}">${list.map(card).join('')}</div></section>`;
   }
 
   /* ---------------- views ---------------- */
@@ -281,7 +289,7 @@
         : count + (st.view === 'shared' ? sharedHead(have, want) : collectionHead(have, want)) + (plan.length ? LIST : NO_MATCH());
     } else {
       setPlan(grouped(sorted(list)));
-      view.innerHTML = list.length ? count + LIST : NO_MATCH();
+      view.innerHTML = list.length ? count + recent(all) + LIST : NO_MATCH();
     }
     drawMore(); if ($('#more')) near.observe($('#more'));
     renderJump();
@@ -301,7 +309,7 @@
   function renderAll() {
     const all = scope();
     renderTabs(); renderStats(all); renderRanges(); renderControls(all); renderView(all); writeHash();
-    $('#snap').textContent = db.updated ? 'Updated ' + fmtDate(db.updated) + ' · ' : '';
+    $('#snap').textContent = db.updated ? 'Updated ' + fmtDate(db.updated.slice(0, 7)) + ' · ' : '';
   }
 
   /* ---------------- the collection ---------------- */
@@ -525,7 +533,8 @@
       db.updated = all.map(([, d]) => d.updated).sort().at(-1);
       // Left out of the files when empty, to keep them small
       const EMPTY = { c: '', k: '', m: '', d: '', b: '', x: '', l: 0, w: [], v: [], p: 0, q: 2, e: '1:64', pb: '', nd: 0, df: 0, h: 0, a: '', t: 'Regular', s: 'released' };
-      db.releases = all.flatMap(([id, d]) => d.releases.map(r => { const o = Object.assign({ brand: id }, EMPTY, r); o.sk = sortKey(o.d); byId.set(o.id, o); return o; }));
+      db.releases = all.flatMap(([id, d]) => d.releases.map(r => { const o = Object.assign({ brand: id }, EMPTY, r); o.sk = sortKey(o.d) + (o.i ? 'T' + o.i : '');   // the day and, where a shop's time stamp gives it, the minute
+         byId.set(o.id, o); return o; }));
       readHash(); renderAll(); backToPlace(); saveForOffline();
     })
     .catch(err => {

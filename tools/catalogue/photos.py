@@ -11,6 +11,7 @@ so nothing is fetched twice and a photo keeps its file name. To choose photos ag
     python tools/catalogue/photos.py            everything still missing
     python tools/catalogue/photos.py MGT00001   only these
 """
+import collections
 import concurrent.futures
 import io
 import json
@@ -213,6 +214,20 @@ def main(only=()):
     def save():
         with open(INDEX, "w", encoding="utf-8") as f:
             f.write("{\n" + ",\n".join(f"{json.dumps(k)}: {json.dumps(v, ensure_ascii=False, separators=(',', ':'))}" for k, v in sorted(index.items())) + "\n}\n")
+
+    # A source that turns out to show another car (a corrected code, a listing matched better) takes its photos along
+    urls = lambda r: {p["url"] for p in r["pictures"] + r["chase"]}
+    shown_by = collections.defaultdict(set)
+    for r in releases:
+        for url in urls(r):
+            shown_by[url].add(r["id"])
+    moved = [i for i, r in by_id.items() if i in index and any(p["url"] not in urls(r) and shown_by[p["url"]] for p in index[i].get("photos", []) + index[i].get("chase", []))]
+    print("photos that belong to another car:", len(moved), moved[:12], flush=True)
+    for rid in moved:
+        del index[rid]
+        shutil.rmtree(os.path.join(FULL, rid), ignore_errors=True)
+        if os.path.exists(os.path.join(THUMBS, rid + ".webp")):
+            os.remove(os.path.join(THUMBS, rid + ".webp"))
 
     # Anything with fewer photos than it could have. Addresses that failed before are remembered under "bad" and skipped
     todo = [r for r in releases if (not only or r["id"] in only) and (len(index.get(r["id"], {}).get("photos", [])) < MOST or r["chase"] and not index[r["id"]].get("chase"))]

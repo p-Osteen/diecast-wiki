@@ -28,7 +28,7 @@ CASES = [
     ("MINI GT", "BBR Model #6417: Maserati MC12", [("BBR64017", [])]),
     ("MINI GT", "BBR Models #040: Ferrari 599XX EVO", [("BBR64040", [])]),
     ("MINI GT", "MGT64001", [("BBR64001", [])]),
-    ("MINI GT", "QZ001", [("QZ00101", [])]),
+    ("MINI GT", "QZ001", [("QUBE-001", [])]),
     ("Pop Race", "PR640571", [("PR640571", [])]),
     ("Pop Race", "PR64-0432", [("PR640432", [])]),
     ("Pop Race", "PR64-96", [("PR640096", [])]),

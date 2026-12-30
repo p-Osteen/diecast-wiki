@@ -1,4 +1,5 @@
 """One reader per kind of source. Each yields sightings: what one source says about one product, nothing merged."""
+import datetime
 import html
 import json
 import os
@@ -54,7 +55,17 @@ def sighting(brand, title, url, code="", versions=(), images=(), **more):
 
 # ---------------------------------------------------------------- shops
 
-def _listing(source, title, url, sku="", vendor="", kind="", tags=(), body="", images=(), listed=None, available=None, variants=()):
+def on_sale_since(created, published):
+    """(moment, sure): when a listing went on sale. A shop that shows an old listing again only proves that it had the car by then."""
+    if not published:
+        return created or "", bool(created)
+    if not created or published <= created:
+        return published, True
+    days = (datetime.datetime.fromisoformat(published) - datetime.datetime.fromisoformat(created)).days
+    return published, days <= 10
+
+
+def _listing(source, title, url, sku="", vendor="", kind="", tags=(), body="", images=(), listed=None, available=None, variants=(), waiting=False, sure=True, first=None):
     """Shared by every shop: turns one product into sightings, or nothing if it is not one of our cars."""
     title = html.unescape(title or "")
     brand = brand_of(title, vendor, kind, sku)
@@ -79,8 +90,12 @@ def _listing(source, title, url, sku="", vendor="", kind="", tags=(), body="", i
             have.extend(v for v in versions if v not in have)
         if found and part is title:
             break
+    if not found and brand == "MINI GT" and source.get("number_last"):  # "... Gulf Blue with Black Livery #1365 BOX"
+        m = re.search(r"#(?:KHM)?(\d{3,4})\s*\(?(?:BOX|BLISTER)?\)?\s*(?:\W*pre-?\s?order\W*)?$", title, re.I)
+        if m:
+            found[f"KHMG{m[1]}" if re.search(r"kaido", title, re.I) else f"MGT{int(m[1]):05d}"] = []
     if not found:
-        for code, versions in codes.read(brand, title, loose=True) or codes.read(brand, " ".join(i.rsplit("/", 1)[-1].split("?")[0].replace("_", " ") for i in images[:3])):
+        for code, versions in codes.read(brand, " ".join(skus), loose=True) or codes.read(brand, title, loose=True) or codes.read(brand, " ".join(i.rsplit("/", 1)[-1].split("?")[0].replace("_", " ") for i in images[:3])):
             found[code] = versions
             break
     if any(re.match(r"MGTAC|MGTOM", c) for c in found):
@@ -89,7 +104,7 @@ def _listing(source, title, url, sku="", vendor="", kind="", tags=(), body="", i
         return
     plain = re.sub(r"<[^>]+>", " ", html.unescape(body or ""))
     chase = bool(re.search(r"\bchase\b", re.sub(r"chance of(?: a)? chase|chase possible|possible chase", "", title, flags=re.I), re.I))
-    pre = bool(text.PREORDER.search(" ".join([title, *skus, *tags])))
+    pre = waiting or bool(text.PREORDER.search(" ".join([title, *skus, *tags])))
     promised = text.eta(f"{title} . {plain[:1500]}") or (pre and next((d for d in (text.date(t) for t in tags if re.search(r"20[23]\d", t)) if d), None)) or None
     if pre and not promised:
         promised = text.date(" ".join(s for s in skus if "PRE-ORDER" in s.upper()).replace("-", " ")) or None
@@ -102,16 +117,29 @@ def _listing(source, title, url, sku="", vendor="", kind="", tags=(), body="", i
         for side, word in (("LHD", r"\bLHD\b|left[- ]hand"), ("RHD", r"\bRHD\b|right[- ]hand")):
             if re.search(word, title, re.I) and side not in versions:
                 versions.append(side)
-        yield sighting(brand, title, url, code, versions, images, pre=pre, eta=promised, listed=None if pre else (listed or "")[:10], first=(listed or "")[:10],
+        yield sighting(brand, title, url, code, versions, images, pre=pre, eta=promised, listed=None if pre else listed, first=(first or listed or "")[:10],
+                       now=bool(source.get("stock") and available and not pre), again=bool(listed and not pre and not sure),
                        limited=text.limited(title) or text.limited(plain[:2500], prose=True), exclusive=text.exclusive(f"{title} | {' | '.join(tags)}"), scale=scale if scale != "1:64" else None)
 
 
 def shopify(source):
-    host = source["host"]
-    rows = {}
+    host, fresh = source["host"], 0.5 if source.get("stock") else 3.0
+    rows, waiting = {}, set()
+    for shelf in source.get("waiting", []):  # shops that keep their pre-orders apart and do not say so in the name
+        for page in range(1, 40):
+            data = net.get_json(f"https://{host}/collections/{shelf}/products.json?limit=250&page={page}", max_age_days=fresh)
+            if not data or not data.get("products"):
+                break
+            waiting |= {p["id"] for p in data["products"]}
+    for shelf in source.get("arrived", []):
+        for page in range(1, 40):
+            data = net.get_json(f"https://{host}/collections/{shelf}/products.json?limit=250&page={page}", max_age_days=fresh)
+            if not data or not data.get("products"):
+                break
+            waiting -= {p["id"] for p in data["products"]}
     for path in [""] + [f"/collections/{c}" for c in source.get("collections", [])]:
         for page in range(1, 101):
-            data = net.get_json(f"https://{host}{path}/products.json?limit=250&page={page}")
+            data = net.get_json(f"https://{host}{path}/products.json?limit=250&page={page}", max_age_days=fresh)
             if not data or not data.get("products"):
                 break
             for p in data["products"]:
@@ -122,21 +150,26 @@ def shopify(source):
         head = " ".join([p["title"], p.get("vendor") or "", p.get("product_type") or "", *[v.get("sku") or "" for v in variants]])
         if not OURS.search(head):
             continue
-        # A shop re-publishes old products, so the first day it was entered is the useful one
+        since, sure = on_sale_since(p.get("created_at"), p.get("published_at"))
+        deposit = any(o.get("name", "").lower() == "deposit" for o in p.get("options") or []) or any(t.lower().startswith("deposit=") for t in tags)
         yield from _listing(source, p["title"], f"https://{host}/products/{p['handle']}", (variants[0].get("sku") or "") if variants else "", p.get("vendor") or "", p.get("product_type") or "",
-                            tags, p.get("body_html") or "", [i["src"].split("?")[0] for i in p.get("images", []) if i.get("src")], p.get("created_at"), variants=variants)
+                            tags, p.get("body_html") or "", [i["src"].split("?")[0] for i in p.get("images", []) if i.get("src")], since, any(v.get("available") for v in variants), variants,
+                            waiting=deposit or p["id"] in waiting, sure=sure, first=p.get("created_at"))
 
 
 def woocommerce(source):
     for query in source["queries"]:
         for page in range(1, 40):
-            raw = net.get(f"https://{source['host']}/wp-json/wc/store/v1/products?search={urllib.parse.quote(query)}&per_page=100&page={page}") or ""
+            raw = net.get(f"https://{source['host']}/wp-json/wc/store/v1/products?search={urllib.parse.quote(query)}&per_page=100&page={page}", max_age_days=0.5 if source.get("stock") else 3.0) or ""
             start = raw.find('[{"id"')  # some shops print markup before the data
             data = json.loads(raw[start:]) if start >= 0 else None
             if not isinstance(data, list) or not data:
                 break
             for p in data:
-                yield from _listing(source, p.get("name"), p.get("permalink"), p.get("sku") or "", kind=" ".join(c.get("name", "") for c in p.get("categories") or []),
+                shelves = " ".join(c.get("name", "") for c in p.get("categories") or [])
+                day = re.match(r"TW-(\d\d)(\d\d)(\d\d)-", p.get("sku") or "") if source.get("dated_sku") else None  # Tooney Wheels numbers its listings by day
+                yield from _listing(source, p.get("name"), p.get("permalink"), p.get("sku") or "", kind=shelves, available=p.get("is_in_stock") and p.get("is_purchasable"), waiting=bool(re.search(r"pre-?\s?order", shelves, re.I)),
+                                    listed=f"20{day[3]}-{day[2]}-{day[1]}" if day else None,
                                     tags=[t.get("name", "") for t in p.get("tags") or []], body=f"{p.get('short_description')} {p.get('description')}", images=[i["src"] for i in p.get("images") or [] if i.get("src")])
             if len(data) < 100:
                 break
@@ -144,15 +177,40 @@ def woocommerce(source):
 
 def karzanddolls(source):
     for path in source["paths"]:
-        page = net.get(f"https://{source['host']}/{path}")
+        page = net.get(f"https://{source['host']}/{path}", max_age_days=0.5)
         m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page or "", re.S)
         if not m:
             continue
         for value in json.loads(m[1])["props"]["pageProps"].values():
             for p in value if isinstance(value, list) else []:
                 if isinstance(p, dict) and p.get("pro_name"):
-                    yield from _listing(source, p["pro_name"], f"https://{source['host']}/{path}", p.get("sku") or "", tags=["pre-order"] if "pre-order" in path or p.get("is_preorder") else [],
+                    yield from _listing(source, p["pro_name"], f"https://{source['host']}/{path}", p.get("sku") or "", waiting="pre-order" in path or bool(p.get("is_preorder")), available=bool(p.get("in_stock")),
+                                        listed=min((i["created_at"].split(".")[0] + "+00:00" for i in p.get("prd_images") or [] if isinstance(i, dict) and i.get("created_at")), default=None),  # the photos are added when the car goes on sale
                                         images=[source["images"] + i["pro_images"] for i in p.get("prd_images") or [] if isinstance(i, dict) and i.get("pro_images")])
+
+
+def onesixtyfour(source):
+    """1isto64.com: names and stock on its brand pages, no codes and no dates."""
+    for shelf, brand in source["paths"].items():
+        seen = set()
+        for page in range(1, 20):
+            soup = BeautifulSoup(net.get(f"https://{source['host']}/collections/{shelf}" + (f"?page={page}" if page > 1 else ""), max_age_days=0.5) or "", "lxml")
+            fresh = [a for a in soup.select('a[href*="/products/"]') if a["href"] not in seen]
+            if not fresh:
+                break
+            for a in fresh:
+                if a["href"] in seen:
+                    continue
+                seen.add(a["href"])
+                card = a
+                while card.parent and len({x["href"] for x in card.parent.select('a[href*="/products/"]')}) == 1:
+                    card = card.parent
+                words, img = re.sub(r"\s+", " ", card.get_text(" ")).strip(), card.select_one("img[alt]")
+                name = max((x.get_text(" ", strip=True) for x in card.select('a[href*="/products/"]')), key=len, default="") or (img["alt"] if img else "")
+                if len(name) < 8:
+                    continue
+                yield from _listing(source, name, urllib.parse.urljoin(f"https://{source['host']}", a["href"]), vendor=brand, waiting=bool(re.search(r"coming soon|pre-?order", words, re.I)),
+                                    available="sold out" not in words.lower())
 
 
 def prestashop(source):
@@ -310,7 +368,7 @@ def myminigt(source):
         if re.match(r"MGTAC|MGTOM", code):
             continue
         name = re.sub(r"^(?:KHMG|KHC|MGTS?|KH)\s?-?\d+\w*\s*[-–:]*\s*", "", title)
-        yield sighting("MINI GT", name, url, code, versions, [node.get("image")], date=text.date(node.get("releaseDate")), group=group if group.upper() != "REGULAR" else None,
+        yield sighting("MINI GT", name, url, code, versions, [node.get("image")], announced=text.date(node.get("releaseDate")), group=group if group.upper() != "REGULAR" else None,
                        pre="pre order" in said or "pre-order" in said, cancelled="cancelled" in said, make=(node.get("brand") or {}).get("name"), exclusive=text.exclusive(f"{title} | {group}"))
 
 
@@ -546,7 +604,7 @@ def snapshot(source):
     for row in rows:
         if text.SKIP.search(row["name"]) or re.search(r"container base|canopy|garage tool|figures? |wheel|set of 2|roof accessor|box set|trading cards? combo", row["name"], re.I):
             continue
-        yield sighting(row["brand"], row["name"], source["home"], date=row["date"], pre=row.get("planned"), versions=["Chase"] if re.search(r"chase", row["name"], re.I) else [], scale=None)
+        yield sighting(row["brand"], row["name"], source["home"], row.get("code", ""), date=row.get("date"), pre=row.get("planned") or row.get("pre"), eta=row.get("eta"), now=row.get("now"), rough=bool(source.get("rough")), versions=["Chase"] if re.search(r"chase", row["name"], re.I) else [])
 
 
-READERS = {f.__name__: f for f in (snapshot, shopify, woocommerce, karzanddolls, prestashop, bigcommerce, bachmann, modelcar, hlj, myminigt, official_minigt, diecastsociety, fandom)}
+READERS = {f.__name__: f for f in (snapshot, shopify, woocommerce, karzanddolls, onesixtyfour, prestashop, bigcommerce, bachmann, modelcar, hlj, myminigt, official_minigt, diecastsociety, fandom)}
