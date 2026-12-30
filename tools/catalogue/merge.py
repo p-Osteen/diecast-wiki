@@ -186,9 +186,14 @@ def pick_date(brand, rows):
             # Confirmed: a shop whose shelves were read today sells it, the maker's own shop has it, a catalogue agrees, or two shops do
             alone = not date and len({owner(r) for _, r in shops}) == 1 and not any(r.get("now") or r["source"] in ("tarmac", "kaido") for _, r in shops)
             result.update(date=first[:10], at=first if len(first) > 10 else None, basis="first seen in shops" if alone else "release")
+    # The release in mainland China comes first and counts for the whole world. Planned dates of wikis don't matter then, only a car that shops had long before is a restock
+    china = min((moment(r["china"]) for r in rows if r.get("china")), default=None)
+    if china and len({owner(r) for at, r in shops if months(china) - months(at) > 2}) < 3:
+        said = {s: d for s, d in said.items() if len(d) == 10}
+        result.update(date=china[:10], at=china, basis="release")
     if result["date"]:
         value = month_number(result["date"])
-        result["dated"] = {BY_ID[s].get("owner", s) for s in said if abs(month_number(said[s]) - value) <= (6 if exact(said[s]) == 0 else 4)} | {owner(r) for at, r in shops if abs(month_number(at) - value) <= 4}
+        result["dated"] = {BY_ID[s].get("owner", s) for s in said if abs(month_number(said[s]) - value) <= (6 if exact(said[s]) == 0 else 4)} | {owner(r) for at, r in shops if abs(month_number(at) - value) <= 4} | {owner(r) for r in rows if r.get("china")}
         result["off"] = {s: said[s] for s in said if abs(month_number(said[s]) - value) > (12 if 0 in (exact(said[s]), exact(result["date"])) else 6) and not (s in ("hlj", "hobbysearch") and month_number(said[s]) > value)}
         return result
     waiting = {owner(r): r["eta"] for r in rows if r.get("eta") and (r.get("pre") or r["source"] in EARLY)}
@@ -206,7 +211,7 @@ def pick_date(brand, rows):
 
 def pick_status(rows, when):
     date, basis = when["date"], when["basis"]
-    selling = any(r.get("now") and not vague(r) for r in rows)  # a shop whose shelves were read today sells it
+    selling = any(r.get("now") and not vague(r) or r.get("china") for r in rows)  # a shop whose shelves were read today sells it, or it came out in China
     if any(r.get("cancelled") for r in rows) and not selling and not any(r["source"] == "tsm" and r.get("status") == "Released" for r in rows):
         # Some cancelled cars came back years later: then several shops have them, or Japan gives the exact day
         if len({owner(r) for _, r in when["shops"]}) < 2 and not any(r["source"] in ("hlj", "hobbysearch") and r.get("date") and not r.get("pre") and len(said_date(r)) == 10 for r in rows):
@@ -241,6 +246,7 @@ def nice(name):
     name = re.sub(r"\s+1[:/](?:18|43|64)$|\s*[,/]?\s*(?:LE\s?)?\d{2,5}\s?pcs\.?$|\s*/\s*LE\s?\d+$|\s*(?:by )?Almost Real!?$|^AR\s+(?=[A-Z][a-z])", "", name)
     name = re.sub(r'\s*"\s*"\s*(?:series\b)?', " ", name, flags=re.I)
     name = re.sub(r"\s{2,}", " ", name).strip(" -–&")
+    name = re.sub(r"\b(Z-Tune)(?:\s+\1)+\b", r"\1", name, flags=re.I)
     if name.count('"') % 2:
         name = name.replace('"', "")
     if name.count("(") > name.count(")"):

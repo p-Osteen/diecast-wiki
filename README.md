@@ -20,7 +20,8 @@ Joint releases (Tarmac Works × MINI GT, BBR × Almost Real, Schuco, Minichamps 
 ## When is a car released?
 
 - **On sale in a shop means released.** Fifteen Indian shops (marked `stock` in `tools/collect/sources.py`) are read afresh on every run. A car they sell that is not a pre-order is released.
-- **The release date is the first moment a shop had it in stock**, taken from the shop's own time stamp and shown in Indian time. It is confirmed by one of those shops, the maker's own shop, a catalogue or two other shops. With only one other shop the site says "In shops by".
+- **The mainland China release is the release date for the whole world.** MINI GT comes out there first, a batch at a time, and reaches other countries 8 to 14 days later. My MiniGT's batch lists are read on every run. The exact moments since May 2026 come from the MINI GT Fan Club on Facebook, read by hand into `tools/collect/snapshots/china_batches.json`.
+- **For everything else the release date is the first moment a shop anywhere had it in stock**, taken from the shop's own time stamp and shown in Indian time. It is confirmed by one of those shops, the maker's own shop, a catalogue or two other shops. With only one other shop the site says "In shops by".
 - Announcements are not releases: My MiniGT and the news give the month a car was announced. Japan's exact days are right, but the last day of a month is only a plan.
 - Miniature Toy Shop asks robots to stay away. Its shelves were read by hand and are stored in `tools/collect/snapshots/miniaturetoyshop.json`; the weekly update does not visit it.
 

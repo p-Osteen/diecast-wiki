@@ -55,6 +55,17 @@ def test_one_foreign_shop_alone_is_not_yet_a_confirmation():
     assert read(*ANNOUNCED, car("kaido", listed="2026-12-24T13:18:05-08:00"))[2] == "release"
 
 
+def test_mainland_china_comes_first_and_counts_for_the_world():
+    china = [car("myminigt-batches", name="", china="2026-12-17T11:37:49+00:00"), car("fanclub", name="", china="2026-12-17T15:32:00+05:30")]
+    assert read(*ANNOUNCED, *WAITING, *china) == ("2026-12-17", "2026-12-17T15:32", "release", "released")
+    assert read(*ANNOUNCED, car("wiki-minigt", date="2025-01"), car("krazy", listed="2026-12-28T17:00:00+05:30", now=True), *china)[1] == "2026-12-17T15:32"
+
+
+def test_a_second_batch_in_china_is_a_restock():
+    old = [car(shop, listed="2025-06-10T10:00:00+05:30") for shop in ("krazy", "treasured", "anthonys")]
+    assert read(car("myminigt", announced="2025-01"), *old, car("fanclub", name="", china="2026-12-17T15:32:00+05:30"))[0] == "2025-06-10"
+
+
 def test_shops_that_list_early_prove_nothing():
     assert read(*ANNOUNCED, *WAITING, car("mobilegarage", listed="2026-08-09T10:00:00+08:00", eta="2027-Q3"))[3] == "preorder"
 

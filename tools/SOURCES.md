@@ -1,26 +1,27 @@
 # Sources
 
-Made by `tools/build.mjs`. 53 independent sources in all. Two websites of one company count as one. Last read on 2026-12-30.
+Made by `tools/build.mjs`. 54 independent sources in all. Two websites of one company count as one. Last read on 2026-12-30.
 
 | Brand | Independent sources | Releases | 3 or more sources | 2 sources | 1 source | Date not confirmed | Dates differ | No code | No photo |
 |---|---|---|---|---|---|---|---|---|---|
-| MINI GT | 47 | 2,063 | 1,517 | 122 | 424 | 546 | 17 | 12 | 16 |
+| MINI GT | 48 | 2,063 | 1,517 | 123 | 423 | 535 | 14 | 12 | 16 |
 | Tarmac Works | 39 | 1,582 | 1,096 | 154 | 332 | 216 | 17 | 37 | 10 |
 | Pop Race | 39 | 732 | 524 | 80 | 128 | 109 | 10 | 64 | 5 |
 | Almost Real | 27 | 290 | 54 | 54 | 182 | 240 | 0 | 17 | 90 |
 
-## MINI GT: 47 independent sources
+## MINI GT: 48 independent sources
 
 | Source | Kind | Country | Releases it confirms |
 |---|---|---|---|
 | [MINI GT (TSM-Model)](https://minigt.tsm-models.com/) | Maker | Hong Kong | 1,210 |
 | [Kaido House shop](https://kaidohouse.com/) | Maker | United States | 80 |
-| [My MiniGT](https://myminigt.com/) | Catalogue | Community | 2,025 |
+| [My MiniGT](https://myminigt.com/), [My MiniGT release batches](https://myminigt.com/news) | Catalogue | Community | 2,026 |
 | [modelcar.com price guide](https://www.modelcar.com/) | Catalogue | Netherlands | 572 |
 | [HobbyLink Japan](https://www.hlj.com/) | Catalogue | Japan | 542 |
 | [MINI GT Wiki (Fandom)](https://minigt.fandom.com/) | Fan wiki | Community | 1,066 |
 | [Bachmann Europe (UK distributor)](https://www.bachmann.co.uk/category/die-cast-and-readymade/minigt) | Distributor | United Kingdom | 397 |
 | [DiecastSociety news](https://diecastsociety.com/) | News | Canada | 907 |
+| [MINI GT Fan Club (Facebook group)](https://www.facebook.com/groups/274574177188174/) | News | Community | 139 |
 | [LiveCarModel](https://livecarmodel.com/) | Shop | United States | 1,007 |
 | [1-64 Specialist](https://www.1-64specialist.com/) | Shop | Italy | 994 |
 | [Anthony's Diecasts](https://anthonysdiecasts.com.au/) | Shop | Australia | 926 |
@@ -52,7 +53,7 @@ Made by `tools/build.mjs`. 53 independent sources in all. Two websites of one co
 | [Karz and Dolls](https://www.karzanddolls.com/) | Shop | India | 111 |
 | [Lot 57 Supplies](https://lot57suppliesdiecastshop.com/) | Shop | United States | 105 |
 | [Weye Model Cars](https://weyemodelcars.com/) | Shop | Hong Kong | 79 |
-| [Torque Tribe](https://torquetribe.in/) | Shop | India | 73 |
+| [Torque Tribe](https://torquetribe.in/) | Shop | India | 74 |
 | [303 Diecast Shop](https://www.303diecastshop.in/) | Shop | India | 64 |
 | [Mini Toys World](https://minitoysworld.com/) | Shop | India | 45 |
 | [Hobbytech Toys](https://www.hobbytechtoys.com.au/) | Shop | Australia | 29 |

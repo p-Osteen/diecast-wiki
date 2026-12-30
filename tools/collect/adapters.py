@@ -607,4 +607,20 @@ def snapshot(source):
         yield sighting(row["brand"], row["name"], source["home"], row.get("code", ""), date=row.get("date"), pre=row.get("planned") or row.get("pre"), eta=row.get("eta"), now=row.get("now"), rough=bool(source.get("rough")), versions=["Chase"] if re.search(r"chase", row["name"], re.I) else [])
 
 
-READERS = {f.__name__: f for f in (snapshot, shopify, woocommerce, karzanddolls, onesixtyfour, prestashop, bigcommerce, bachmann, modelcar, hlj, myminigt, official_minigt, diecastsociety, fandom)}
+def batches(source):
+    """MINI GT reaches the shops of mainland China first, a batch at a time. `china` is when a batch came out there."""
+    if source.get("file"):
+        for batch in json.load(open(source["file"], encoding="utf-8"))["batches"]:
+            for code in batch["codes"]:
+                yield sighting("MINI GT", "", source["home"], code, china=batch["at"])
+        return
+    index = net.get("https://myminigt.com/sitemap.xml", max_age_days=3) or ""
+    for url in [html.unescape(u) for u in re.findall(r"<loc>([^<]+)</loc>", index) if re.search(r"post=new-release-\d\w\w-batch-of-", u)]:
+        for data in re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', net.get(url, max_age_days=7) or "", re.S):
+            for node in json.loads(data).get("@graph", []):
+                if node.get("@type") == "Article" and node.get("datePublished"):
+                    for code, _ in codes.read("MINI GT", node.get("articleBody", "").replace("*", " ")):
+                        yield sighting("MINI GT", "", url, code, china=node["datePublished"].split(".")[0].replace("Z", "") + "+00:00")
+
+
+READERS = {f.__name__: f for f in (batches, snapshot, shopify, woocommerce, karzanddolls, onesixtyfour, prestashop, bigcommerce, bachmann, modelcar, hlj, myminigt, official_minigt, diecastsociety, fandom)}

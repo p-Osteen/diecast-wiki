@@ -30,6 +30,9 @@ SOURCES = [
     # Distributors and news
     {"id": "bachmann", "name": "Bachmann Europe (UK distributor)", "host": "www.bachmann.co.uk", "home": "https://www.bachmann.co.uk/category/die-cast-and-readymade/minigt", "kind": "distributor", "country": "United Kingdom", "reader": "bachmann"},
     {"id": "dcs", "name": "DiecastSociety news", "home": "https://diecastsociety.com/", "kind": "news", "country": "Canada", "reader": "diecastsociety"},
+    # When MINI GT's batches come out in mainland China, which comes first
+    {"id": "myminigt-batches", "name": "My MiniGT release batches", "home": "https://myminigt.com/news", "kind": "news", "country": "Community", "reader": "batches", "owner": "myminigt"},
+    {"id": "fanclub", "name": "MINI GT Fan Club (Facebook group)", "home": "https://www.facebook.com/groups/274574177188174/", "kind": "news", "country": "Community", "reader": "batches", "file": "tools/collect/snapshots/china_batches.json"},
     # Shops
     _shop("mobilegarage", "Mobile Garage HK", "www.mobilegaragehk.com", "Hong Kong"),
     _shop("treasured", "Treasured Models", "treasuredmodels.com", "Canada"),

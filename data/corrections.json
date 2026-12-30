@@ -16,5 +16,15 @@
  "C100": {
   "name": "Porsche 911 (992) Carrera 4S TechArt Stage 3 Level Performance Lizard Green / Black",
   "why": "name completed from both sources that list it"
+ },
+ "MGT01250": {
+  "type": "Regular",
+  "range": "Regular releases",
+  "why": "sold everywhere; one shop lists it together with another car as a show set"
+ },
+ "MGT01251": {
+  "type": "Regular",
+  "range": "Regular releases",
+  "why": "sold everywhere; one shop lists it together with another car as a show set"
  }
 }
