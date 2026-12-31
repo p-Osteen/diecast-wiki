@@ -157,6 +157,48 @@ def shopify(source):
                             waiting=deposit or p["id"] in waiting, sure=sure, first=p.get("created_at"))
 
 
+def _embedded(page):
+    """The product a Shopify page carries in its scripts, as the shop itself describes it."""
+    best = None
+    for m in re.finditer(r"product[\"']?\s*:\s*(?=\{\s*[\"']id[\"']\s*:\s*\d+)|<script[^>]*json[^>]*>\s*(?=\{\s*\"id\"\s*:\s*\d+)", page):
+        try:
+            p = json.JSONDecoder(strict=False).raw_decode(page, m.end())[0]
+        except ValueError:
+            continue
+        if p.get("variants") and len(p) > len(best or {}):
+            best = p
+    return best
+
+
+def archived_shop(source):
+    """A maker's own product pages that left its shop, as kept by the Internet Archive."""
+    host = source["host"]
+    pages = {}
+    for scope in (f"www.{host}/*", f"{host}/*"):
+        listing = net.get_json(f"https://web.archive.org/cdx/search/cdx?url={scope}&output=json&fl=original,timestamp&collapse=urlkey&filter=statuscode:200&filter=mimetype:text/html"
+                               "&filter=original:.*/products/[^/?.]%2B$&limit=40000", max_age_days=30) or []
+        for address, moment in listing[1:]:
+            handle = urllib.parse.unquote(address.rsplit("/", 1)[-1]).lower()
+            english = not re.search(r"/(?:en-)?[a-z]{2}(?:-[a-z]{2})?/", address)
+            if (english, moment) > pages.get(handle, ((False, ""), ""))[0]:
+                pages[handle] = ((english, moment), address)
+    for handle, ((_, moment), address) in sorted(pages.items()):
+        if re.search(r"american-diorama|figures?-set|t-shirt|-tee\b|\bcap\b|catalog|collectors-guide|sticker|poster-|keychain|lanyard|tote", handle):
+            continue
+        page = net.get(f"https://web.archive.org/web/{moment}id_/{address}", max_age_days=9999)
+        p = _embedded(page or "")
+        if not p:
+            continue
+        variants = p.get("variants") or []
+        images = [re.sub(r"^//", "https://", i if isinstance(i, str) else i.get("src") or "").split("?")[0] for i in p.get("images") or p.get("media") or []]
+        made = (p.get("created_at") or p.get("published_at") or "")[:10]
+        for row in _listing(source, p.get("title") or "", f"https://web.archive.org/web/{moment}/{address}", (variants[0].get("sku") or "") if variants else "", p.get("vendor") or "", p.get("type") or "",
+                            [t for t in p.get("tags") or [] if isinstance(t, str)], p.get("description") or "", images, None, False, variants):
+            row.pop("pre", None)
+            row["known"] = made  # the shop had it in its list by then, which is not a release date
+            yield row
+
+
 def woocommerce(source):
     for query in source["queries"]:
         for page in range(1, 40):
@@ -242,8 +284,8 @@ def bigcommerce(source):
     """livecarmodel.com, fairfieldcollectibles.com: the code is on the product card."""
     for path, vendor in source["paths"].items():
         for page in range(1, 80):
-            soup = BeautifulSoup(net.get(f"https://{source['host']}/{path}/?page={page}") or "", "lxml")
-            cards = soup.select("article.card, li.product .card")
+            soup = BeautifulSoup(net.get(f"https://{source['host']}/{path}{'' if path.endswith('.html') else '/'}?page={page}") or "", "html.parser")
+            cards = [c for c in soup.select("article.card, li.product .card") if not c.select_one("article.card")]
             if not cards:
                 break
             for card in cards:
@@ -283,13 +325,14 @@ def modelcar(source):
     for path, brand in source["paths"].items():
         for page in range(1, 60):
             page_html = net.get(f"https://{source['host']}/modelcars/{path}?page={page}")
-            links = re.findall(r'<a href="(https://www\.modelcar\.com/modelcars/[^"]+)"\s+title="([^"]+)"', page_html or "")
+            links = re.findall(r'<a href="(https://www\.modelcar\.com/modelcars/[^"]+)"\s+title="([^"]+)".*?<img[^>]+?src="([^"]*)"', page_html or "", re.S)
             if not links:
                 break
-            for url, title in links:
+            for url, title, image in links:
                 for code, versions in codes.read(brand, title)[:1]:
                     scale = codes.ar_scale(code) if brand == "Almost Real" else scale_of(title)
-                    yield sighting(brand, title, url, code, versions, scale=scale if scale != "1:64" else None)
+                    # Its pictures are small, so only a car that nobody else has a picture of needs them
+                    yield sighting(brand, title, url, code, versions, [image] if "/pricewatch/" in image else [], scale=scale if scale != "1:64" else None)
 
 
 def hlj(source, budget=80):
@@ -623,4 +666,4 @@ def batches(source):
                         yield sighting("MINI GT", "", url, code, china=node["datePublished"].split(".")[0].replace("Z", "") + "+00:00")
 
 
-READERS = {f.__name__: f for f in (batches, snapshot, shopify, woocommerce, karzanddolls, onesixtyfour, prestashop, bigcommerce, bachmann, modelcar, hlj, myminigt, official_minigt, diecastsociety, fandom)}
+READERS = {f.__name__: f for f in (batches, snapshot, shopify, archived_shop, woocommerce, karzanddolls, onesixtyfour, prestashop, bigcommerce, bachmann, modelcar, hlj, myminigt, official_minigt, diecastsociety, fandom)}

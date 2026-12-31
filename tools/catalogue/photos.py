@@ -113,7 +113,7 @@ def check(url):
         image.load()
     except Exception:
         return None, "not a picture"
-    if min(image.size) < 150 or image.width < 240:
+    if min(image.size) < (90 if "www.modelcar.com" in url else 150) or image.width < (120 if "www.modelcar.com" in url else 240):
         return None, "too small"
     if image.mode in ("RGBA", "LA", "P"):
         image = image.convert("RGBA")
@@ -130,6 +130,7 @@ def store(image, path, wide, quality):
     copy.save(path, "WEBP", quality=quality, method=5)
 
 
+SMALL = ("modelcar",)  # 240 pixels wide, and a logo where it has none
 LAST = ("hlj", "dcs", "bachmann", "karz", "momaco", "tooney", "weye")  # slow servers, or small and old pictures
 
 MARKED = ("myminigt", "downskale")  # put their name across the picture
@@ -138,7 +139,9 @@ MARKED = ("myminigt", "downskale")  # put their name across the picture
 def candidates(r):
     """The best source's set first, then one photo of each other source, then the rest."""
     photos = [p for p in r["pictures"] if p["url"].startswith("https://")]
-    order = sorted(dict.fromkeys(p["source"] for p in photos), key=lambda s: 2 if s in LAST else s in MARKED)
+    order = sorted(dict.fromkeys(p["source"] for p in photos), key=lambda s: 3 if s in SMALL else 2 if s in LAST else s in MARKED)
+    if len(order) > 1:
+        order = [s for s in order if s not in SMALL]
     sets = [[p for p in photos if p["source"] == s] for s in order]
     return ([*sets[0][:MOST + 1], *[p for s in sets[1:] for p in s[:1]], *sets[0][MOST + 1:], *[p for s in sets[1:] for p in s[1:3]]] if sets else [])[:9]
 
@@ -234,8 +237,8 @@ def main(only=()):
     for r in releases:
         for url in urls(r):
             shown_by[url].add(r["id"])
-    moved = [i for i, r in by_id.items() if i in index and any(p["url"] not in urls(r) and shown_by[p["url"]] for p in index[i].get("photos", []) + index[i].get("chase", []))]
-    print("photos that belong to another car:", len(moved), moved[:12], flush=True)
+    moved = [i for i, r in by_id.items() if i in index and any(p["url"] in {c["url"] for c in r["chase"]} for p in index[i].get("photos", [])) or i in index and any(p["url"] not in urls(r) and shown_by[p["url"]] for p in index[i].get("photos", []) + index[i].get("chase", []))]
+    print("photos that belong elsewhere:", len(moved), moved[:12], flush=True)
     for rid in moved:
         del index[rid]
         shutil.rmtree(os.path.join(FULL, rid), ignore_errors=True)

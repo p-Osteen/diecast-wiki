@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 CACHE = os.path.join(ROOT, "cache", "web")
 AGENT = "Mozilla/5.0 (compatible; diecast-catalogue/1.0)"
 DELAY = 0.6  # seconds between two requests to one site
-SLOW = {"www.hlj.com": 4.0}  # sites that ask for a slower pace
+SLOW = {"www.hlj.com": 4.0, "web.archive.org": 1.5}  # sites that ask for a slower pace
 
 _session = requests.Session()
 _session.headers.update({"User-Agent": AGENT, "Accept": "*/*", "Accept-Language": "en;q=0.9, *;q=0.5"})

@@ -146,7 +146,8 @@ def name(title, codes=()):
     for noise in _NOISE:
         t = re.sub(noise, " ", t, flags=re.I)
     t = re.sub(r"(?<![A-Z0-9])(?:KHMG?T?|KHC|MGTS?|MGT|QZ|PR64|PRDC|PRCC|PRE|PRT|PRB|BM64[AB]?|T64[A-Z]{0,2}|JC64|T43|T18)-?[A-Z]{0,2}\d[\w-]*", " ", t, flags=re.I)
-    t = re.sub(r"(?<![\w.])(?:ALM|AR)?-?(?:[468][1-9]\d{4}(?:\d{3})?|6K\d{7})(?![\w.])", " ", t, flags=re.I)
+    t = re.sub(r"(?<![A-Z0-9-])(?:S\d{1,2}-in\w+|[SX]\d{1,2}-[A-Z]+\s?20\d\d|S-SET\d)", " ", t, flags=re.I)
+    t = re.sub(r"(?<![\w.])(?:AL[MR]|AR)?-?(?:[468][1-9]\d{4}(?:\d{3})?|6K\d{7})(?![\w.])", " ", t, flags=re.I)
     t = re.sub(r"^\W*product\s?#\W*", " ", t, flags=re.I)
     t = re.sub(rf"\b(?:by|from)\s+{_MAKER}\b.*$", " ", t, flags=re.I)
     t = re.sub(rf"^\W*(?:{_MAKER}\W+)+(?:(?:exclusive|collab\w*|factory|truck)\b\W*)*(?:#?\d{{2,4}}\b(?=\s*[:|–-])\W*)?", " ", t, flags=re.I)
@@ -157,6 +158,7 @@ def name(title, codes=()):
     t = re.sub(r"\(\s*[-/#]?\s*\)|\[\s*\]", " ", t)
     t = re.sub(r"\s*[-–—]{1,2}\s*[-–—]+\s*", " - ", t)
     t = re.sub(r"\s+", " ", t).strip(" -–—|:,;*/_+~·&")
+    t = re.sub(r"\s*\b(?:diecast\s+)?car model(?: limited)?(?: \d+)?$", "", re.sub(r"^\[\[|(?<!\[)\]+(?=\s|$)|^no box\b\W*(?:1/\d\d\s+)?", "", t, flags=re.I) if "[[" in t or t.lower().startswith("no box") else t, flags=re.I)
     letters = re.sub(r"[^A-Za-z]", "", t)
     if letters and sum(c.isupper() for c in letters) / len(letters) > 0.75:
         t = tidy_caps(t)

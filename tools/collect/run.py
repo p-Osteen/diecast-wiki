@@ -53,15 +53,16 @@ def unpack():
 def main(names):
     unpack()
     os.chdir(net.ROOT)
-    todo = [BY_ID[n] for n in names] or SOURCES
-    failed = 0
+    todo = [BY_ID[n] for n in names] or [s for s in SOURCES if not s.get("frozen")]  # old pages do not change: read them only when asked by name
+    failed = []
     with concurrent.futures.ThreadPoolExecutor(16) as pool:
         for job in concurrent.futures.as_completed([pool.submit(collect, s) for s in todo]):
             source, rows, problem, took = job.result()
             count = collections.Counter(r["brand"] for r in rows)
             coded = sum(bool(r["code"]) for r in rows)
             print(f"{source['id']:16} {len(rows):5} sightings, {coded:5} with a code | " + ", ".join(f"{b} {n}" for b, n in sorted(count.items())) + f" | {took:.0f}s {problem}", flush=True)
-            failed += bool(problem) or not rows
+            if problem or not rows:
+                failed.append(source["name"])
     return failed
 
 
@@ -75,4 +76,4 @@ def pack():
 
 
 if __name__ == "__main__":
-    print("problems:", main(sys.argv[1:]))
+    print("problems:", ", ".join(main(sys.argv[1:])) or "none")

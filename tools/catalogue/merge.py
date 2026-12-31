@@ -15,6 +15,7 @@ import os
 import re
 import sys
 import unicodedata
+import urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -72,7 +73,7 @@ class Weights:
         return math.log(1 + self.total / (1 + self.count[word]))
 
     def of(self, words):
-        return sum(self[w] for w in words)
+        return math.fsum(self[w] for w in words)  # the same whatever order the words come in
 
     def overlap(self, a, b):
         small = min(self.of(a), self.of(b))
@@ -99,6 +100,7 @@ ORDER = {"MINI GT": ["hlj", "wiki-minigt"], "Tarmac Works": ["wiki-tarmac", "hob
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 # These shops put a car up when it is announced and do not say that it is a pre-order, so a listing there proves nothing about its release
 EARLY = {"mch", "downskale", "minigteu", "mobilegarage", "metro", "hanzdriven", "lot57", "jrcollectibles", "littlelucas", "topcollectibles", "awesomediecast", "minimodelshop", "torquetribe", "weye"}
+UNDATED = {"grandprix", "yxcarmodel"}  # moved to a new shop system, which dates old cars like new ones and does not mark pre-orders
 LEAD = {"Almost Real": 1.0}  # months between the announcement and the first cars in the shops: hardly ever less than this ...
 LATE = {"Pop Race": 24}      # ... and a shop that lists it even later (15 months, Pop Race takes longer) is selling old stock
 
@@ -135,7 +137,7 @@ def arrivals(brand, rows, told):
     """[(moment, row)]: when shops had the car in stock, earliest first."""
     out = []
     for r in rows:
-        if not r.get("listed") or r.get("pre") or r.get("again") or vague(r):
+        if not r.get("listed") or r.get("pre") or r.get("again") or vague(r) or r["source"] in UNDATED:
             continue
         at, eta = moment(r["listed"]), r.get("eta") or ""
         if exact(eta) and month_number(eta) > month_number(at) + 1:  # it still promises a later arrival
@@ -201,7 +203,7 @@ def pick_date(brand, rows):
     if waiting and (not told or month_number(NOW) - told <= 24):
         values = sorted(waiting.values(), key=month_number)
         return result | dict(date=values[len(values) // 2], basis="planned", dated=set(waiting))
-    late = min((moment(r["listed"]) for r in rows if r.get("listed") and not r.get("pre") and r["source"] not in EARLY), default=None)
+    late = min((moment(r["listed"]) for r in rows if r.get("listed") and not r.get("pre") and r["source"] not in EARLY | UNDATED), default=None)
     if news:
         return result | dict(date=news, basis="announced")
     if late:
@@ -238,6 +240,10 @@ def vote(values):
 
 
 def nice(name):
+    if re.match(r"\W*(?:1[/:]\d\d\s+)?(?:almost\s?real|AR)\b", name, re.I):  # "1/18 Almost Real AlmostReal ... Diecast Car Model Limited 399"
+        name = re.sub(r"^\W*(?:1[/:]\d\d\s+)?(?:(?:almost\s?real|AR)\b\W*)+", "", name, flags=re.I)
+        name = re.sub(r"\s*(?:\b(?:diecast|car|model|limited|pieces|resin|metal|MSRP)\b(?:\s\d{2,4}\b)?\W*)+$", "", name, flags=re.I)
+    name = re.sub(r"\bMercedes-Benz (?:Mercedes|MB)\b", "Mercedes-Benz", re.sub(r"\bGTR GT R\b", "GT R", name))
     name = re.sub(r"\s+([,.;:!?)])", r"\1", re.sub(r"\s{2,}", " ", name))
     name = re.sub(r"\(\s+", "(", re.sub(r"\s*[|]\s*", " – ", name))
     name = re.sub(r"\s+[-–—]+\s+", " – ", name).strip(" -–—|:,;")
@@ -259,7 +265,7 @@ def readable(name):
     return 7 <= len(name) <= 125 and letters and sum(c.isupper() for c in letters) / len(letters) < 0.62 and not re.search(r"\b(?:chase|set of|cancell?ed)\b", name, re.I)
 
 
-PREFER = {"MINI GT": ["tsm", "hlj", "myminigt", "wiki-minigt", "bachmann"], "Tarmac Works": ["tarmac", "hlj", "hobbysearch", "wiki-tarmac"], "Pop Race": ["hlj", "wiki-poprace", "treasured", "anthonys"], "Almost Real": ["hlj", "treasured", "dcs", "gthobby", "anthonys"]}
+PREFER = {"MINI GT": ["tsm", "hlj", "myminigt", "wiki-minigt", "bachmann"], "Tarmac Works": ["tarmac", "hlj", "hobbysearch", "wiki-tarmac"], "Pop Race": ["hlj", "wiki-poprace", "treasured", "anthonys"], "Almost Real": ["hlj", "treasured", "dcs", "gthobby", "anthonys", "grandprix", "livecar"]}
 
 
 def build(brand, code, rows, weights):
@@ -271,9 +277,12 @@ def build(brand, code, rows, weights):
     def support(a):
         return len({owner(r) for r, b in names if weights.overlap(a, b) >= 0.5})
     centre = max(names, key=lambda n: (support(n[1]), -rank(n[0]), weights.of(n[1])))[1]
-    agree = [r for r, b in names if weights.overlap(centre, b) >= 0.5]
+    # Almost Real gives every car its own number, and shops word these cars very differently: the make has to fit, not the name
+    makes = collections.Counter(cars.identify(r["name"])[0] for r, _ in names) if brand == "Almost Real" and code else {}
+    fits = lambda r, b: weights.overlap(centre, b) >= 0.5 or bool(makes) and cars.identify(r["name"])[0] == makes.most_common(1)[0][0] != ""
+    agree = [r for r, b in names if fits(r, b)]
     nameless = [r for r in rows if len(r["name"]) <= 5]
-    differ = [r for r, b in names if weights.overlap(centre, b) < 0.5]
+    differ = [r for r, b in names if not fits(r, b)]
     good = agree + nameless
     order = PREFER[brand]
     options = [r for r in agree if readable(r["name"]) and not r.get("rough")] or [r for r in agree if not r.get("rough")] or agree
@@ -285,7 +294,7 @@ def build(brand, code, rows, weights):
     best = max(shares(r) for r in options)
     # The preferred sources word it, unless their name leaves out what most others say
     def quality(r):
-        return (not cars.identify(r["name"])[1], shares(r) < 0.55 * best and rank(r) > 1, order.index(r["source"]) if r["source"] in order else 20, -shares(r))
+        return (not cars.identify(r["name"])[1], shares(r) < 0.55 * best and rank(r) > 1, order.index(r["source"]) if r["source"] in order else 40 if r["source"] == "modelcar" else 20, -shares(r))
     name = nice(min(options, key=quality)["name"])
     when = pick_date(brand, good)
     status = pick_status(good, when)
@@ -296,17 +305,17 @@ def build(brand, code, rows, weights):
     lines = [r["line"] for r in good if r.get("line")]
     # Exclusivity: a wiki, the maker or My MiniGT is enough, shops only when two say the same
     trusted = [r["exclusive"] for r in good if "exclusive" in r and rank(r) <= 3]
-    shops = collections.Counter(x for _, x in {(owner(r), r["exclusive"]) for r in good if r.get("exclusive") and rank(r) > 3})
+    shops = collections.Counter(x for _, x in sorted({(owner(r), r["exclusive"]) for r in good if r.get("exclusive") and rank(r) > 3}))
     sellers = len({owner(r) for r in good if rank(r) > 3})
     places = [x for x in trusted if x] + [x for x, n in shops.items() if n >= sellers * 0.34 and (n > 1 or sellers == 1)]
     shows = [x for x in places if categories.SHOW.search(x)]
     where = vote(shows or places)[0] if places else "" if trusted else None
-    counts = collections.Counter(n for _, n in {(owner(r), r["limited"]) for r in good if r.get("limited")})
+    counts = collections.Counter(n for _, n in sorted({(owner(r), r["limited"]) for r in good if r.get("limited")}))
     limited, limited_by = counts.most_common(1)[0] if counts else (None, 0)
     words = " | ".join([name, *[r.get("note", "") for r in good], *[r["title"] for r in good if rank(r) <= 5]])
-    shop_words = collections.Counter(w for _, w in {(owner(r), w) for r in good if rank(r) > 5 for w in re.findall(r"\b(?:dinner|members only|christmas|charity|special edition)\b", r["title"].lower())})
+    shop_words = collections.Counter(w for _, w in sorted({(owner(r), w) for r in good if rank(r) > 5 for w in re.findall(r"\b(?:dinner|members only|christmas|charity|special edition)\b", r["title"].lower())}))
     words += " | " + " | ".join(w for w, n in shop_words.items() if n > 1)
-    partner_words = collections.Counter(n for _, n in {(owner(r), n) for r in good if rank(r) > 5 for n, pattern in categories.PARTNERS if n != brand and pattern.search(r["title"])})
+    partner_words = collections.Counter(n for _, n in sorted({(owner(r), n) for r in good if rank(r) > 5 for n, pattern in categories.PARTNERS if n != brand and pattern.search(r["title"])}))
     make, model = cars.identify(name, next((r["make"] for r in good if r.get("make")), ""))
     versions = collections.defaultdict(set)
     for r in good:
@@ -321,9 +330,9 @@ def build(brand, code, rows, weights):
             if file in seen:
                 continue
             seen.add(file)
-            (chase if only_chase else pictures).append({"url": url, "source": r["source"]})
+            (chase if only_chase or re.search(r"chase", urllib.parse.unquote(url.split("?")[0].split("/revision")[0].rsplit("/", 1)[-1]), re.I) else pictures).append({"url": url, "source": r["source"]})
     # Nicknames: words that three or more sources use and the chosen name does not
-    spoken = collections.Counter(w for _, w in {(owner(r), w) for r in good for w in re.findall(r"[a-z0-9#'é]{3,}", r["name"].lower())})
+    spoken = collections.Counter(w for _, w in sorted({(owner(r), w) for r in good for w in re.findall(r"[a-z0-9#'é]{3,}", r["name"].lower())}))
     shown = re.sub(r"[^a-z0-9]", "", name.lower())
     also = [w for w, n in spoken.most_common() if n >= 3 and re.sub(r"[^a-z0-9]", "", w) not in shown and w not in STOP and w not in ("mini", "tarmac", "works", "pop")][:14]
     evidence = {}
@@ -376,12 +385,18 @@ def known_twins():
     return twins
 
 
+RELEASE_N = re.compile(r"[-–]\s*Release \d+$")
+
+
 def load():
     rows, twins = [], known_twins()
     for path in glob.glob(os.path.join(ROOT, "cache", "sightings", "*.json")):
         if os.path.basename(path)[:-5] in BY_ID:
             rows += json.load(open(path, encoding="utf-8"))
     out, known = [], {codes.key(r["code"]) for r in rows if r["brand"] == "Tarmac Works"}
+    # The yearly pages of Tarmac's wiki only say "Release 2" where the car's own page gives the colour
+    better = {(r["source"], codes.key(r["code"])) for r in rows if r["code"] and not RELEASE_N.search(r["name"])}
+    rows = [r for r in rows if not (RELEASE_N.search(r["name"]) and (r["source"], codes.key(r["code"])) in better)]
     boxes = {m[1]: r["code"] for r in rows if r["code"].startswith("QZ") and (m := re.search(r"Qube Carz\W*#(\d{3})\b", r["title"], re.I))}  # Qube Carz: the number on the box and the code
     for r in rows:
         if r["code"].startswith("QUBE-"):
@@ -448,7 +463,7 @@ def merge(rows):
             if one:
                 made[k] = (one, group)
         # A shop's typing error in the code ("T64-017-MG" for T64S-017-MG): one shop only, the same name, nearly the same code
-        for k in [k for k, (one, group) in made.items() if one["confirmed"] == 1 and all(rank(r) == 6 for r in group)]:
+        for k in [k for k, (one, group) in made.items() if one["confirmed"] == 1 and all(rank(r) == 6 for r in group) and brand != "Almost Real"]:  # there one digit is another colour
             one, group = made[k]
             tail = re.sub(r"^(?:T64[A-Z]{0,2}|JC64)", "", k)
             twins = [o for o, (other, _) in made.items() if o != k and other["confirmed"] >= 1 and (brand == "Tarmac Works" and re.sub(r"^(?:T64[A-Z]{0,2}|JC64)", "", o) == tail or len(o) == len(k) and sum(a != b for a, b in zip(o, k)) == 1)
@@ -462,6 +477,8 @@ def merge(rows):
         # Listings without a code: attach them to the release they clearly describe
         index = collections.defaultdict(set)
         for k, (one, _) in made.items():
+            if re.match(r"(?:DM|DBW)\d", k):  # one-off custom builds: a shop that means one gives its number
+                continue
             for w in one["words"] | tokens(one["name"]):
                 index[w].add(k)
         lost = []
@@ -470,7 +487,7 @@ def merge(rows):
                 continue
             words = tokens(r["name"])
             near = collections.Counter(k for w in words if len(index[w]) < 400 for k in index[w])
-            scored = sorted(((max(weights.likeness(words, made[k][0]["words"]), weights.likeness(words, tokens(made[k][0]["name"]))), k) for k, _ in near.most_common(60)), reverse=True)
+            scored = sorted(((max(weights.likeness(words, made[k][0]["words"]), weights.likeness(words, tokens(made[k][0]["name"]))), k) for k, _ in sorted(near.items(), key=lambda x: (-x[1], x[0]))[:60]), reverse=True)
             if scored and scored[0][0] >= 0.74 and (len(scored) == 1 or scored[0][0] - scored[1][0] >= 0.05):
                 one, group = made[scored[0][1]]
                 other = tokens(one["name"]) | one["words"]

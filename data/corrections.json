@@ -83,5 +83,152 @@
  "poprace-aston-martin-aramco-amr23-lance-stroll-18": {
   "same_as": "PR640234",
   "why": "the same car, listed without its code"
+ },
+ "S19-in88-VDX": {
+  "name": "Skyline GT-R V8 Drift (Hakosuka) Raw – VDX Hong Kong 2024 Exclusive",
+  "why": "XCarToys box S19-in88 with the VDX Hong Kong sticker"
+ },
+ "S19-in88-Beijing": {
+  "name": "Skyline GT-R V8 Drift (Hakosuka) Raw – Pop Race Beijing Store Opening",
+  "exclusive": "Pop Race Beijing store opening",
+  "type": "Event exclusive",
+  "range": "Event exclusives",
+  "why": "first issue of the same XCarToys number"
+ },
+ "S1-inWeibo": {
+  "name": "Pandem GR Yaris Grey – Weibo Shop Exclusive",
+  "exclusive": "XCarToys Weibo shop",
+  "type": "Exclusive",
+  "range": "Exclusives",
+  "why": "sold in the maker's Weibo shop only"
+ },
+ "S19-inWeibo": {
+  "exclusive": "XCarToys Weibo shop",
+  "why": "sold in the maker's Weibo shop only"
+ },
+ "S24-HEC2025": {
+  "name": "Mazda RX-7 RE-Amemiya Widebody Blue / Pink Chrome – Hobby Expo China 2025",
+  "why": "name tidied"
+ },
+ "X37-GTSHOW2025": {
+  "name": "Darwin Pro 66G WBK Supra A90 Pink – GT Show 2025",
+  "exclusive": "GT Show 2025",
+  "type": "Event exclusive",
+  "range": "Event exclusives",
+  "why": "sold at the GT Show in Suzhou"
+ },
+ "S19-APAxpo2025": {
+  "same_as": "PR640349",
+  "why": "the China box of the same car"
+ },
+ "poprace-nissan-skyline-gt-r-v8-drift-hakosuka-apaxpo-2025": {
+  "same_as": "PR640349",
+  "why": "the same car, listed without its code"
+ },
+ "S49-APAxpo2025": {
+  "same_as": "PR640348",
+  "why": "the China box of the same car"
+ },
+ "poprace-rwb-930-chrome-green-hec-2026": {
+  "same_as": "S61-HEC2026",
+  "why": "its chase car"
+ },
+ "tarmac-ferrari-488-gte-51-af-corse-24-hours-of-le-mans-2016": {
+  "same_as": "T64-071-16WEC51",
+  "why": "the same car, listed without its code"
+ },
+ "850405": {
+  "same_as": "6K0000101",
+  "why": "one shop gives the Kaizo RWB 930 Stella Artois another number"
+ },
+ "tarmac-ford-rs200-rallye-catalunya-1986-04": {
+  "same_as": "T64P-001-86RC04",
+  "why": "the same car, listed without its code"
+ },
+ "poprace-top-secret-gt300-supra-tashk-se": {
+  "same_as": "PR640458",
+  "why": "the Tokyo Auto Salon Hong Kong 2025 car, listed without its code"
+ },
+ "poprace-nissan-skyline-gt-r-v8-drift-hakosuka-apa-xpo-event-special-edition": {
+  "same_as": "PR640349",
+  "why": "the same car, listed without its code"
+ },
+ "S61-HEC2026": {
+  "name": "RWB 930 Green – Hobby Expo China 2026",
+  "why": "the chrome green one is its chase car"
+ },
+ "almostreal-x-almost-real-ferrari-f80-bbr": {
+  "name": "BBR x Almost Real Ferrari F80",
+  "why": "name tidied"
+ },
+ "450302": {
+  "photos": [
+   "https://diecastsociety.com/wp-content/uploads/2019/08/almostreal_phroadster39.jpg",
+   "https://diecastsociety.com/wp-content/uploads/2019/08/almostreal_phroadster38.jpg",
+   "https://diecastsociety.com/wp-content/uploads/2019/08/almostreal_phroadster40.jpg"
+  ],
+  "why": "photos from the DiecastSociety report on this car"
+ },
+ "450303": {
+  "photos": [
+   "https://diecastsociety.com/wp-content/uploads/2019/08/almostreal_phroadster10.jpg",
+   "https://diecastsociety.com/wp-content/uploads/2019/08/almostreal_phroadster9.jpg",
+   "https://diecastsociety.com/wp-content/uploads/2019/08/almostreal_phroadster14.jpg"
+  ],
+  "why": "photos from the DiecastSociety report on this car"
+ },
+ "850303": {
+  "photos": [
+   "https://diecastsociety.com/wp-content/uploads/2019/01/ar_850303.jpg",
+   "https://diecastsociety.com/wp-content/uploads/2019/01/ar_850303b.jpg",
+   "https://diecastsociety.com/wp-content/uploads/2019/01/ar_850303c.jpg"
+  ],
+  "why": "photos from the DiecastSociety report on this car (painted sample)"
+ },
+ "810601": {
+  "photos": [
+   "https://diecastsociety.com/wp-content/uploads/2024/04/ar_JAGUAR-C-X75GB6.jpg",
+   "https://diecastsociety.com/wp-content/uploads/2024/04/ar_JAGUAR-C-X75GB2.jpg",
+   "https://diecastsociety.com/wp-content/uploads/2024/04/ar_JAGUAR-C-X75GB.jpg"
+  ],
+  "why": "photos from the DiecastSociety report on this car",
+  "name": "Jaguar C-X75 (2013) – Lightning Silver with Gloss Blue Stripes"
+ },
+ "810603": {
+  "photos": [
+   "https://diecastsociety.com/wp-content/uploads/2024/07/ar_Jaguar-C-X75-2013UBh.jpg",
+   "https://diecastsociety.com/wp-content/uploads/2024/07/ar_Jaguar-C-X75-2013UBg.jpg",
+   "https://diecastsociety.com/wp-content/uploads/2024/07/ar_Jaguar-C-X75-2013UBf.jpg"
+  ],
+  "why": "photos from the DiecastSociety report on this car",
+  "name": "Jaguar C-X75 (2013) – Ultimate Black Metallic with Light Blue Stripes"
+ },
+ "630404001": {
+  "photos": [
+   "https://diecastsociety.com/wp-content/uploads/2026/12/ab_bmwe90Wc.jpg",
+   "https://diecastsociety.com/wp-content/uploads/2026/12/ab_bmwe90Wd.jpg",
+   "https://diecastsociety.com/wp-content/uploads/2026/12/ab_bmwe90W.jpg"
+  ],
+  "why": "photos from the DiecastSociety report on this car"
+ },
+ "T43-006-BR": {
+  "photos": [
+   "https://diecastsociety.com/wp-content/uploads/2017/08/tarmac_Honda-Fit3-RS2.jpg"
+  ],
+  "why": "photos from the DiecastSociety report on this car"
+ },
+ "PR640318": {
+  "name": "RE-Amemiya Mazda RX-7 FD – IAM Surabaya Dinner Edition",
+  "type": "Dinner car",
+  "date": "2025-05-11",
+  "photos": [
+   "https://cdn.shopify.com/s/files/1/2458/5239/files/IMG-9472.heic?v=1750102058&width=900",
+   "https://cdn.shopify.com/s/files/1/2458/5239/files/IMG-9470.heic?v=1750102058&width=900"
+  ],
+  "why": "the box names the car, its number and the dinner on 11 May; only the box has been photographed"
+ },
+ "630203001": {
+  "name": "BMW 7 Series 750iL (E38) Silver",
+  "why": "name tidied"
  }
 }

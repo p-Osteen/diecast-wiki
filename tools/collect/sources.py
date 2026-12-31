@@ -11,6 +11,7 @@ SOURCES = [
     # Makers
     {"id": "tsm", "name": "MINI GT (TSM-Model)", "home": "https://minigt.tsm-models.com/", "kind": "official", "country": "Hong Kong", "reader": "official_minigt"},
     {"id": "tarmac", "name": "Tarmac Works shop", "host": "www.tarmacworks.com", "home": "https://www.tarmacworks.com/", "kind": "official", "country": "Hong Kong", "reader": "shopify"},
+    {"id": "tarmac-archive", "name": "Tarmac Works shop, earlier pages (Internet Archive)", "host": "tarmacworks.com", "home": "https://web.archive.org/web/2018/https://www.tarmacworks.com/", "kind": "official", "country": "Hong Kong", "reader": "archived_shop", "frozen": True},
     {"id": "kaido", "name": "Kaido House shop", "host": "kaidohouse.com", "home": "https://kaidohouse.com/", "kind": "official", "country": "United States", "reader": "shopify"},
     # Catalogues
     {"id": "myminigt", "name": "My MiniGT", "home": "https://myminigt.com/", "kind": "catalogue", "country": "Community", "reader": "myminigt"},
@@ -26,7 +27,7 @@ SOURCES = [
     {"id": "wiki-tarmac", "name": "Tarmac Works Wiki (Fandom)", "host": "tarmacworks.fandom.com", "home": "https://tarmacworks.fandom.com/", "kind": "wiki", "country": "Community", "reader": "fandom", "brand": "Tarmac Works",
      "skip": r"^(hobby18|hobby43|al13 wheels|bbs|.*wheels|set of 2 containers|hobby64\+?|global64|road64|collab64|parts64|trucks?64)$"},
     {"id": "wiki-poprace", "name": "POP RACE Wiki (Fandom)", "host": "pop-race.fandom.com", "home": "https://pop-race.fandom.com/", "kind": "wiki", "country": "Community", "reader": "fandom", "brand": "Pop Race",
-     "skip": r"^(accessories|inno64|mini gt|para64|tarmac works|unique model|xcartoys china)$"},
+     "skip": r"^(accessories|inno64|mini gt|para64|tarmac works|unique model)$"},
     # Distributors and news
     {"id": "bachmann", "name": "Bachmann Europe (UK distributor)", "host": "www.bachmann.co.uk", "home": "https://www.bachmann.co.uk/category/die-cast-and-readymade/minigt", "kind": "distributor", "country": "United Kingdom", "reader": "bachmann"},
     {"id": "dcs", "name": "DiecastSociety news", "home": "https://diecastsociety.com/", "kind": "news", "country": "Canada", "reader": "diecastsociety"},
@@ -80,7 +81,9 @@ SOURCES = [
     {"id": "dmw", "name": "Diecast Models Wholesale", "host": "www.diecastmodelswholesale.com", "home": "https://www.diecastmodelswholesale.com/", "kind": "shop", "country": "United States", "reader": "bigcommerce", "owner": "modelcars", "paths": {"almost-real": "Almost Real", "tarmac-works": "Tarmac Works", "pop-race": "Pop Race"}},
     {"id": "momaco", "name": "Momaco", "host": "www.momaco.fr", "home": "https://www.momaco.fr/en/", "kind": "shop", "country": "France", "reader": "prestashop", "paths": {"en/363-tarmac-works": "Tarmac Works", "en/356-mini-gt": "MINI GT"}},
     {"id": "livecar", "name": "LiveCarModel", "host": "livecarmodel.com", "home": "https://livecarmodel.com/", "kind": "shop", "country": "United States", "reader": "bigcommerce",
-     "paths": {"mini-gt": "MINI GT", "tarmac-works": "Tarmac Works", "pop-race": "Pop Race"}},
+     "paths": {"mini-gt": "MINI GT", "tarmac-works": "Tarmac Works", "pop-race": "Pop Race", "brands/Almost-Real.html": "Almost Real"}},
+    _shop("grandprix", "Grand Prix Models", "www.grandprixmodels.com", "United Kingdom"),
+    _shop("yxcarmodel", "YX Car Model", "www.yxcarmodel.com", "China"),
 ]
 # `owner`: two sites of one company count as one source
 BY_ID = {s["id"]: s for s in SOURCES}

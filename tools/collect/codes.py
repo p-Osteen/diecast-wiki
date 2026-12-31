@@ -73,8 +73,12 @@ def _mini(text, loose):
     return []
 
 
+# Exclusives that XCarToys, the maker, numbers itself: S19-in88, S1-inWeibo, S43-HEC2025, S-SET3. Its plain numbers (S19-01) are the China box of a PR64 car
+_XCAR = re.compile(r"(?<![A-Z0-9-])((?:S\d{1,2}-in[A-Z0-9]+)|(?:[SX]\d{1,2}-(?:HEC|APA\s?xpo|GTSHOW|VDX|CTE)20\d\d)|(?:S-SET[34]))(?![A-Z0-9])(?:\s*\((2nd) issue\))?", re.I)
+
+
 def _pop(text, loose):
-    found = []
+    found = [(f"{m[1]}{' (VDX)' if m[2] or 'vdx' in text.lower() else ' (Beijing)' if m[1].lower() == 's19-in88' else ''}", []) for m in _XCAR.finditer(text)]
     for m in _POP_LONG.finditer(text):
         found.append((m[1].upper(), []))
     for m in _POP_BM.finditer(text):
@@ -100,7 +104,7 @@ def _tarmac(text, loose):
     found = []
     for m in _TARMAC.finditer(text):
         line, tool, version = m[1].upper(), m[2].upper(), m[3].upper()
-        version = re.sub(r"^(\d\d)R0C(\d)", r"\1ROC\2", version)  # zero typed for O in "Race of Champions"
+        version = re.sub(r"^0P(?=\d)", "OP", re.sub(r"^(\d\d)R0C(\d)", r"\1ROC\2", version))  # zero typed for O in "Race of Champions"
         if version in ("PV", "SCALE") or line == "T64" and version == "B" and not m[4]:
             continue
         found.append((f"{line}-{tool}-{version}", _suffixes(re.sub(r"-PV|-CASE[\w-]*|-SET", "", (m[4] or "").upper()).replace("-BL", "-BLISTER"))))
@@ -110,7 +114,7 @@ def _tarmac(text, loose):
     return found
 
 
-_AR = re.compile(r"(?<![A-Z0-9.])(?:ALM|AR-?(?:\d{3}-)?)?([468][1-9]\d{4}(?:\d{3})?|6K\d{7})(?:-\d{1,3})?(?![\d.,])", re.I)
+_AR = re.compile(r"(?<![A-Z0-9.])(?:AL[MR]|AR-?(?:\d{3}-)?)?([468][1-9]\d{4}(?:\d{3})?|6K\d{7})(?:-\d{1,3})?(?![\d.,])", re.I)
 
 
 def _almost_real(text, loose):

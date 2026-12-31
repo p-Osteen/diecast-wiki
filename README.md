@@ -32,6 +32,8 @@ Joint releases (Tarmac Works × MINI GT, BBR × Almost Real, Schuco, Minichamps 
 
 Needs Python 3.11+ and Node 20+. It reads the sources, compares them, checks and stores new photos as WebP, and builds the pages.
 It stops by itself when a brand would suddenly lose releases. `.github/workflows/update-catalogue.yml` does the same every Monday.
+**To look for new cars yourself**, double-click `check-for-new.bat`. It reads every source, lists what is new (also kept in `cache/whats-new.txt`) and asks before it publishes. Type anything but `y` to keep the result on your computer.
+
 **To test on your computer**, double-click `test-local.bat`: it runs the checks and opens the site as it will look on GitHub Pages.
 
 **To correct something by hand**, add it to `data/corrections.json` and run `python tools/update.py --offline`:
