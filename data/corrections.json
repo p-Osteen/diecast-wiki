@@ -26,5 +26,62 @@
   "type": "Regular",
   "range": "Regular releases",
   "why": "sold everywhere; one shop lists it together with another car as a show set"
+ },
+ "poprace-pandem-hakosuka-blue-tokyo-auto-salon-hong-kong-2025-exclusive": {
+  "same_as": "PR640467",
+  "why": "the maker's card on its photo says PR640467"
+ },
+ "poprace-pandem-hakosuka-blue-tokyo-auto-salon-exclusive": {
+  "same_as": "PR640467",
+  "why": "the maker's card on its photo says PR640467"
+ },
+ "poprace-pandem-hakosuka-blue-tashk-25": {
+  "same_as": "PR640467",
+  "why": "the maker's card on its photo says PR640467"
+ },
+ "PR640467": {
+  "name": "Pandem Hakosuka Blue – Tokyo Auto Salon Hong Kong 2025 Exclusive",
+  "photos": [
+   "https://cdn.shopify.com/s/files/1/0322/4564/5449/files/WhatsApp_Image_2025-12-10_at_14.47.55_2.jpg",
+   "https://cdn.shopify.com/s/files/1/0487/1192/5925/files/PRE-ORDER-Pop-Race-1-64-Pandem-Hakosuka-Blue-Tokyo-8669.jpg"
+  ],
+  "why": "name and photos from the maker's own cards"
+ },
+ "T64-035-LSPEED": {
+  "photos": [
+   "https://static.wikia.nocookie.net/tarmacworks/images/7/70/T64-035-LSPEED_front.jpg/revision/latest",
+   "https://static.wikia.nocookie.net/tarmacworks/images/f/fd/Logitech21.jpg/revision/latest"
+  ],
+  "why": "its own photo first, then the three Logitech cars together"
+ },
+ "T64-017-PRO": {
+  "photos": [
+   "https://static.wikia.nocookie.net/tarmacworks/images/a/ad/T64-017-PRO_front.jpg/revision/latest",
+   "https://static.wikia.nocookie.net/tarmacworks/images/f/fd/Logitech21.jpg/revision/latest"
+  ],
+  "why": "its own photo first, then the three Logitech cars together"
+ },
+ "T64-008-TFORCE": {
+  "photos": [
+   "https://static.wikia.nocookie.net/tarmacworks/images/a/a9/T64-008-TFORCE_front.jpg/revision/latest",
+   "https://static.wikia.nocookie.net/tarmacworks/images/f/fd/Logitech21.jpg/revision/latest"
+  ],
+  "why": "its own photo first, then the three Logitech cars together"
+ },
+ "MGT01115": {
+  "photos": [
+   "https://files.myminigt.com/2026/08/30/a5f8d9da-ab43-4dea-9bfe-05c663cb7b47.webp"
+  ],
+  "why": "only sold in the set MGTS0019, which the photo shows"
+ },
+ "MGT01117": {
+  "photos": [
+   "https://files.myminigt.com/2026/08/30/efb42738-867a-4c4a-995e-dc8b870943e7.webp"
+  ],
+  "why": "only sold in the set MGTS0019, which the photo shows"
+ },
+ "poprace-aston-martin-aramco-amr23-lance-stroll-18": {
+  "same_as": "PR640234",
+  "why": "the same car, listed without its code"
  }
 }

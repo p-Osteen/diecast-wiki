@@ -361,8 +361,23 @@ UNSEEN = "Cancelled before it was shown"
 PARTS = re.compile(r"\b(?:containers? set|set of 2 containers?|garage tools?|pit garage|pitbox|diorama|figures?(?: set)?|figurine|display turntable|service tent|car hauler|dry container|parking lot|canopy|wheels? (?:set|sl)|rail art|container base|loose set|tents?|blind box|pack of \d+ cards|capsule 0\d|team crew|combo-?\s?\d+|assortment|celý mix|figurky|strap|t[ -]?shirt|white hat|plate|mascot|golf|clear case|protector|turntable|set di \d)\b", re.I)
 
 
+def nameless_id(brand, name):
+    """The id of a release without a code."""
+    return (categories.BRANDS[brand]["id"] + "-" + slug(name)[:70]).lower()
+
+
+def known_twins():
+    """Listings without a code that turned out to be a car with one: by their photos (same.json) or by hand (corrections.json)."""
+    twins = {}
+    for name, read in (("same.json", dict.items), ("corrections.json", lambda d: ((k, v["same_as"]) for k, v in d.items() if "same_as" in v))):
+        path = os.path.join(ROOT, "data", name)
+        if os.path.exists(path):
+            twins.update(read(json.load(open(path, encoding="utf-8"))))
+    return twins
+
+
 def load():
-    rows = []
+    rows, twins = [], known_twins()
     for path in glob.glob(os.path.join(ROOT, "cache", "sightings", "*.json")):
         if os.path.basename(path)[:-5] in BY_ID:
             rows += json.load(open(path, encoding="utf-8"))
@@ -387,6 +402,12 @@ def load():
         r["name"] = re.sub(r"^(?:cancell?ed (?:model|set)|chase car|cancell?ed\W)\W*|\s+cancell?ed$", "", r["name"], flags=re.I).strip() if r["name"] != UNSEEN else r["name"]
         r["name"] = re.sub(r"\bD MODEL (?:MODIFICATION|BEAUTY ON WHEELS|CRAFT)\b", "", re.sub(r"^(?:DM|DBW|DC)\d+\w?(?:/\w)?\s+", "", r["name"]), flags=re.I).strip()
         r["name"] = re.sub(r"^BBR(?:FER|MAS|[A-Z]{3})?64\d{3}\s*|^BBR Models?\W*(?:#\d+)?\W*", "", r["name"], flags=re.I)
+        if not r["code"]:  # its dates and photos then count for the car itself
+            other = twins.get(nameless_id(r["brand"], nice(r["name"])))
+            while other in twins:
+                other = twins[other]
+            if other and not other.startswith(categories.BRANDS[r["brand"]]["id"] + "-"):
+                r["code"] = other
         if NOTHING.search(r["name"]) or PARTS.search(r["name"]) and not re.search(r"\b(?:with|w/|\+)\s", r["name"], re.I):
             continue
         out.append(r)
@@ -516,14 +537,14 @@ def finish(releases, corrections):
     """Ids, corrections by hand, and the gaps shown on the site."""
     seen, out = set(), []
     for r in releases:
-        r["id"] = slug(r["code"]) + r.pop("id_suffix", "") if r["code"] else (categories.BRANDS[r["brand"]]["id"] + "-" + slug(r["name"])[:70]).lower()
+        r["id"] = slug(r["code"]) + r.pop("id_suffix", "") if r["code"] else nameless_id(r["brand"], r["name"])
         while r["id"] in seen:
             r["id"] += "-2"
         seen.add(r["id"])
         fix = corrections.get(r["id"], {})
         if fix.get("hide"):
             continue
-        r.update({k: v for k, v in fix.items() if k not in ("why", "same_as")})
+        r.update({k: v for k, v in fix.items() if k not in ("why", "same_as", "photos")})
         if fix and "same_as" not in fix:
             r["corrected"] = fix.get("why", "")
         # How sure is it? 3: three or more sources, and two agree on the date. 2: at least two sources. 1: one source only

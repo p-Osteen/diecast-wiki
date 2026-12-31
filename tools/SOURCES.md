@@ -1,12 +1,12 @@
 # Sources
 
-Made by `tools/build.mjs`. 54 independent sources in all. Two websites of one company count as one. Last read on 2026-12-30.
+Made by `tools/build.mjs`. 54 independent sources in all. Two websites of one company count as one. Last read on 2026-12-31.
 
 | Brand | Independent sources | Releases | 3 or more sources | 2 sources | 1 source | Date not confirmed | Dates differ | No code | No photo |
 |---|---|---|---|---|---|---|---|---|---|
-| MINI GT | 48 | 2,063 | 1,517 | 123 | 423 | 535 | 14 | 12 | 16 |
-| Tarmac Works | 39 | 1,582 | 1,096 | 154 | 332 | 216 | 17 | 37 | 10 |
-| Pop Race | 39 | 732 | 524 | 80 | 128 | 109 | 10 | 64 | 5 |
+| MINI GT | 48 | 2,063 | 1,517 | 123 | 423 | 535 | 14 | 12 | 14 |
+| Tarmac Works | 39 | 1,581 | 1,097 | 153 | 331 | 213 | 17 | 36 | 7 |
+| Pop Race | 39 | 730 | 524 | 80 | 126 | 108 | 10 | 62 | 4 |
 | Almost Real | 27 | 290 | 54 | 54 | 182 | 240 | 0 | 17 | 90 |
 
 ## MINI GT: 48 independent sources
@@ -110,24 +110,24 @@ Made by `tools/build.mjs`. 54 independent sources in all. Two websites of one co
 
 | Source | Kind | Country | Releases it confirms |
 |---|---|---|---|
-| [Hobby Search (1999.co.jp)](https://www.1999.co.jp/eng/) | Catalogue | Japan | 254 |
+| [Hobby Search (1999.co.jp)](https://www.1999.co.jp/eng/) | Catalogue | Japan | 253 |
 | [HobbyLink Japan](https://www.hlj.com/) | Catalogue | Japan | 251 |
 | [modelcar.com price guide](https://www.modelcar.com/) | Catalogue | Netherlands | 156 |
 | [POP RACE Wiki (Fandom)](https://pop-race.fandom.com/) | Fan wiki | Community | 529 |
 | [DiecastSociety news](https://diecastsociety.com/) | News | Canada | 238 |
-| [LiveCarModel](https://livecarmodel.com/) | Shop | United States | 421 |
-| [Treasured Models](https://treasuredmodels.com/) | Shop | Canada | 374 |
+| [LiveCarModel](https://livecarmodel.com/) | Shop | United States | 420 |
+| [Treasured Models](https://treasuredmodels.com/) | Shop | Canada | 375 |
 | [Anthony's Diecasts](https://anthonysdiecasts.com.au/) | Shop | Australia | 362 |
-| [Mobile Garage HK](https://www.mobilegaragehk.com/) | Shop | Hong Kong | 324 |
+| [Mobile Garage HK](https://www.mobilegaragehk.com/) | Shop | Hong Kong | 323 |
 | [Downskale](https://downskale.com/) | Shop | United States | 245 |
 | [minigt.eu shop](https://www.minigt.eu/) | Shop | Czech Republic | 233 |
 | [Hanz Driven](https://hanzdriven.com/) | Shop | Canada | 232 |
-| [Diecast Models Wholesale](https://www.diecastmodelswholesale.com/), [Diecast Model Cars Wholesale (modelcars.com)](https://modelcars.com/) | Shop | United States | 229 |
+| [Diecast Models Wholesale](https://www.diecastmodelswholesale.com/), [Diecast Model Cars Wholesale (modelcars.com)](https://modelcars.com/) | Shop | United States | 228 |
 | [GT Hobby Store](https://gthobbystore.us/) | Shop | United States | 225 |
 | [Top Collectibles](https://topcollectibles.com/) | Shop | United States | 195 |
 | [Metro Hobbies](https://www.metrohobbies.com.au/) | Shop | Australia | 176 |
 | [Little Lucas Toys](https://littlelucastoys.com/) | Shop | United States | 165 |
-| [JR Collectibles](https://jrcollectibles.eu/) | Shop | European Union | 165 |
+| [JR Collectibles](https://jrcollectibles.eu/) | Shop | European Union | 164 |
 | [Diecast USA](https://diecastusa.com/) | Shop | United States | 149 |
 | [1-64 Specialist](https://www.1-64specialist.com/) | Shop | Italy | 138 |
 | [Krazy Caterpillar](https://krazycaterpillar.com/) | Shop | India | 137 |

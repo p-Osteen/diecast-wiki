@@ -143,6 +143,11 @@ def candidates(r):
     return ([*sets[0][:MOST + 1], *[p for s in sets[1:] for p in s[:1]], *sets[0][MOST + 1:], *[p for s in sets[1:] for p in s[1:3]]] if sets else [])[:9]
 
 
+def same_show(a, b):
+    """'Tokyo Auto Salon' and 'Tokyo Auto Salon Hong Kong 2025'"""
+    return bool(a and b) and (a.startswith(b) or b.startswith(a))
+
+
 def twins(index, by_id):
     """Releases without a code that show the very same photo as another release of that brand and model: one car listed twice.
     Kept in data/same.json, which merge.py reads."""
@@ -156,7 +161,7 @@ def twins(index, by_id):
             if r["code"] or " set" in r["name"].lower() or rid in found:
                 continue
             other = [by_id[i] for i in ids if i != rid and by_id[i]["brand"] == r["brand"] and (by_id[i]["code"] or i < rid) and i not in found
-                     and (not r["model"] or not by_id[i]["model"] or by_id[i]["model"] == r["model"])]
+                     and (not r["model"] or not by_id[i]["model"] or by_id[i]["model"] == r["model"] or by_id[i]["make"] == r["make"] and same_show(by_id[i]["exclusive"], r["exclusive"]))]
             if len({o["id"] for o in other if o["code"]} or {o["id"] for o in other}) == 1:
                 found[rid] = next((o["id"] for o in other if o["code"]), other[0]["id"])
     if found:
@@ -171,22 +176,30 @@ def main(only=()):
     index = json.load(open(INDEX, encoding="utf-8")) if os.path.exists(INDEX) else {}
     by_id = {r["id"]: r for r in releases}
     lock, done = threading.Lock(), [0, 0]
+    # Photos picked by hand in data/corrections.json come first and are never taken for a placeholder
+    path = os.path.join(ROOT, "data", "corrections.json")
+    picked = {i: [{"url": u, "source": next((p["source"] for p in by_id[i]["pictures"] if p["url"] == u), "")} for u in fix["photos"]] for i, fix in (json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}).items() if fix.get("photos") and i in by_id}
+    for i, photos in picked.items():
+        if [p["url"] for p in index.get(i, {}).get("photos", [])[:len(photos)]] != [p["url"] for p in photos]:
+            index[i] = {"photos": [], "bad": [u for u in index.get(i, {}).get("bad", []) if u not in {p["url"] for p in photos}]}
+            shutil.rmtree(os.path.join(FULL, i), ignore_errors=True)
 
     def one(r):
         rid, home = r["id"], os.path.join(FULL, r["id"])
         have = index.get(rid) or {"photos": [], "chase": [], "bad": []}
         kept, bad = [dict(p) for p in have.get("photos", [])], set(have.get("bad", []))
         known, before = {p["url"] for p in kept}, len(kept)
-        for p in candidates(r):
+        for p in [*picked.get(rid, []), *candidates(r)]:
             if len(kept) >= MOST:
                 break
             if p["url"] in known or p["url"] in bad:
                 continue
             image, why = check(p["url"])
             mark = image and fingerprint(image)
-            if image is None or any(alike(mark, k["print"]) for k in kept):
+            if image is None or p not in picked.get(rid, []) and any(alike(mark, k["print"]) for k in kept):
                 bad.add(p["url"])
                 continue
+            known.add(p["url"])
             store(image, os.path.join(home, f"{len(kept) + 1}.webp"), WIDE, QUALITY)
             if not kept:
                 store(image, os.path.join(THUMBS, rid + ".webp"), 480, 74)
@@ -238,10 +251,14 @@ def main(only=()):
     # One picture on three or more different cars says nothing about any of them: a placeholder, or a poster of a whole series
     wrong = {}
     for group in repeated({(rid, n): p["print"] for rid, v in index.items() if rid in by_id for n, p in enumerate(v["photos"])}):
-        ids = sorted({rid for rid, _ in group})
+        ids = sorted({rid for rid, _ in group if index[rid]["photos"][_]["url"] not in {p["url"] for p in picked.get(rid, [])}})
+        if sum(bool(by_id[i]["code"]) for i in ids) <= 1 and len({by_id[i]["make"] for i in ids}) == 1:
+            continue  # one car that shops list without its code: twins() puts them together
         if len(ids) >= 3 and len({(by_id[i]["make"], by_id[i]["model"]) for i in ids}) >= 2:
             print("the same picture on", len(ids), "releases:", ids[:6], flush=True)
             for rid, n in group:
+                if rid not in ids:
+                    continue
                 wrong.setdefault(rid, []).append(index[rid]["photos"][n])
     for rid, photos in wrong.items():
         urls = {p["url"] for p in photos}

@@ -39,6 +39,7 @@ It stops by itself when a brand would suddenly lose releases. `.github/workflows
     { "MGT00719": { "name": "Better name", "why": "printed on the box" }, "PR640999": { "hide": true } }
 
 The key is the last part of the page's address. Any field can be set: `name`, `make`, `model`, `range`, `type`, `status`, `date` (`2026-06`), `exclusive`, `limited`, `with`.
+`photos` lists the picture addresses to show first, and `same_as` puts a car that is listed twice together with the other entry.
 `why` is for you: it isn't shown on the site. Pages, `data/<brand>.json` and photos are made by the tools, so changes made directly in them are lost.
 
 ## How it is built
