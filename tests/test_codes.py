@@ -90,3 +90,11 @@ def test_shop_shorthand(brand, text, expected):
 
 def test_key_ignores_punctuation():
     assert codes.key("T64G-012-YL") == codes.key("t64g012yl")
+
+
+def test_counted_pictures_do_not_change_the_number():
+    import adapters
+    assert codes.read("Pop Race", adapters.picture_names(["x/POPRace-Dark-PRDC0021.jpg", "x/POPRace-Dark-PRDC0022.jpg"], True))[0][0] == "PRDC002"
+    assert codes.read("Tarmac Works", adapters.picture_names(["x/Ferrari348-TC-T64R-082-YL1.jpg"], True))[0][0] == "T64R-082-YL"
+    assert codes.read("Tarmac Works", adapters.picture_names(["x/Tarmac-T64G-023-EVA01.jpg", "x/Tarmac-T64G-023-EVA01-b.jpg"], True))[0][0] == "T64G-023-EVA01"
+    assert codes.read("Tarmac Works", adapters.picture_names(["x/T64G-F070-OP1.jpg", "x/T64G-F070-OP2.jpg"]))[0][0] == "T64G-F070-OP1"  # other shops: two real numbers

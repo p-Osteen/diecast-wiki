@@ -5,7 +5,7 @@ import re
 BRANDS = {
     "MINI GT": {"id": "minigt", "ranges": ["Regular releases", "Limited editions", "Special editions", "Exclusives", "Event exclusives", "Dinner cars", "Gift cars", "Charity cars", "OEM models", "Kaido House", "James Bond 007", "BBR × MINI GT", "Qube Carz", "Sets", "Custom builds"],
                 "types": ["Regular", "Limited edition", "Special edition", "Exclusive", "Event exclusive", "Dinner car", "Gift car (not for sale)", "Charity car", "OEM and dealer model", "Custom build"]},
-    "Tarmac Works": {"id": "tarmac", "ranges": ["HOBBY64", "HOBBY64+", "GLOBAL64", "ROAD64", "COLLAB64", "TRUCKS64", "HOBBY43"],
+    "Tarmac Works": {"id": "tarmac", "ranges": ["HOBBY64", "HOBBY64+", "GLOBAL64", "ROAD64", "COLLAB64", "TRUCKS64", "HOBBY43", "HOBBY18"],
                      "types": ["Regular", "Special edition", "Exclusive", "Event model", "Dinner car", "Members only"]},
     "Pop Race": {"id": "poprace", "ranges": ["Regular releases", "Limited editions", "Special editions", "Exclusives", "Event exclusives", "Dinner cars", "Enigma", "Dark Chrome", "TS Exclusives", "Convention series"],
                  "types": ["Regular", "Limited edition", "Special edition", "Exclusive", "Event exclusive", "Dinner car"]},
@@ -60,7 +60,7 @@ def range_of(brand, code, name, lines, groups):
     if brand == "Tarmac Works":
         if re.match(r"T64(?:S|MC|K)-|JC64|TG-", code):
             return "COLLAB64"
-        for prefix, line in (("T64G", "GLOBAL64"), ("T64R", "ROAD64"), ("T64T", "TRUCKS64"), ("T64P", "HOBBY64+"), ("T43", "HOBBY43")):
+        for prefix, line in (("T64G", "GLOBAL64"), ("T64R", "ROAD64"), ("T64T", "TRUCKS64"), ("T64P", "HOBBY64+"), ("T43", "HOBBY43"), ("T18", "HOBBY18")):
             if code.startswith(prefix):
                 return line
         said = " ".join(lines).upper()

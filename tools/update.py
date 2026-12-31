@@ -3,6 +3,7 @@
     python tools/update.py              everything (the first time takes a while, later runs reuse the downloaded pages)
     python tools/update.py --ask        everything, then asks whether to put it on the website (check-for-new.bat does this)
     python tools/update.py --offline    only compare and build again, for example after a change in data/corrections.json
+    python tools/update.py --fewer      accept that a brand loses more than 3%, after checking that the missing ones were duplicates
     python tools/update.py --pack       everything, and renew the stored copy of the sources (tools/collect/seed.zip)
 
 Stops without touching the pages when a brand would lose more than 3% of its releases: that means a source broke, not that cars disappeared.
@@ -97,7 +98,7 @@ def main(args):
         for r in load("cache/catalogue.json"):
             now[r["brand"]] = now.get(r["brand"], 0) + 1
         for brand, old in before.items():
-            if now.get(brand, 0) < len(old) * 0.97:
+            if now.get(brand, 0) < len(old) * 0.97 and "--fewer" not in args:
                 sys.exit(f"Stopped: {brand} would go from {len(old)} to {now.get(brand, 0)} releases. Nothing was changed on the site.")
         pairs = load("data/same.json")
         subprocess.run([sys.executable, "tools/catalogue/photos.py"], check=True)

@@ -11,7 +11,7 @@ SOURCES = [
     # Makers
     {"id": "tsm", "name": "MINI GT (TSM-Model)", "home": "https://minigt.tsm-models.com/", "kind": "official", "country": "Hong Kong", "reader": "official_minigt"},
     {"id": "tarmac", "name": "Tarmac Works shop", "host": "www.tarmacworks.com", "home": "https://www.tarmacworks.com/", "kind": "official", "country": "Hong Kong", "reader": "shopify"},
-    {"id": "tarmac-archive", "name": "Tarmac Works shop, earlier pages (Internet Archive)", "host": "tarmacworks.com", "home": "https://web.archive.org/web/2018/https://www.tarmacworks.com/", "kind": "official", "country": "Hong Kong", "reader": "archived_shop", "frozen": True},
+    {"id": "tarmac-archive", "name": "Tarmac Works shop, earlier pages (Internet Archive)", "host": "tarmacworks.com", "home": "https://web.archive.org/web/2018/https://www.tarmacworks.com/", "kind": "official", "country": "Hong Kong", "reader": "archived_shop", "frozen": True, "owner": "tarmac"},
     {"id": "kaido", "name": "Kaido House shop", "host": "kaidohouse.com", "home": "https://kaidohouse.com/", "kind": "official", "country": "United States", "reader": "shopify"},
     # Catalogues
     {"id": "myminigt", "name": "My MiniGT", "home": "https://myminigt.com/", "kind": "catalogue", "country": "Community", "reader": "myminigt"},
@@ -50,12 +50,18 @@ SOURCES = [
     _shop("modelcars", "Diecast Model Cars Wholesale (modelcars.com)", "modelcars.com", "United States"),
     _shop("awesomediecast", "Awesome Diecast", "www.awesomediecast.com", "United States"),
     _shop("specialist", "1-64 Specialist", "www.1-64specialist.com", "Italy"),
-    _shop("jrcollectibles", "JR Collectibles", "jrcollectibles.eu", "European Union"),
+    _shop("jrcollectibles", "JR Collectibles", "jrcollectibles.eu", "European Union", counts_pictures=True),
     _shop("minigteu", "minigt.eu shop", "www.minigt.eu", "Czech Republic"),
     _shop("stm", "STM Diecast", "stmdiecast.com", "United States"),
     _shop("minimodelshop", "Mini Model Shop", "minimodelshop.co.uk", "United Kingdom"),
     _shop("metro", "Metro Hobbies", "www.metrohobbies.com.au", "Australia"),
     _shop("anthonys", "Anthony's Diecasts", "anthonysdiecasts.com.au", "Australia"),
+    _shop("tokyostation", "Tokyo Station", "tokyo-station.ca", "Canada"),
+    _shop("carbromc", "Carbro MC", "www.carbromc.com", "Canada"),
+    _shop("hiltaway", "Hiltaway Toy", "www.hiltawaytoyhk.com", "Hong Kong", pop_numbers=True),
+    _shop("jtoys", "J-Toys Hobby", "www.j-toys-hobby.com", "United States", pop_numbers=True),
+    _shop("agrmodels", "AGR Models", "agrmodels.uk", "United Kingdom"),
+    _shop("jdmdiecast", "JDM Diecast Models", "www.jdmdiecastmodels.co.uk", "United Kingdom"),
     _shop("hobbytech", "Hobbytech Toys", "www.hobbytechtoys.com.au", "Australia", collections=["mini-gt", "tarmac"]),
     # `stock`: shops whose shelves are read afresh and tell stock from pre-orders. What they sell now is released
     _shop("silkroad", "Diecast Silk Road", "diecastsilkroad.com", "India", stock=True, waiting=["pre-orders", "coming-soon", "minigt-pre-order", "tarmac-works-pre-order"], arrived=["arrived"]),

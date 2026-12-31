@@ -75,6 +75,8 @@ def exclusive(text, note=False):
         return "Mijo exclusive (USA)"
     if m := re.search(r'\bToys\W?R\W?Us\b(?:\s+Japan)?', t, re.I):
         return 'Toys"R"Us Japan'
+    if m := re.search(rf"\b7[\s-]?(?:eleven|11)\b(?:\s+({REGIONS}))?(?:\s+{_YEAR})?", t, re.I) if re.search(r"exclusive|special edition|\bfor 7", t, re.I) else None:
+        return "7-Eleven" + (f" {tidy_caps(m[1])}" if m[1] else "") + (f" {m[2]}" if m[2] else "")
     if m := re.search(rf"\b((?:{REGIONS})(?:\s*(?:/|&|and|,)\s*(?:{REGIONS}))*)\s+(?:special\s+)?(?:limited\s+)?(?:edition\s+)?(?:market\s+)?(?:event\s+)?exclusive", t, re.I):
         where = re.sub(r"\s*(/|&|,)\s*", r" \1 ", tidy_caps(m[1])).replace(" , ", ", ")
         return {"HK": "Hong Kong", "U.S.A.": "USA", "US": "USA", "japan": "Japan"}.get(where, where) + " exclusive"
@@ -84,7 +86,10 @@ def exclusive(text, note=False):
     for name, pattern in EVENTS if special else ():
         if m := re.search(pattern, t, re.I):
             year = re.search(rf"{_YEAR}", t[m.start():m.end() + 8]) or re.search(rf"{_YEAR}\s*$", t[:m.start()])
-            return name + (f" {year[1]}" if year else "")
+            city = re.match(r"\s+(Hong Kong|Kuala Lumpur|Taiwan)\b", t[m.end():]) if name == "MiniCar Festival" else None
+            if city and not year:
+                year = re.match(rf"\s+{_YEAR}", t[m.end() + len(city[0]):])
+            return name + (f" {city[1]}" if city else "") + (f" {year[1]}" if year else "")
     if note and (m := re.search(r"(?:^|[|/\]])\s*([A-Z][\w'&.★ -]{1,38}?)\s+(?:Exclusive|exclusive)\b", t)) and not re.search(r"^(?:event|limited|the|an?|meant)\b|\d{5}", m[1], re.I):
         return m[1].strip()
     return "" if re.search(r"\bexclusive\b", t, re.I) else None
@@ -110,10 +115,11 @@ SKIP = re.compile(
     r"\b(?:t-?shirts?|tee|sweatshirts?|hoodies?|jackets?|caps?\b(?!\s*racing)|hat|socks|keyrings?|key ?chains?|lanyards?|stickers?|decals?|posters?|art print|canvas|mug|tote|backpack|towel|"
     r"trading cards?|tarmac cards?|hobby box|blaster box|card box|plush|bag charm|acrylic|display (?:case|box|stand)|illumicase|mystery|blind bag|random|damaged?|loose mint|open(?:ed)? box|"
     r"case only|empty box|gift card|deposit only|balance payment|bundle|diorama|garage tent|\btent\b|figures? set|figurines?|parking lot|traffic cones?|wheels? set|rims?(?: with|\b)|"
-    r"carabiner|puzzle|notebook|membership|ticket|air ?freshener|umbrella|pins?\b|patch(?:es)?|catalog(?:ue)?|magazine|protector pack|wooden|tool box|mouse ?pad|desk mat)\b", re.I)
+    r"carabiner|puzzle|notebook|membership|ticket|air ?freshener|umbrella|pins?\b|patch(?:es)?|catalog(?:ue)?|magazine|protector (?:pack|case)|wooden|tool box|mouse ?pad|desk mat)\b", re.I)
 KEEP = re.compile(r"\b(?:with|w/|\+|incl\w*)\s.{0,30}figure", re.I)
 
 _NOISE = [
+    r"^\W*(?:distribution|dealer)\s*-\s*", r"\(?\s*approx\.? release date\b.*$", r"\*{2,}[^*]*\*{2,}", r"\bchase cars? (?:are|is) randomly packed\b", r"\bhobby64\+",
     r"[\[(*{]*\s*\bpre[\s-]?orders?\b\s*[\])*}]*\s*[:|-]?", r"\bETA\b[^|()\]]{0,30}?(?:20[12]\d|Q[1-4])\b", r"\(?\bchance of chase\b!?\)?", r"\b(?:factory )?sealed\b", r"\bfree shipping\b",
     r"\b(?:1\s?[:/]\s?64|1-64|scala 1/64)(?:th)?(?:\s+scale)?(?:\s+model\s+car)?\b", r"\bscale model car\b", r"\bdie-?cast(?:\s+(?:model|car|cars|scale|toy|metal))*\b(?:\s+model)?",
     r"\(?\bbl(?:is|si)ter(?:\s+(?:pack(?:aging)?|version|card))?\)?", r"\(?\bbox(?:ed)?\s+(?:pack(?:aging)?|version)\)?", r"\(box\)|\[box\]", r"\b(?:english|japanese|german|french|spanish|italian|chinese) packaging\b",
@@ -159,6 +165,7 @@ def name(title, codes=()):
     t = re.sub(r"\s*[-–—]{1,2}\s*[-–—]+\s*", " - ", t)
     t = re.sub(r"\s+", " ", t).strip(" -–—|:,;*/_+~·&")
     t = re.sub(r"\s*\b(?:diecast\s+)?car model(?: limited)?(?: \d+)?$", "", re.sub(r"^\[\[|(?<!\[)\]+(?=\s|$)|^no box\b\W*(?:1/\d\d\s+)?", "", t, flags=re.I) if "[[" in t or t.lower().startswith("no box") else t, flags=re.I)
+    t = re.sub(r"[\s–-]*\bspecial edition for (7-?eleven)( taiwan)?( 20\d\d)?", lambda m: " – 7-Eleven" + (" Taiwan" if m[2] else "") + (m[3] or ""), t, flags=re.I)
     letters = re.sub(r"[^A-Za-z]", "", t)
     if letters and sum(c.isupper() for c in letters) / len(letters) > 0.75:
         t = tidy_caps(t)

@@ -161,7 +161,7 @@ def twins(index, by_id):
         ids = [i for i in dict.fromkeys(rid for rid, _ in group)]
         for rid in ids:
             r = by_id[rid]
-            if r["code"] or " set" in r["name"].lower() or rid in found:
+            if r["code"] or " set" in r["name"].lower() or rid in found or r.get("corrected") is not None:  # a car described by hand is a car of its own
                 continue
             other = [by_id[i] for i in ids if i != rid and by_id[i]["brand"] == r["brand"] and (by_id[i]["code"] or i < rid) and i not in found
                      and (not r["model"] or not by_id[i]["model"] or by_id[i]["model"] == r["model"] or by_id[i]["make"] == r["make"] and same_show(by_id[i]["exclusive"], r["exclusive"]))]

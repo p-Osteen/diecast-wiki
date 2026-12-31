@@ -102,6 +102,7 @@ def _pop(text, loose):
 
 def _tarmac(text, loose):
     found = []
+    text = re.sub(r"\b(T64[A-Z]{0,2})-00(\d\d)-", r"\1-0\2-", text, flags=re.I)  # "T64-0013-18WTCR28": one zero too many
     for m in _TARMAC.finditer(text):
         line, tool, version = m[1].upper(), m[2].upper(), m[3].upper()
         version = re.sub(r"^0P(?=\d)", "OP", re.sub(r"^(\d\d)R0C(\d)", r"\1ROC\2", version))  # zero typed for O in "Race of Champions"

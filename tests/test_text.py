@@ -51,3 +51,19 @@ def test_exclusive():
 ])
 def test_name(raw, expected):
     assert text.name(raw) == expected
+
+
+def test_event_keeps_its_city_and_year():
+    assert text.exclusive("MiniCar Festival Kuala Lumpur 2018 Dinner Model", note=True) == "MiniCar Festival Kuala Lumpur 2018"
+    assert text.exclusive("MiniCar Festival Hong Kong 2018", note=True) == "MiniCar Festival Hong Kong 2018"
+
+
+def test_seven_eleven_edition():
+    title = "TARMAC WORKS 1/64 RWB 964 Blue SPECIAL EDITION FOR 7-ELEVEN TAIWAN 2026 T64-037-TW7B"
+    assert text.exclusive(title) == "7-Eleven Taiwan 2026"
+    assert text.name(title) == "RWB 964 Blue – 7-Eleven Taiwan 2026"
+
+
+def test_distributor_words_are_not_part_of_the_name():
+    assert text.name("Distribution - Tarmac Works GLOBAL64 1/64 Ford Mustang GTD Blue T64G-086-BL **CHASE CARS ARE RANDOMLY PACKED**") == "Ford Mustang GTD Blue"
+    assert text.name("PREORDER TARMAC WORKS HOBBY64 1/64 Ferrari F40 LM T64-075-90TP40 (Approx. Release Date : MAY 2023 subject to manufacturer's final decision)") == "Ferrari F40 LM"

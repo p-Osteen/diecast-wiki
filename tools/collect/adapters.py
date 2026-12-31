@@ -15,7 +15,7 @@ import text
 OURS = re.compile(r"mini[\s-]?gt|kaido|\bBBR\b.{0,12}(?:#|64)|tarmac|pop[\s-]?race|\bT(?:64|43)[A-Z]{0,2}-|PR64|\bMGT\d|KHMG|\bmijo\b|almost[\s-]?real|\bar\s?-?box\b", re.I)
 OTHER_MAKERS = re.compile(r"\b(?:inno\s?(?:64|models?)|era car|hot wheels|matchbox|majorette|tomica|greenlight|jada|m2 machines|bburago|maisto|time ?micro|solido|spark|gcd|dcm|mega gear|"
                           r"focal horizon|hobby japan|kyosho|tiny city|para64|street weapon|star model|error404|johnny lightning|cm model|veloce|master model|ghost player|"
-                          r"fuelme|stance hunters|finclassically|time model|fast speed|private goods|top speed|topspeed|sparky|bm creations|unique model|action city|liberty64|rhino model|xf model|ignition model)\b", re.I)
+                          r"minichamps?(?:\s?64)?|werk\s?83|kj miniatures|curitiba\s?64|fuelme|stance hunters|finclassically|time model|fast speed|private goods|top speed|topspeed|sparky|bm creations|unique model|action city|liberty64|rhino model|xf model|ignition model)\b", re.I)
 
 
 def brand_of(title, vendor="", kind="", sku=""):
@@ -25,6 +25,8 @@ def brand_of(title, vendor="", kind="", sku=""):
         for brand in codes.BRANDS[:3]:
             if codes.read(brand, source):
                 return brand
+    if re.match(r"\W*schuco\b", title or "", re.I) and not re.search(r"tarmac", title, re.I):  # Schuco's own cars, which Tarmac only sells
+        return None
     if re.search(ar, f"{title} | {vendor} | {kind}", re.I) and not re.search(r"arrma|spektrum", f"{vendor} {title}", re.I):
         return "Almost Real"
     for source in (title, kind, vendor):
@@ -65,11 +67,20 @@ def on_sale_since(created, published):
     return published, days <= 10
 
 
+def picture_names(images, counts=False):
+    """The pictures' file names, which often hold the product number. One shop (`counts`) numbers its pictures right behind it: "PRDC0021.jpg", "PRDC0022.jpg" are two of PRDC002."""
+    names = [re.sub(r"\.\w+$", "", i.rsplit("/", 1)[-1].split("?")[0]).replace("_", " ") for i in images[:3]]
+    counted = counts and len(names) > 1 and re.search(r"[^0]1$", names[0]) and names[1] == names[0][:-1] + "2"
+    alone = counts and len(names) == 1 and re.search(r"(?:-[A-Z]{2,4}|\bPR640\d{3}|\bPR(?:DC|E|T)\d{3}|\bALM\d{9})1$", names[0])
+    return " ".join(n[:-1] for n in names) if counted or alone else " ".join(names)
+
+
 def _listing(source, title, url, sku="", vendor="", kind="", tags=(), body="", images=(), listed=None, available=None, variants=(), waiting=False, sure=True, first=None):
     """Shared by every shop: turns one product into sightings, or nothing if it is not one of our cars."""
     title = html.unescape(title or "")
-    brand = brand_of(title, vendor, kind, sku)
-    if not brand or OTHER_MAKERS.search(title) and not codes.read(brand, f"{sku} {title}"):
+    proof = f"{sku} {picture_names(images, source.get('counts_pictures'))}" if OTHER_MAKERS.search(title) else sku  # a Minichamps x Tarmac car, when only its pictures carry Tarmac's number
+    brand = brand_of(title, vendor, kind, proof)
+    if not brand or OTHER_MAKERS.search(title) and not codes.read(brand, f"{proof} {title}"):
         return
     if text.SKIP.search(title) and not text.KEEP.search(title) or re.search(r"\bdamaged?\b", f"{sku} {' '.join(tags)}", re.I):
         return
@@ -78,7 +89,9 @@ def _listing(source, title, url, sku="", vendor="", kind="", tags=(), body="", i
         found = next(iter(codes.read(brand, sku) or codes.read(brand, title)), None)
         said = re.search(r"\b1\s?[:/]\s?(\d\d)\b", f"{title} {kind}")
         scale = codes.ar_scale(found[0]) if found else scale if said else "?"
-    elif scale not in ("1:64", "1:43"):
+    elif scale not in ("1:64", "1:43") and not (brand == "Tarmac Works" and scale == "1:18"):
+        return
+    if not title.strip():
         return
     if re.search(r"\bset of (?:[4-9]|\d\d)\b|\bcomplete set\b|\bcase of\b|\b\d+\s?pcs? (?:set|case)\b|\blot of\b|\bfull set\b", title, re.I) and not re.search(r"MGTS\d", f"{sku} {title}"):
         return
@@ -94,11 +107,19 @@ def _listing(source, title, url, sku="", vendor="", kind="", tags=(), body="", i
         m = re.search(r"#(?:KHM)?(\d{3,4})\s*\(?(?:BOX|BLISTER)?\)?\s*(?:\W*pre-?\s?order\W*)?$", title, re.I)
         if m:
             found[f"KHMG{m[1]}" if re.search(r"kaido", title, re.I) else f"MGT{int(m[1]):05d}"] = []
+    if not found and brand == "Pop Race" and source.get("pop_numbers"):  # "LB-Super Silhouette S15 #585 Indonesia Diecast Expo 2026", "RX-8 Re-Amemiya 471 Tokyo Auto Salon"
+        numbers = re.findall(r"#\s?([1-6]\d\d)\b", title) or [n for n in re.findall(r"(?<![\w#])([1-6]\d\d)(?=\s+tokyo auto|\s*\.|\s*$)", title, re.I) if n not in ("190", "620")]
+        if numbers:
+            found[f"PR640{numbers[-1]}"] = []
+    if len(found) == 2 and brand == "Pop Race":  # one car with Pop Race's own number and the one XCarToys gives it
+        own = [c for c in found if c.startswith("PR64")]
+        if len(own) == 1 and any(re.match(r"[SX]\d", c) for c in found):
+            found = {own[0]: found[own[0]]}
     if not found:
-        for code, versions in codes.read(brand, " ".join(skus), loose=True) or codes.read(brand, title, loose=True) or codes.read(brand, " ".join(i.rsplit("/", 1)[-1].split("?")[0].replace("_", " ") for i in images[:3])):
+        for code, versions in codes.read(brand, " ".join(skus), loose=True) or codes.read(brand, title, loose=True) or codes.read(brand, picture_names(images, source.get("counts_pictures"))):
             found[code] = versions
             break
-    if any(re.match(r"MGTAC|MGTOM", c) for c in found):
+    if any(re.match(r"MGTAC|MGTOM|T64[ACDFW]-", c) for c in found):  # tools, containers, dioramas, figures and wheels
         return
     if len(found) > 2:  # a listing for several cars says nothing certain about any of them
         return
@@ -109,8 +130,6 @@ def _listing(source, title, url, sku="", vendor="", kind="", tags=(), body="", i
     if pre and not promised:
         promised = text.date(" ".join(s for s in skus if "PRE-ORDER" in s.upper()).replace("-", " ")) or None
     for code, versions in found.items() or [("", [])]:
-        if code.startswith("T18"):
-            continue
         versions = [*versions, *(["Chase"] if chase and "Chase" not in versions else [])]
         if re.search(r"\bblister\b", title, re.I) and "Blister" not in versions:
             versions.append("Blister")
@@ -195,7 +214,7 @@ def archived_shop(source):
         for row in _listing(source, p.get("title") or "", f"https://web.archive.org/web/{moment}/{address}", (variants[0].get("sku") or "") if variants else "", p.get("vendor") or "", p.get("type") or "",
                             [t for t in p.get("tags") or [] if isinstance(t, str)], p.get("description") or "", images, None, False, variants):
             row.pop("pre", None)
-            row["known"] = made  # the shop had it in its list by then, which is not a release date
+            row["listed"] = row["first"] = made  # it was in the shop by then; merge.py uses that only when nobody else gives a date
             yield row
 
 
@@ -503,7 +522,7 @@ def diecastsociety(source):
                     line = re.sub(r"\s*\((?:UPDATE|PREVIEW)[^)]*\)|\s*\|\s*1[:/]\d\d|^(?:REVIEW|FIRST LOOK|PHOTO GALLERY|PREVIEW|UP CLOSE)\W+|\bNew(?: Colou?r)?\b", " ", title, flags=re.I)
                     name = text.name(re.sub(r"^\W*(?:Almost Real|AR)\b\W*(?:AR Box)?\W*", "", line, flags=re.I)) if brand == "Almost Real" else text.name(line)
                     numbers = None
-                if len(name) < 6 or len(name) > 160 or re.search(r"product\s?#|see (?:above|image)|new releases?$|announcements?|catalogue", line, re.I) or re.match(r"MGTAC|MGTOM|T18", code):
+                if len(name) < 6 or len(name) > 160 or re.search(r"product\s?#|see (?:above|image)|new releases?$|announcements?|catalogue", line, re.I) or re.match(r"MGTAC|MGTOM|T64[ACDFW]-", code):
                     continue
                 plain = codes.key(code).lower()
                 yield sighting(brand, line, p["link"], code, versions, [i for i in images if plain in codes.key(i.rsplit("/", 1)[-1]).lower()][:4], announced=p["date"][:10], eta=promised, scale=codes.ar_scale(code) if brand == "Almost Real" else None,
@@ -611,11 +630,11 @@ def fandom(source):
                 if not found and not (re.search(r"\d", raw) and len(raw) < 24 and source.get("odd_codes") and re.match(source["odd_codes"], raw)):
                     continue
                 code, versions = found[0] if found else (raw.upper().split(" ")[0], [])
-                if re.match(r"MGTAC|MGTOM|T18|T64W|T64P", code):
+                if re.match(r"MGTAC|MGTOM|T64[ACDFW]-", code):
                     continue
                 photo = row[col["photo"]] if "photo" in col and col["photo"] < len(row) else None
                 caption = re.sub(r"\s+", " ", photo.get_text(" ", strip=True)) if photo is not None else ""
-                said = " | ".join(x for x in (raw, caption, at(row, "note"), at(row, "line") if "exclusive" in at(row, "line").lower() else "", intro if len(body) == 1 else "") if x)
+                said = " | ".join(re.sub(r"\b(?:related|same casting as)\s*:?\s*[A-Z]*\d*[\w-]+(?:\s*\([^)]*\))?", " ", x, flags=re.I) for x in (raw, caption, at(row, "note"), at(row, "line") if "exclusive" in at(row, "line").lower() else "", intro if len(body) == 1 else "") if x)
                 if brand == "Tarmac Works" and "name" not in col:
                     car = re.sub(r"\s*\([^)]*\)", "", page).strip()
                     own = codes.key(car.split(" ")[0]) == codes.key(code) or bool(codes.read(brand, page)) or re.search(r"festival|salon|expo|garage 20|collection|exclusive|^20\d\d$|diecast", page, re.I)

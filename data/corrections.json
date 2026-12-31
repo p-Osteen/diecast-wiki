@@ -230,5 +230,681 @@
  "630203001": {
   "name": "BMW 7 Series 750iL (E38) Silver",
   "why": "name tidied"
+ },
+ "T64-006-18D24ME": {
+  "exclusive": "Mercedes me Store Hong Kong",
+  "type": "Exclusive",
+  "why": "the wiki names it as the Mercedes me Store version"
+ },
+ "T64-006-MME": {
+  "exclusive": "Mercedes me Store Hong Kong",
+  "type": "Exclusive",
+  "why": "the wiki names it as the Mercedes me Store version",
+  "name": "Mercedes-AMG GTR GT4 Presentation Livery #4 – Mercedes me Store Hong Kong"
+ },
+ "T64-006-F1ME": {
+  "exclusive": "Mercedes me Store Hong Kong",
+  "type": "Exclusive",
+  "why": "the wiki names it as the Mercedes me Store version"
+ },
+ "T64-008-18MGP01ME": {
+  "exclusive": "Mercedes me Store Hong Kong",
+  "type": "Exclusive",
+  "why": "the wiki names it as the Mercedes me Store version"
+ },
+ "T64-013-DPWT": {
+  "name": "Audi RS 3 LMS – DPLS Los Angeles BLKTGR White",
+  "why": "colour from the wiki's page"
+ },
+ "T64-013-DPGT": {
+  "name": "Audi RS 3 LMS – DPLS Los Angeles BLKTGR Gold",
+  "why": "colour from the wiki's page"
+ },
+ "PR640218": {
+  "name": "Shelby Mustang GT500 Dark Chrome with Red Stripes",
+  "why": "PRDC004 is the plain dark chrome one"
+ },
+ "PR64-SBRZ-WH01": {
+  "same_as": "PR64-BRZ-WH01",
+  "why": "the same car, the wiki writes the number differently"
+ },
+ "T64R-098-PU": {
+  "same_as": "T64R-078-PU",
+  "why": "the same car, number typed wrong by two shops"
+ },
+ "S69-APAxpo2026": {
+  "same_as": "PR640602",
+  "why": "Tokyo Station lists it with both numbers"
+ },
+ "S71-APAxpo2026": {
+  "same_as": "PR640603",
+  "why": "Tokyo Station lists it with both numbers"
+ },
+ "T64-006-GMH": {
+  "same_as": "T64-006-GHM",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "T64-009-91JCTCC35": {
+  "same_as": "T64-009-91JTCC35",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "T64-059-20CFS37": {
+  "same_as": "T64-059-20CFS36",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "T64-031-18MGP911": {
+  "same_as": "T64-032-18MGP911",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "T64-050-LOR": {
+  "same_as": "T64-005-LOR",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "T64R-075-RE2": {
+  "same_as": "T64-075-RE2",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "T64S-011-2": {
+  "same_as": "T64S-012-CAM",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "T64-035-711C": {
+  "same_as": "T64-035-711D",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "tarmac-x-7-eleven-nissan-gt-r-nismo-gt3-classic-white-carbon-fibre-black-set": {
+  "same_as": "T64-035-711D",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "T64S-006-ME1A": {
+  "same_as": "T64S-006-ME1",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "T64R-TL060-RE": {
+  "same_as": "T64R-TL060-RED",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "T64R-080-HKS": {
+  "same_as": "T64-080-HKS",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "T64-057-AD": {
+  "same_as": "T64-057-AB",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "tarmac-porsche-rwb-930-kamiwaza-white-japan-exclusive-rauh-welt-begriff": {
+  "same_as": "T64-015-WH",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "tarmac-vertex-silvia-s14-nissan-silvia-matte-black-taiwan-exclusive-limited": {
+  "same_as": "T64G-018-MB",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "tarmac-koenigsegg-regera-hong-kong-toy-car-salon-event-edition": {
+  "same_as": "T64G-TL017-PCF",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "tarmac-ferrari-f355-challenge-hong-kong-toy-car-salon-event-edition": {
+  "same_as": "T64-083-94MGP01",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "tarmac-hong-kong-toycar-salon-2024-ferrari-f355-challenge-macau-super-car-rac": {
+  "same_as": "T64-083-94MGP01",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "T64-083-00WCSS4": {
+  "same_as": "T64-083-00WCS54",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "tarmac-mercedes-amg-gt3-ergphk-season-1": {
+  "same_as": "T64-008-ERGP18",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "T64-001-94SEA15": {
+  "same_as": "T64-001-94SEA1",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "tarmac-work-toyota-supra-red-malaysia-exclusive": {
+  "same_as": "T64-011-RE",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "tarmac-mercedes-amg-gt3-24-hours-of-spa-2017-taniguchi-kataoka-kobayashi-taiw": {
+  "same_as": "T64-008-17SPA00",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "tarmac-nissan-gt-r-nismo-gt3-green-special-edition-7-eleven-taiwan-wave-1": {
+  "same_as": "tarmac-2025-tarmac-works-x-tawiwan-7-11-exclusive-nissan-gt-r-set",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "tarmac-vertex-nissan-silvia-s15-hello-kitty-drift-car-ide-2024-special-editio": {
+  "same_as": "T64G-023-HK2",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "tarmac-vertex-nissan-silvia-s15-hello-kitty-special-ide-exclusive-hand-signed": {
+  "same_as": "T64G-023-HK2",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "S19-APAXPO2025": {
+  "same_as": "PR640349",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "S49-APAXPO2025": {
+  "same_as": "PR640348",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-nissan-laurel-c130-apaxpo-2025": {
+  "same_as": "PR640348",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-nissan-laurel-c310-apa-xpo-2025-exclusive-model": {
+  "same_as": "PR640348",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "S44-APAXPO2025": {
+  "same_as": "PR640396",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "S42-APAXPO2025": {
+  "same_as": "PR640427",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "S23-APAXPO2025": {
+  "same_as": "PR640426",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-nissan-skyline-gt-r-r33-chameleon-apaxpo-2025": {
+  "same_as": "PR640427",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-apa-xpo-nissan-skyline-gt-r-r33-holographic-chrome": {
+  "same_as": "PR640427",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-apa-xpo-nissan-skyline-gt-r-bnr32-holographic-chrome": {
+  "same_as": "PR640426",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-s69-apaxpo-2026-lb-super-silhouette-rx7-chrome-gold": {
+  "same_as": "PR640602",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-pandem-pocket-bunny-nissan-skyline-r32-apa-xpo-2026": {
+  "same_as": "S75-APAxpo2026",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-fat-five-racing-pandem-15-purple-apa-xpo-2026-exclusive": {
+  "same_as": "S78-APAxpo2026",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-pandem-15-purple-apa-xpo-2026-event-edition": {
+  "same_as": "S78-APAxpo2026",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "PR640612": {
+  "same_as": "PR640611",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-philippine-expo-pdx2026-lb-super-silhouette-liberty-walk-s15-rx-7-boxs": {
+  "same_as": "PR640611",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-lb-super-silhouette-s15-silvia-lb-super-silhouette-mazda-fd3s-rx-7-raw": {
+  "same_as": "PR640611",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-lb-super-shilhouette-rx-7-fd3s-tokyo-street-hong-kong-exclusive": {
+  "same_as": "PR640568",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-lbwk-nissan-gt-r-r35-final-edition-hong-kong-exclusive": {
+  "same_as": "PR640577",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-works-lancer-evolution-vi-tme-hec-2026-w1-hec2026": {
+  "same_as": "poprace-works-model-mitsubishi-lancer-evolution-vi-tme-hobby-expo-china-2026",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-kilo-x-poprace-honda-civic-type-r-tcr-martin-xie-2024-hec-2025-exclusi": {
+  "same_as": "poprace-kilo-x-pop-race-honda-civic-type-r-tcr-martin-xie-xinzhe-ctcc-2024-wit",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-chase-pop-race-911-930-rwb-hec-2026-beijing-international-model-show-e": {
+  "same_as": "S61-HEC2026",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "S-SET4": {
+  "same_as": "PR640477",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "S-SET3": {
+  "same_as": "PR640481",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-hec-exclusive-rwb-930-plus-rwb-truck-set": {
+  "same_as": "PR640477",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-911-930-rwb-and-rwb-fuso-truck-box-set-hec-2026": {
+  "same_as": "PR640477",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-pandem-rocket-bunny-elise-and-fuso-truck-box-set-chrome-hec-2026-beiji": {
+  "same_as": "PR640481",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-hec-xcartoys-chrome-truck-sets-rwb-930-pandem-elise-china-event": {
+  "same_as": "PR640481",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-a-bathing-ape-rx-7-fd3s-purple-camo-hk-bape-store-20th-anniversary-exc": {
+  "same_as": "PR640493",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-bape-mazda-rx-7-fd3s-bathing-ape-hong-kong-store-exclusive": {
+  "same_as": "PR640493",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-gt300-supra-top-secret-philippine-expo-pdx-2025": {
+  "same_as": "PR640447",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-mazda-rx7-re-amemiya-wide-body-purple-tas-2025-s24-06": {
+  "same_as": "poprace-shop-exclusive-s24-06-mazda-rx7-re-amemiya-wide-body",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-pandem-civic-eq6-ide11-ide-indonesia-exclusive": {
+  "same_as": "PR640170",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-rx7-fd3s-widebody-pink-indonesia-expo-ide-2024": {
+  "same_as": "PR640156",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "PR64-SRG-PUP2": {
+  "same_as": "PR64-SGR-PUP2",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "PR64-SRG-GLD2": {
+  "same_as": "PR64-SGR-GLD2",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "PR64-SRG-GRY": {
+  "same_as": "PR64-SGR-GRY2",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "PR64-SRG-GRY2": {
+  "same_as": "PR64-SGR-GRY2",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "PR64-GRYA-PWHI": {
+  "same_as": "PR64-GRYA-PWH1",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-datsun-laurel-c130-skyline-gt-r-v8-drift-hakosuka-2-car-special-box-se": {
+  "same_as": "PR640351",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-nissan-skyline-gt-r-v8-drift-hakosuka-datsun-laurel-c130-2-pack-set-ho": {
+  "same_as": "PR640351",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-tokyo-auto-salon-malaysia-2024-mazda-rx-7-fd3s-re-amemiya-widebody": {
+  "same_as": "PR640169",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-toyota-gr-vios-sepang-1000km-2022-tengku-djan-37-mdx-exclusive": {
+  "same_as": "PR640007",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "PR64-850-CYLC": {
+  "same_as": "PR64-850-CYL",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "PR64-850-PROTC": {
+  "same_as": "PR64-850-PROT",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "PR64-850-BTCC14B": {
+  "same_as": "PR64-850-BTCC14",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "PR640850": {
+  "same_as": "PR64-850-PROT",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "minigt-1984-nurburgring-race-of-champions-set": {
+  "same_as": "MGTS0016",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "minigt-205-sinopec-lb-works-nissan-gt-r-r35-satin-silver-rear-wing-ver-1-hk-e": {
+  "same_as": "MGT00205",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "minigt-never-release-83-lamborghini-aventador-volcano-yellow-liberty-walk-toy": {
+  "same_as": "MGT00083",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "minigt-mijo-usa-exclusive-130-lbwk-lamborghini-huracan-gt-giallo-auge-chase": {
+  "same_as": "MGT00130",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "minigt-mijo-132-usa-exclusive-132-nissan-lb-gt-r-r35-type-1-infinite-motorspo": {
+  "same_as": "MGT00132",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "minigt-tokyo-auto-salon-hong-kong-2025-1085-mazda-rx-7-re-amemiya-black-re": {
+  "same_as": "MGT01085",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "minigt-shell-exclusive-264-land-rover-defender-110-shell": {
+  "same_as": "MGT00264",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "minigt-shell-hong-kong-exclusive-bmw-m3-e30-evolution-groupe-a": {
+  "same_as": "MGT00261",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "minigt-silvia-s15-top-secret-one-night-in-malaysia-dinner-car": {
+  "same_as": "MGT00750",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "almostreal-kaizo-rwb-930-stella-artois-hec-event-opening-front-and-back": {
+  "same_as": "6K0000101",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "tarmac-work-2pcs-set-mercedes-amg-g63-matte-black-red-metallic-taiwan-7-eleve": {
+  "hide": true,
+  "why": "its two cars are listed one by one"
+ },
+ "tarmac-2026-tarmac-works-x-tawiwan-7-11-exclusive-rwb-porsche-911-gt3-r-set": {
+  "hide": true,
+  "why": "its five cars are listed one by one"
+ },
+ "tarmac-7-eleven-taiwan-porsche-exclusive-5-piece-set": {
+  "hide": true,
+  "why": "its five cars are listed one by one"
+ },
+ "tarmac-porsche-taiwan-7-11-edition-set": {
+  "hide": true,
+  "why": "its cars are listed one by one"
+ },
+ "T64-075-90TP40": {
+  "hide": true,
+  "why": "one shop's old pre-order for a car that was never seen"
+ },
+ "poprace-apaxpo-gold-set-liberty-walk-rx7-s15-lb-super-silhouette": {
+  "hide": true,
+  "why": "its two cars are listed one by one"
+ },
+ "poprace-tmcs-set-of-3-event-models-eva-s13-pandem-gr86-re-amemiya-super-g": {
+  "hide": true,
+  "why": "its three cars are listed one by one"
+ },
+ "tarmac-cwb64-002-lmrf22-porsche-917-kh-24h-le-mans-1971-winner-22": {
+  "hide": true,
+  "why": "made by Curitiba64, only sold by Tarmac"
+ },
+ "T64G-002-AA": {
+  "name": "Lamborghini Aventador SV Arancio Atlas – MiniCar Festival Hong Kong 2018",
+  "exclusive": "MiniCar Festival Hong Kong 2018",
+  "why": "name tidied"
+ },
+ "T64G-002-MAL": {
+  "name": "Lamborghini Aventador SV Arancio Atlas – MiniCar Festival Kuala Lumpur 2018 Dinner Car",
+  "exclusive": "MiniCar Festival Kuala Lumpur 2018",
+  "why": "name tidied"
+ },
+ "T64-035-711D": {
+  "name": "Nissan GT-R Nismo GT3 Set of 2, Classic White and Carbon Black – 7-Eleven Taiwan 2026",
+  "exclusive": "7-Eleven Taiwan 2026",
+  "why": "name tidied",
+  "status": "released",
+  "date": "2026-08-18"
+ },
+ "tarmac-2025-tarmac-works-x-tawiwan-7-11-exclusive-nissan-gt-r-set": {
+  "name": "Nissan GT-R Nismo GT3 Set of 2, White and Green – 7-Eleven Taiwan 2025",
+  "exclusive": "7-Eleven Taiwan 2025",
+  "status": "released",
+  "why": "name tidied"
+ },
+ "tarmac-2024-tarmac-works-x-tawiwan-7-11-exclusive-mercedes-amg-gt3-g63": {
+  "name": "Mercedes-AMG GT3 and G63 Set – 7-Eleven Taiwan 2024",
+  "exclusive": "7-Eleven Taiwan 2024",
+  "status": "released",
+  "why": "name tidied"
+ },
+ "tarmac-x-7-eleven-5pcs-set-porsche-911-gt3-r-rwb-7-11-event-exclusive": {
+  "name": "Porsche 911 GT3 R and RWB Set of 5 – 7-Eleven Taiwan 2026",
+  "exclusive": "7-Eleven Taiwan 2026",
+  "why": "name tidied"
+ },
+ "T64-015-SK": {
+  "name": "Porsche RWB 930 Shinkiro – 7-Eleven Taiwan 2025",
+  "exclusive": "7-Eleven Taiwan 2025",
+  "why": "name tidied"
+ },
+ "T64-007-SG": {
+  "name": "Audi R8 LMS Saint-Gobain Special Edition",
+  "why": "name tidied"
+ },
+ "T64G-042-BL": {
+  "name": "Mercedes-AMG GT Black Series Blue – TWOC Members Only",
+  "type": "Members only",
+  "why": "name tidied"
+ },
+ "tarmac-pagani-zonda-r": {
+  "name": "Pagani Zonda R Hong Kong Special (blister card)",
+  "why": "name tidied"
+ },
+ "tarmac-koenigsegg-agera-rs": {
+  "name": "Koenigsegg Agera RS Hong Kong Special (blister card)",
+  "why": "name tidied"
+ },
+ "S75-APAxpo2026": {
+  "name": "Pandem Pocket Bunny 32 Purple – APA Expo 2026",
+  "why": "name tidied"
+ },
+ "S78-APAxpo2026": {
+  "name": "Pandem 15 Purple – APA Expo 2026",
+  "why": "name tidied"
+ },
+ "PR640611": {
+  "name": "LB-Super Silhouette S15 & RX-7 Box Set – Philippine Diecast Expo 2026",
+  "why": "name tidied"
+ },
+ "PR640577": {
+  "name": "LB-Works 35 Final Edition Black",
+  "why": "name tidied"
+ },
+ "PR640585": {
+  "name": "LB-Super Silhouette S15 – Indonesia Diecast Expo 2026 Dinner Car",
+  "type": "Dinner car",
+  "why": "name tidied"
+ },
+ "poprace-works-apa-xpo-2026-grmn-yaris-red-chrome-w9-apaxpo2026-amuse-s2000-gt1": {
+  "name": "WORKS GRMN Yaris, Amuse S2000 GT1 Turbo and Pajero Evolution – APA Expo 2026",
+  "why": "name tidied"
+ },
+ "poprace-works-pandem-supra-tmcs-malaysia-2026-special-edition-w640014": {
+  "name": "WORKS Pandem Supra Yellow – TMCS Malaysia 2026",
+  "why": "name tidied",
+  "photos": [
+   "https://cdn.shopify.com/s/files/1/2458/5239/files/Works_d43bd605-952b-4826-a0ae-68fb070affb2.jpg"
+  ]
+ },
+ "poprace-works-model-mitsubishi-lancer-evolution-vi-tme-hobby-expo-china-2026": {
+  "name": "WORKS Mitsubishi Lancer Evolution VI TME – Hobby Expo China 2026",
+  "why": "name tidied"
+ },
+ "poprace-kilo-x-pop-race-honda-civic-type-r-tcr-martin-xie-xinzhe-ctcc-2024-wit": {
+  "name": "Honda Civic Type R (FL5) TCR Martin Xie CTCC 2024 with Figure – Kilo × Pop Race",
+  "date": "2025-08-13",
+  "why": "name tidied"
+ },
+ "PR640477": {
+  "name": "RWB 930 & Pandem Fuso 300 Flatbed Transporter Gold Chrome – Hobby Expo China 2026",
+  "why": "name tidied"
+ },
+ "PR640481": {
+  "name": "Pandem Lotus Elise & Pandem Fuso 300 Flatbed Transporter Purple Chrome – Hobby Expo China 2026",
+  "why": "name tidied"
+ },
+ "poprace-shop-exclusive-s24-06-mazda-rx7-re-amemiya-wide-body": {
+  "name": "Mazda RX-7 RE-Amemiya Widebody Purple – XCarToys Shop Exclusive (S24-06)",
+  "status": "released",
+  "why": "name tidied"
+ },
+ "PR64-DC-SB": {
+  "name": "Honda Integra Type R DC2 Matt Black – INNO64 × Pop Race",
+  "why": "name tidied"
+ },
+ "X38-HEC2025": {
+  "name": "Darwin Pro 66G WBK Supra A90 7up – Hobby Expo China 2025",
+  "why": "name tidied"
+ },
+ "PR640602": {
+  "name": "LB-Super Silhouette RX-7 Gold – APA Expo 2026",
+  "why": "name tidied"
+ },
+ "PR640603": {
+  "name": "LB-Super Silhouette S15 Gold – APA Expo 2026",
+  "why": "name tidied"
+ },
+ "PR640426": {
+  "name": "Skyline GT-R (BNR32) Magic Colour – APA Expo 2025",
+  "why": "name tidied"
+ },
+ "PR640427": {
+  "name": "Skyline GT-R (BNR33) Magic Colour – APA Expo 2025",
+  "why": "name tidied"
+ },
+ "T64-072-18GTN121": {
+  "same_as": "T64-072-18GTN12",
+  "why": "the same car under another shop's wording or a mistyped number"
+ },
+ "T64G-083-00WCS54": {
+  "same_as": "T64-083-00WCS54",
+  "why": "the same car under another shop's wording or a mistyped number"
+ },
+ "T64G-089-24MCR11": {
+  "same_as": "T64-089-24MCR11",
+  "why": "the same car under another shop's wording or a mistyped number"
+ },
+ "T64-076-931GT07": {
+  "same_as": "T64-076-93IGT07",
+  "why": "the same car under another shop's wording or a mistyped number"
+ },
+ "T64G-023-HK": {
+  "same_as": "T64G-023-HK2",
+  "why": "the same car under another shop's wording or a mistyped number"
+ },
+ "tarmac-bmw-m3-tour-de-corse-1987-winner-bernard-beguin-jean-jacques-lenne": {
+  "same_as": "T64-009-87TDC10",
+  "why": "the same car under another shop's wording or a mistyped number"
+ },
+ "tarmac-bmw-m3-e30-macau-cup-race-1991-charles-kwan": {
+  "same_as": "T64-009-91MCR21",
+  "why": "the same car under another shop's wording or a mistyped number"
+ },
+ "tarmac-ferrari-f40-gte-24h-of-le-mans-1996": {
+  "same_as": "T64-088-96LM44",
+  "why": "the same car under another shop's wording or a mistyped number"
+ },
+ "tarmac-ferrari-f355-challenge-hong-kong-toy-car-salon": {
+  "same_as": "T64-083-94MGP01",
+  "why": "the same car under another shop's wording or a mistyped number"
+ },
+ "tarmac-koenigsegg-regera-hong-kong-toy-car-salon": {
+  "same_as": "T64G-TL017-PCF",
+  "why": "the same car under another shop's wording or a mistyped number"
+ },
+ "tarmac-mitsubishi-lancer-gsr-evolution-silver-hong-kong-toy-car-salon": {
+  "name": "Mitsubishi Lancer GSR Evolution Silver – Hong Kong ToyCar Salon 2024",
+  "exclusive": "Hong Kong ToyCar Salon 2024",
+  "why": "name tidied"
+ },
+ "T64G-023-RE": {
+  "name": "VERTEX Nissan Silvia S15 Red – Indonesia Special Edition",
+  "why": "name from Tarmac's own page"
+ },
+ "T64-015-MB99": {
+  "name": "RWB 930 Stella Boost idlers 12 Hours 2018 – Stance Garage 2025 Special Edition",
+  "why": "name from Tarmac's own page"
+ },
+ "T12-PW": {
+  "name": "Honda Civic EG6 White",
+  "why": "name tidied"
+ },
+ "T64-006-BR": {
+  "name": "Mercedes-AMG GTR Movie Edition",
+  "why": "name tidied"
+ },
+ "T43-016-TAR19": {
+  "name": "Hyundai i30 N TCR WTCR 2019 Gabriele Tarquini – Macau GP 2019 Special",
+  "why": "name tidied"
+ },
+ "T43-016-MIC19": {
+  "name": "Hyundai i30 N TCR WTCR 2019 Norbert Michelisz – Macau GP 2019 Special",
+  "why": "name tidied"
+ },
+ "T64G-TL052-OR": {
+  "name": "Koenigsegg Jesko Attack – Hobby Expo China 2024 Exclusive",
+  "why": "name tidied"
+ },
+ "T64-084-23MGP99": {
+  "name": "Porsche 911 GT3 R Macau GT Cup – FIA GT World Cup 2023 #99 – Hobby Expo China 2025 Special Edition",
+  "why": "name tidied"
+ },
+ "tarmac-39-ferrari-488-gt3-blancpain-gt-series-2018-bhirombhakdi-van-dam-2022-": {
+  "same_as": "T64-072-18BGT39",
+  "why": "the same car under another shop's wording"
+ },
+ "tarmac-porsche-917-kh-24h-le-mans-1971-winner-22": {
+  "hide": true,
+  "why": "made by Curitiba64, only sold by Tarmac"
+ },
+ "poprace-nissan-skyline-gt-r-r32-chameleon-apaxpo-2025": {
+  "same_as": "PR640426",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-rx7-fd3s-re-amemiya-bape-store-hong-kong-20th-exclusive-edition": {
+  "same_as": "PR640493",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "poprace-porsche-singer-sccs-homage": {
+  "same_as": "PR640201",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "PR640358": {
+  "same_as": "PR640356",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "tarmac-nissan-gt-r-nismo-gt3-white-taiwan-7-eleven-exclusive": {
+  "same_as": "T64-035-711D",
+  "why": "the same car under another shop's wording or a mistyped number (compared by photo)"
+ },
+ "T10-SP": {
+  "photos": [],
+  "why": "Tarmac's page shows the real racing car, not the model"
+ },
+ "T64-011-LGT22": {
+  "name": "Toyota Supra RZ Logitech G Aurora with Container – Logitech Special Edition",
+  "why": "name from Tarmac's own page"
+ },
+ "tarmac-toyota-supra-jza80-rz": {
+  "name": "Toyota Supra JZA80 RZ Eclipse – Ignition Model × Tarmac Works",
+  "why": "name from the box in the photo"
+ },
+ "tarmac-set-of-2-mercedes-amg-gt3-dtm-taiwan-7-eleven": {
+  "name": "Mercedes-AMG GT3 DTM Set of 2 – 7-Eleven Taiwan",
+  "why": "name tidied"
+ },
+ "tarmac-porsche-911-gt3-r-nurburgring-24h-2025-ide-2026": {
+  "same_as": "T64-084-25NUR33",
+  "why": "Tarmac's poster for the Indonesia Diecast Expo shows car #33"
+ },
+ "T64-084-25NUR33": {
+  "date": "2026-09-26",
+  "why": "first sold at the Indonesia Diecast Expo, 26-27 September 2026 (Tarmac's poster)"
  }
 }
