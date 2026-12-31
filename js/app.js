@@ -10,7 +10,7 @@
   const BRANDS = {
     minigt: { name: 'MINI GT', range: 'Category', filters: ['range', 'year', 'month', 'kind', 'status', 'at', 'with', 'make', 'model', 'version', 'own'] },
     tarmac: { name: 'Tarmac Works', range: 'Series', filters: ['range', 'year', 'month', 'kind', 'status', 'at', 'with', 'make', 'model', 'version', 'scale', 'own'] },
-    poprace: { name: 'Pop Race', range: 'Category', filters: ['range', 'year', 'month', 'kind', 'status', 'at', 'with', 'make', 'model', 'maker', 'version', 'own'] },
+    poprace: { name: 'Pop Race', range: 'Category', filters: ['range', 'year', 'month', 'kind', 'status', 'at', 'with', 'make', 'model', 'maker', 'version', 'scale', 'own'] },
     almostreal: { name: 'Almost Real', range: 'Line and scale', filters: ['range', 'year', 'month', 'kind', 'status', 'at', 'with', 'make', 'model', 'own'] }
   };
   const ALL_FILTERS = ['year', 'month', 'kind', 'status', 'at', 'with', 'make', 'model', 'scale', 'own'];

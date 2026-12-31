@@ -299,6 +299,33 @@ def prestashop(source):
                 break
 
 
+def cards(source):
+    """Shops whose shelves are plain pages of cards: a link with the name, and a picture. `paths` gives each shelf its maker, or the show its cars were made for."""
+    for path, about in source["paths"].items():
+        maker, event = (about, "") if about in codes.BRANDS else ("", about)
+        seen = set()
+        for page in range(60):
+            soup = BeautifulSoup(net.get(f"https://{source['host']}/{path}" + (source["next"].format(page=page + 1, offset=page * 60) if page else "")) or "", "lxml")
+            fresh = 0
+            for card in soup.select(source["card"]):
+                link, img = card.select_one(source["link"]), card.select_one("img")
+                if not link or not link.get("href") or link["href"] in seen:
+                    continue
+                seen.add(link["href"])
+                fresh += 1
+                planned = bool(source.get("sold")) and not re.search(source["sold"], card.get_text(" "), re.I)  # an old catalogue: this car was announced, and the shop never had it
+                title = (link.get("title") or (img.get("title") or img.get("alt") if img else "") or link.get_text(" ", strip=True)).strip()
+                number = re.match(r"\W*(?:\[[^\]]*\]\W*)*#(\d{1,4})\s+(MINI\s?GT|KAIDO)", title, re.I)  # "[UNSEALED] #741 MINI GT ..."
+                sku = "" if not number else f"KHMG{int(number[1]):03d}" if number[2].upper() == "KAIDO" or re.search(r"kaido\s?house", title, re.I) else f"MGT{int(number[1]):05d}"
+                src = (img.get("data-full-size-image-url") or img.get("data-src") or img.get("src") or "") if img else ""
+                for row in _listing(source, title + (f" | {event} exclusive" if event and event.lower() not in title.lower() else ""), link["href"], sku, vendor=maker, images=[src] if src.startswith("http") else []):
+                    if planned:
+                        row.update(pre=True, planned=True, images=[])  # the pictures show the real car
+                    yield row
+            if not fresh:
+                break
+
+
 def bigcommerce(source):
     """livecarmodel.com, fairfieldcollectibles.com: the code is on the product card."""
     for path, vendor in source["paths"].items():
@@ -685,4 +712,4 @@ def batches(source):
                         yield sighting("MINI GT", "", url, code, china=node["datePublished"].split(".")[0].replace("Z", "") + "+00:00")
 
 
-READERS = {f.__name__: f for f in (batches, snapshot, shopify, archived_shop, woocommerce, karzanddolls, onesixtyfour, prestashop, bigcommerce, bachmann, modelcar, hlj, myminigt, official_minigt, diecastsociety, fandom)}
+READERS = {f.__name__: f for f in (batches, snapshot, shopify, archived_shop, woocommerce, cards, karzanddolls, onesixtyfour, prestashop, bigcommerce, bachmann, modelcar, hlj, myminigt, official_minigt, diecastsociety, fandom)}

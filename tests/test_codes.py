@@ -98,3 +98,26 @@ def test_counted_pictures_do_not_change_the_number():
     assert codes.read("Tarmac Works", adapters.picture_names(["x/Ferrari348-TC-T64R-082-YL1.jpg"], True))[0][0] == "T64R-082-YL"
     assert codes.read("Tarmac Works", adapters.picture_names(["x/Tarmac-T64G-023-EVA01.jpg", "x/Tarmac-T64G-023-EVA01-b.jpg"], True))[0][0] == "T64G-023-EVA01"
     assert codes.read("Tarmac Works", adapters.picture_names(["x/T64G-F070-OP1.jpg", "x/T64G-F070-OP2.jpg"]))[0][0] == "T64G-F070-OP1"  # other shops: two real numbers
+
+
+def test_early_pop_race_numbers_are_not_cut_short():
+    read = lambda s: [c for c, _ in codes.read("Pop Race", s)]
+    assert read("Toyota Celica GT-FOUR ST185 Grey Metallic PR64-185-GRY") == ["PR64-185-GRY"]
+    assert read("Safari Rally 1994 Winner #3 PR64-185-94WRC03") == ["PR64-185-94WRC03"]
+    assert read("AE86 Macau PR64-86-84M23") == ["PR64-86-84M23"]
+    assert read("190E Macau 1991 PR64-190-91M09") == ["PR64-190-91M09"]
+    assert read("Skyline R32 Chrome Gold PR64-190") == ["PR640190"]
+    assert read("Pandem GR Yaris PR640086") == ["PR640086"]
+    assert read("WORKS 1/64 R33 Raw Metal Hong Kong Toy Car Salon W640040") == ["W640040"]
+
+
+@pytest.mark.parametrize("brand,text,expected", [
+    ("Tarmac Works", "Porsche 917 KH 24h Le Mans 1971 Winner #22 CWB64-002-LMRF22", "CWB64-002-LMRF22"),
+    ("Tarmac Works", "Tarmac Works 1:64 Ford RS200 Red T64PR-001-RE", "T64PR-001-RE"),
+    ("Pop Race", "Works Model Lancer Evolution VI (W64-0021) | 2026 Thailand Diecast Expo", "W640021"),
+    ("Pop Race", "WORKS W640041 Nissan 380RS", "W640041"),
+    ("Pop Race", "POPRACE 1/43 Audi R8 LMS Bruce Lee 80TH PR43-R8LMS-BL80", "PR43-R8LMS-BL80"),
+    ("Pop Race", "CHASE CAR Pandem GR Yaris PR64-PRE017-CHASE", "PRE017"),
+])
+def test_numbers_that_used_to_be_overlooked(brand, text, expected):
+    assert codes.read(brand, text)[0][0] == expected

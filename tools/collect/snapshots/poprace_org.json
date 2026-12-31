@@ -1,0 +1,231 @@
+{
+ "site": "poprace.org",
+ "read": "2026-12-31",
+ "how": "the WORKS series, read by hand in a browser: the site asks robots to stay away. Names, numbers and years only, no photos",
+ "rows": [
+  {
+   "brand": "Pop Race",
+   "code": "W640003",
+   "name": "WORKS Subaru Impreza 22B Chrome Teal",
+   "date": "2026",
+   "now": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640004",
+   "name": "WORKS Mitsubishi Lancer Evolution VI TME Red Chrome",
+   "date": "2026",
+   "now": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640009",
+   "name": "WORKS Nissan Skyline GT-R R33 LM 1995 GT1 #23 Clarion Pink",
+   "date": "2027",
+   "planned": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640010",
+   "name": "WORKS Toyota GRMN Yaris White",
+   "date": "2027",
+   "planned": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640011",
+   "name": "WORKS Nissan Fairlady Z NISMO 380RS White",
+   "date": "2027",
+   "planned": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640012",
+   "name": "WORKS Amuse Honda S2000 Yellow",
+   "date": "2027",
+   "planned": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640013",
+   "name": "WORKS Nissan Skyline GT-R R33 JGTC 1995 Zexel #2",
+   "date": "2026",
+   "now": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640014",
+   "name": "WORKS Pandem Toyota Supra A90 Yellow",
+   "date": "2026",
+   "now": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640016",
+   "name": "WORKS Toyota GR86 Orido #599",
+   "date": "2027",
+   "planned": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640020",
+   "name": "WORKS Toyota GRMN Yaris Red Chrome",
+   "date": "2026",
+   "now": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640021",
+   "name": "WORKS Mitsubishi Lancer Evolution VI TME Green Chrome",
+   "date": "2026",
+   "now": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640025",
+   "name": "WORKS Mitsubishi Lancer Evolution VI TME Gunmetal",
+   "date": "2026",
+   "now": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640026",
+   "name": "WORKS Toyota GRMN Yaris Matte Gray",
+   "date": "2027",
+   "planned": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640027",
+   "name": "WORKS Mitsubishi Pajero Evolution Silver",
+   "date": "2027",
+   "planned": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640028",
+   "name": "WORKS Amuse Honda S2000 GT1 Turbo White",
+   "date": "2027",
+   "planned": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640029",
+   "name": "WORKS Pandem Toyota GR Yaris Pig",
+   "date": "2027",
+   "planned": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640030",
+   "name": "WORKS Nissan Skyline GT-R R33 Calsonic Raw Metal",
+   "date": "2026",
+   "now": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640031",
+   "name": "WORKS Nissan Skyline GT-R R33 JGTC Unisia Jecs",
+   "date": "2027",
+   "planned": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640036",
+   "name": "WORKS Nissan Skyline GT-R R33 JGTC Jomo",
+   "date": "2027",
+   "planned": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640040",
+   "name": "WORKS Nissan Skyline GT-R R33 LM Raw Metal",
+   "date": "2026",
+   "now": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640041",
+   "name": "WORKS Nissan Fairlady Z NISMO 380RS Slate Blue",
+   "date": "2026",
+   "now": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640044",
+   "name": "WORKS Nissan Skyline GT-R R33 LM Stealth Gray",
+   "date": "2027",
+   "planned": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640045",
+   "name": "WORKS Nissan Skyline GT-R R33 LM Midnight Purple",
+   "date": "2027",
+   "planned": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640046",
+   "name": "WORKS Mitsubishi Lancer Evolution VI TME White",
+   "date": "2027",
+   "planned": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640047",
+   "name": "WORKS Mitsubishi Lancer Evolution VI TME Blue",
+   "date": "2027",
+   "planned": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640048",
+   "name": "WORKS Amuse Honda S2000 GT1 Blue",
+   "date": "2027",
+   "planned": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640049",
+   "name": "WORKS Mitsubishi Pajero Evolution Red",
+   "date": "2027",
+   "planned": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640050",
+   "name": "WORKS Nissan Fairlady Z NISMO 380RS Silver",
+   "date": "2027",
+   "planned": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640051",
+   "name": "WORKS Nissan Fairlady Z NISMO 380RS Black",
+   "date": "2027",
+   "planned": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640058",
+   "name": "WORKS Nissan Skyline GT-R R33 JGTC Calsonic",
+   "date": "2027",
+   "planned": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640059",
+   "name": "WORKS Toyota GRMN Yaris Black",
+   "date": "2027",
+   "planned": true
+  },
+  {
+   "brand": "Pop Race",
+   "code": "W640068",
+   "name": "WORKS Mitsubishi Lancer Evolution VI TME Black Chrome",
+   "date": "2026",
+   "now": true
+  }
+ ]
+}

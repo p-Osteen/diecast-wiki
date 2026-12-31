@@ -21,6 +21,10 @@ import cars  # noqa: E402
     ("Brabus 900 Mercedes-Maybach S600 Diamond White", ("Brabus", "Maybach 900")),
     ("Skyline GT-R V8 Drift (Kenmeri) Raw Metal", ("Nissan", "Skyline GT-R V8 Drift (Kenmeri)")),
     ("Toyota Sprinter Trueno AE86 Widebody TRD", ("Toyota", "Sprinter Trueno (AE86)")),
+    ("Porsche 911 GT3 R 2026 Shanghai #918 White Rabbit", ("Porsche", "911 GT3 R")),
+    ("Volkswagen ID.Buzz #953 Porsche Centrum Gelderland", ("Volkswagen", "ID. Buzz")),
+    ("Western Star 49X w/ Racing Transporter Corvette Racing C8.R", ("Western Star", "49X")),
+    ("WORKS Nissan Fairlady Z NISMO 380RS Silver", ("Nissan", "Fairlady Z NISMO 380RS (Z33)")),
     ("Something else entirely", ("", "")),
 ])
 def test_identify(name, expected):

@@ -101,7 +101,7 @@ IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 # These shops put a car up when it is announced and do not say that it is a pre-order, so a listing there proves nothing about its release
 EARLY = {"mch", "downskale", "minigteu", "mobilegarage", "metro", "hanzdriven", "lot57", "jrcollectibles", "littlelucas", "topcollectibles", "awesomediecast", "minimodelshop", "torquetribe", "weye"}
 # Shops that were added for the rare cars they list: they fill gaps, and never change what other sources say about a date, a status or a name
-EXTRA = {"tarmac-archive", "tokyostation", "carbromc", "hiltaway", "jtoys", "agrmodels", "jdmdiecast"}
+EXTRA = {"dailydiecast", "toysplanet", "minichampsfr", "megamo", "horizon", "diecasttalk", "kaiskollectibles", "gpminiauto", "modelmatic", "canadiandiecast", "lmtf", "drivenby", "diecasttoyz", "foundry", "myguy", "anykine", "flipn", "evosparks", "tarmac-archive", "tokyostation", "carbromc", "hiltaway", "jtoys", "agrmodels", "jdmdiecast"}
 UNDATED = {"grandprix", "yxcarmodel", "jdmdiecast"}  # moved to a new shop system, which dates old cars like new ones and does not mark pre-orders
 LEAD = {"Almost Real": 1.0}  # months between the announcement and the first cars in the shops: hardly ever less than this ...
 LATE = {"Pop Race": 24}      # ... and a shop that lists it even later (15 months, Pop Race takes longer) is selling old stock
@@ -215,6 +215,8 @@ def pick_date(brand, rows):
 
 def pick_status(rows, when):
     date, basis = when["date"], when["basis"]
+    if rows and all(r.get("planned") for r in rows):  # only known from a catalogue of plans
+        return "announced"
     selling = any(r.get("now") and not vague(r) or r.get("china") for r in rows)  # a shop whose shelves were read today sells it, or it came out in China
     if any(r.get("cancelled") for r in rows) and not selling and not any(r["source"] == "tsm" and r.get("status") == "Released" for r in rows):
         # Some cancelled cars came back years later: then several shops have them, or Japan gives the exact day
@@ -227,7 +229,7 @@ def pick_status(rows, when):
     if maker == "Released" and basis != "planned":
         return "released"
     if basis == "planned":
-        if month_number(NOW) - month_number(date) > 12 and any(r.get("listed") and not r.get("pre") for r in rows):  # planned for long ago, and shops have it
+        if month_number(NOW) - month_number(date) >= 12 and any(r.get("listed") and not r.get("pre") for r in rows):  # planned for long ago, and shops have it
             return "released"
         return "preorder" if waiting or maker == "Pre-Order" else "announced"
     age = month_number(NOW) - month_number(when["told"] or date) if when["told"] or date else 99
@@ -261,6 +263,7 @@ def nice(name):
     name = re.sub(r"^(?:Kaido|Qube Carz)\s*#?\d{3}\s*(?:[:–-]|:)\s*|\s*–\s*Mini GT (?:Kaido House|Qube Carz)?\s*\d{3}$|^1[/:](?:43|64)\s+", "", name)
     name = re.sub(r"\s+1[:/](?:18|43|64)$|\s*[,/]?\s*(?:LE\s?)?\d{2,5}\s?pcs\.?$|\s*/\s*LE\s?\d+$|\s*(?:by )?Almost Real!?$|^AR\s+(?=[A-Z][a-z])", "", name)
     name = re.sub(r'\s*"\s*"\s*(?:series\b)?', " ", name, flags=re.I)
+    name = re.sub(r"\s+–\s+(?:Tarmac Works(?: HOBBY\d\d)?|Pop ?Race)(?= \(|$)|^(?:Poprace|Mini GT)\s+(?=[A-Z][a-z])|(?<=\s)\*(?=\s?[A-Z])|(?<=[A-Za-z])\*(?=\s)", "", name)
     name = re.sub(r"\s{2,}", " ", name).strip(" -–&")
     name = re.sub(r"\b(Z-Tune)(?:\s+\1)+\b", r"\1", name, flags=re.I)
     if name.count('"') % 2:
@@ -278,6 +281,17 @@ def readable(name):
 PREFER = {"MINI GT": ["tsm", "hlj", "myminigt", "wiki-minigt", "bachmann"], "Tarmac Works": ["tarmac", "hlj", "hobbysearch", "wiki-tarmac"], "Pop Race": ["hlj", "wiki-poprace", "treasured", "anthonys"], "Almost Real": ["hlj", "treasured", "dcs", "gthobby", "anthonys", "grandprix", "livecar"]}
 
 
+def said_scale(r):
+    """'1:43' when the title says 1/43, else the usual size."""
+    m = re.search(r"(?<!\d)1\s?[:/]\s?(18|43)\b", r["title"])
+    return f"1:{m[1]}" if m else "1:64"
+
+
+def is_chase(r):
+    """A listing of the chase car alone, not of a car that comes with a chance of one."""
+    return "Chase" in r["versions"] and bool(re.search(r"\bchase\b", r["title"], re.I)) and not re.search(r"chance", r["title"], re.I)
+
+
 def build(brand, code, rows, weights):
     """Everything the sources agree on about one code."""
     names = [(r, tokens(r["name"])) for r in rows if len(r["name"]) > 5]
@@ -287,15 +301,16 @@ def build(brand, code, rows, weights):
     def support(a):
         return len({owner(r) for r, b in names if weights.overlap(a, b) >= 0.5})
     centre = max(names, key=lambda n: (support(n[1]), -rank(n[0]), weights.of(n[1])))[1]
-    # Almost Real gives every car its own number, and shops word these cars very differently: the make has to fit, not the name
-    makes = collections.Counter(cars.identify(r["name"])[0] for r, _ in names) if brand == "Almost Real" and code else {}
-    fits = lambda r, b: weights.overlap(centre, b) >= 0.5 or bool(makes) and cars.identify(r["name"])[0] == makes.most_common(1)[0][0] != ""
+    # Almost Real and WORKS give every car its own number, and shops word these cars very differently: the make has to fit, not the name
+    makes = collections.Counter(cars.identify(r["name"])[0] for r, _ in names) if code and (brand == "Almost Real" or code.startswith("W640")) else {}
+    fits = lambda r, b: bool(code) and is_chase(r) or weights.overlap(centre, b) >= 0.5 or bool(makes) and cars.identify(r["name"])[0] == makes.most_common(1)[0][0] != ""
     agree = [r for r, b in names if fits(r, b)]
     nameless = [r for r in rows if len(r["name"]) <= 5]
     differ = [r for r, b in names if not fits(r, b)]
     good = agree + nameless
     order = PREFER[brand]
-    options = [r for r in agree if readable(r["name"]) and not r.get("rough")] or [r for r in agree if not r.get("rough")] or agree
+    named = [r for r in agree if not is_chase(r)] or agree  # a chase car has other colours
+    options = [r for r in named if readable(r["name"]) and not r.get("rough")] or [r for r in named if not r.get("rough")] or named
     known = collections.Counter(w for r in agree for w in tokens(r["name"]))
     def shares(r):  # words nobody else uses are noise, words everybody uses are needed
         words = tokens(r["name"])
@@ -337,7 +352,7 @@ def build(brand, code, rows, weights):
     # Photos: the maker first, then catalogues, wikis and shops. A chase car's photos are kept apart
     pictures, chase, seen = [], [], set()
     for r in sorted(good, key=lambda r: (rank(r) if r["source"] not in ("dcs", "bachmann") else 8, -len(r["images"]))):
-        only_chase = "Chase" in r["versions"] and re.search(r"\bchase\b", r["title"], re.I) and not re.search(r"chance", r["title"], re.I)
+        only_chase = is_chase(r)
         for url in r["images"]:
             file = re.sub(r"[^a-z0-9]", "", re.sub(r"(_\d{8,}|-\d+x\d+|\.\w+$)", "", url.split("?")[0].split("/revision")[0].rsplit("/", 1)[-1].lower()))
             if file in seen:
@@ -364,10 +379,13 @@ def build(brand, code, rows, weights):
     line = line or categories.BY_TYPE[kind]
     if status == "announced" and when["basis"] == "announced" and kind in SOLD_AT_ONCE:
         status = "released"
-    scale = codes.ar_scale(code) if brand == "Almost Real" else vote([r.get("scale") or "1:64" for r in good])[0]
+    scale = codes.ar_scale(code) if brand == "Almost Real" and code else vote([r["scale"] if r.get("scale") not in (None, "", "?") else said_scale(r) for r in good])[0]
+    if brand == "Almost Real" and not code and scale != "1:64":
+        line = f"Almost Real {scale}"
     if line == "HOBBY64" and scale in ("1:43", "1:18"):  # the first years had one row of numbers for all sizes
         line = {"1:43": "HOBBY43", "1:18": "HOBBY18"}[scale]
     return {
+        "aliases": [] if code else sorted({nameless_id(brand, nice(r["name"])) for r in good}),
         "brand": brand, "code": code, "name": name, "make": make, "model": model, "range": line, "type": kind, "status": status, "scale": "1:43" if code.startswith("T43") else "1:18" if code.startswith("T18") else scale,
         "date": when["date"], "at": when["at"], "announced": when["told"], "basis": when["basis"], "dated": len(when["dated"]), "dates": when["off"],
         "exclusive": where or "", "limited": limited, "limited_by": limited_by, "with": categories.partners_of(brand, code, " | ".join([name, *lines, *[r["title"] for r in good if rank(r) <= 5], *[w for w, n in partner_words.items() if n > 1 or sellers == 1]]), [r.get("note", "") for r in good]), "versions": {k: len(v) for k, v in versions.items()},
@@ -379,10 +397,10 @@ def build(brand, code, rows, weights):
 
 # ---------------------------------------------------------------- the catalogue
 
-ALIASES = {"BL2126": "19OEM38", "BL2127": "19OEM39", "BL2128": "19OEM40", "T64-005-16BH": "T64-005-BH16"}
+ALIASES = {"MGTS1912": "MGTS0019", "S61-HEC2026": "PR640499", "MGT05440": "MGT00544", "BL2126": "19OEM38", "BL2127": "19OEM39", "BL2128": "19OEM40", "T64-005-16BH": "T64-005-BH16"}
 NOTHING = re.compile(r"not presented|^check cancelled|^(?:cancelled model|tba|tbd|unknown|coming soon|new releases?|deliveries|greenlight collectibles)\W*$|pr[io]?o?d?u?[iou]?c?u?c?t\s?#|^celebrate|^\W*-?\d+\W*$", re.I)
 UNSEEN = "Cancelled before it was shown"
-PARTS = re.compile(r"\b(?:containers? set|set of 2 containers?|garage tools?|pit garage|pitbox|diorama|figures?(?: set)?|figurine|display turntable|service tent|car hauler|dry container|parking lot|canopy|wheels? (?:set|sl)|rail art|container base|loose set|tents?|blind box|pack of \d+ cards|capsule 0\d|team crew|combo-?\s?\d+|assortment|celý mix|figurky|strap|t[ -]?shirt|white hat|plate|mascot|golf|clear case|protector|turntable|set di \d)\b", re.I)
+PARTS = re.compile(r"\b(?:containers? set|set of 2 containers?|garage tools?|pit garage|pitbox|diorama|figures?(?: set)?|figurine|display turntable|service tent|car hauler|dry container|parking lot|canopy|wheels? (?:set|sl)|rail art|container base|loose set|tents?|blind box|pack of \d+ cards|capsule 0\d|team crew|combo-?\s?\d+|assortment|celý mix|figurky|strap|t[ -]?shirt|white hat|plate|mascot|golf balls?|clear case|protector|turntable|set di \d)\b", re.I)
 
 
 def nameless_id(brand, name):
@@ -401,6 +419,16 @@ def known_twins():
 
 
 RELEASE_N = re.compile(r"[-–]\s*Release \d+$")
+
+
+def published():
+    """The ids that are on the website now."""
+    ids = set()
+    for about in categories.BRANDS.values():
+        path = os.path.join(ROOT, "data", about["id"] + ".json")
+        if os.path.exists(path):
+            ids |= {r["id"] for r in json.load(open(path, encoding="utf-8"))["releases"]}
+    return ids
 
 
 def own_cars():
@@ -427,7 +455,12 @@ def load():
             r["code"] = r["code"][:-1]  # some shops add a C to the code of the chase car
             r["versions"] = [*r["versions"], *(["Chase"] if "Chase" not in r["versions"] else [])]
         r["code"] = ALIASES.get(r["code"], r["code"])
-        if re.match(r"T64(?:A|C|D|F|W)-", r["code"]) or re.match(r"T64(?:TL|SW|PR)-", r["code"]) and not r.update(code=""):
+        other = twins.get(slug(r["code"])) if r["code"] else None  # a mistyped or an old number: everything said there counts for the right one
+        while other in twins:
+            other = twins[other]
+        if other and not other.startswith(categories.BRANDS[r["brand"]]["id"] + "-"):
+            r["code"] = other
+        if re.match(r"T64(?:A|C|D|F|W)-", r["code"]) or re.match(r"T64(?:TL|SW)-", r["code"]) and not r.update(code=""):
             if re.match(r"T64(?:A|C|D|F|W)-", r["code"]):
                 continue
         if re.match(r"AC\d|MGTAC|MGTOM|PRSS|PRAS", r["code"]):
@@ -444,7 +477,7 @@ def load():
             while other in twins:
                 other = twins[other]
             if other and not other.startswith(categories.BRANDS[r["brand"]]["id"] + "-"):
-                r["code"] = other
+                r["code"] = ALIASES.get(other, other)
         if NOTHING.search(r["name"]) or PARTS.search(r["name"]) and not re.search(r"\b(?:with|w/|\+)\s", r["name"], re.I):
             continue
         out.append(r)
@@ -552,10 +585,13 @@ def merge(rows):
         extra = 0
         for words, group in rest:
             special = any(r.get("exclusive") is not None or categories.DINNER.search(r["title"]) for r in group)
-            if len({owner(r) for r in group}) < 2 and not special or cars.identify(group[0]["name"]) == ("", ""):
+            described = any(nameless_id(brand, nice(r["name"])) in own for r in group)
+            if len({owner(r) for r in group if r["source"] not in EXTRA}) < 2 and not special and not described or cars.identify(group[0]["name"]) == ("", ""):
                 continue
-            if any(weights.likeness(words, one["words"]) > (0.7 if special else 0.66) for one, _ in made.values()):
-                continue
+            car, numbers = cars.identify(group[0]["name"]), {w for w in words if w.isdigit() and len(w) < 4}
+            if not described and any(weights.likeness(words, one["words"]) > (0.7 if special else 0.66) and (one["make"], one["model"]) == car and same_colour(words, one["words"] | tokens(one["name"]))
+                                     and (not numbers or not (other := {w for w in one["words"] if w.isdigit() and len(w) < 4}) or numbers & other) for one, _ in made.values()):
+                continue  # the same car, told too vaguely to be sure
             one = build(brand, "", group, weights)
             if one:
                 releases.append(one)
@@ -605,11 +641,38 @@ def distinct(releases):
                         r["name"] += f" – {what}"
 
 
+LOGO = re.compile(r"momaco\.fr/img/m/|/(?:no-?image|coming-?soon|placeholder)[^/]*$", re.I)
+
+
+def own_photos(releases):
+    """A shop's page for several cars shows them all. A picture whose file name gives another car's number goes, and one that two cars share comes last."""
+    codes_of, shared = collections.defaultdict(set), collections.Counter(p["url"].split("?")[0] for r in releases for p in r["pictures"])
+    for r in releases:
+        if r["code"]:
+            codes_of[r["brand"]].add(codes.key(r["code"]))
+    plain = lambda text: re.sub(r"[^a-z0-9]", "", text.lower())
+    tail = lambda code: re.sub(r"^t64[a-z]{0,2}?(?:tl)?(?=\d{3})", "", plain(code))
+    for r in releases:
+        r["pictures"] = [p for p in r["pictures"] if not LOGO.search(p["url"])]
+        if r["code"] and not re.search(r"\bsets?\b", r["name"], re.I) and not r["code"].startswith("MGTS"):  # a set shows its cars
+            mine, known = tail(r["code"]), codes_of[r["brand"]]
+            def foreign(p):
+                file = urllib.parse.unquote(p["url"].split("?")[0].split("/revision")[0].rsplit("/", 1)[-1]).rsplit(".", 1)[0]
+                said = [c for c, _ in codes.read(r["brand"], file.replace("_", " ")) if codes.key(c) in known and plain(c) in plain(file)]
+                return bool(said) and mine not in plain(file) and not any(tail(c).startswith(mine) or mine.startswith(tail(c)) for c in said)
+            r["pictures"] = [p for p in r["pictures"] if not foreign(p)] or r["pictures"]
+        r["pictures"].sort(key=lambda p: shared[p["url"].split("?")[0]] > 1)
+
+
 def finish(releases, corrections):
     """Ids, corrections by hand, and the gaps shown on the site."""
-    seen, out = set(), []
+    own_photos(releases)
+    seen, out, online = set(), [], published()
     for r in releases:
         r["id"] = slug(r["code"]) + r.pop("id_suffix", "") if r["code"] else nameless_id(r["brand"], r["name"])
+        if not r["code"]:  # its name can change from week to week; its address and its corrections must not
+            r["id"] = min([r["id"], *r["aliases"]], key=lambda i: (not (corrections.get(i, {}).get("name") or corrections.get(i, {}).get("hide")), i not in online, "same_as" not in corrections.get(i, {}), i != r["id"], i))
+        r.pop("aliases")
         while r["id"] in seen:
             r["id"] += "-2"
         seen.add(r["id"])
@@ -617,6 +680,9 @@ def finish(releases, corrections):
         if fix.get("hide"):
             continue
         r.update({k: v for k, v in fix.items() if k not in ("why", "same_as", "photos")})
+        if fix.get("name") and not {"make", "model"} & set(fix):  # the name by hand tells the car better
+            found = cars.identify(fix["name"], r["make"])
+            r["make"], r["model"] = found if found[1] else (found[0] or r["make"], r["model"])
         if fix.get("photos") == []:  # none of the pictures shows the model
             r["pictures"], r["chase"] = [], []
         if fix and "same_as" not in fix:

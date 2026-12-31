@@ -7,7 +7,7 @@ BRANDS = {
                 "types": ["Regular", "Limited edition", "Special edition", "Exclusive", "Event exclusive", "Dinner car", "Gift car (not for sale)", "Charity car", "OEM and dealer model", "Custom build"]},
     "Tarmac Works": {"id": "tarmac", "ranges": ["HOBBY64", "HOBBY64+", "GLOBAL64", "ROAD64", "COLLAB64", "TRUCKS64", "HOBBY43", "HOBBY18"],
                      "types": ["Regular", "Special edition", "Exclusive", "Event model", "Dinner car", "Members only"]},
-    "Pop Race": {"id": "poprace", "ranges": ["Regular releases", "Limited editions", "Special editions", "Exclusives", "Event exclusives", "Dinner cars", "Enigma", "Dark Chrome", "TS Exclusives", "Convention series"],
+    "Pop Race": {"id": "poprace", "ranges": ["Regular releases", "Limited editions", "Special editions", "Exclusives", "Event exclusives", "Dinner cars", "Enigma", "Dark Chrome", "TS Exclusives", "Convention series", "WORKS"],
                  "types": ["Regular", "Limited edition", "Special edition", "Exclusive", "Event exclusive", "Dinner car"]},
     "Almost Real": {"id": "almostreal", "ranges": ["AR Box 1:64", "Kaizo 1:64", "Almost Real 1:43", "Almost Real 1:18"],
                     "types": ["Regular", "Limited edition", "Exclusive", "Event exclusive"]},
@@ -58,7 +58,7 @@ def range_of(brand, code, name, lines, groups):
             return "OEM models"
         return "James Bond 007" if "007 Movie Car" in groups or re.search(r"\b007\b|james bond", name, re.I) else None
     if brand == "Tarmac Works":
-        if re.match(r"T64(?:S|MC|K)-|JC64|TG-", code):
+        if re.match(r"T64(?:S|MC|K)-|JC64|CWB64|TG-", code):
             return "COLLAB64"
         for prefix, line in (("T64G", "GLOBAL64"), ("T64R", "ROAD64"), ("T64T", "TRUCKS64"), ("T64P", "HOBBY64+"), ("T43", "HOBBY43"), ("T18", "HOBBY18")):
             if code.startswith(prefix):
@@ -66,6 +66,8 @@ def range_of(brand, code, name, lines, groups):
         said = " ".join(lines).upper()
         return "COLLAB64" if "COLLAB64" in said else "HOBBY64"
     if brand == "Pop Race":
+        if code.startswith("W640") or re.match(r"works\b", name, re.I):
+            return "WORKS"
         return {"PRE": "Enigma", "PRDC": "Dark Chrome", "PRT": "TS Exclusives", "PRB": "Convention series"}.get(re.match(r"[A-Z]+", code or "X")[0])
     return "Kaizo 1:64" if code.startswith("6K") else {"4": "Almost Real 1:43", "8": "Almost Real 1:18"}.get(code[:1], "AR Box 1:64")
 
@@ -102,7 +104,7 @@ def partners_of(brand, code, titles, notes):
     """Names in a title count. A wiki's note only counts when it reads like a joint release ("MINI GT x TARMAC")."""
     words = titles + " | " + " | ".join(n for n in notes if re.search(r"\sx\s|×|exclusive", n, re.I))
     found = [name for name, pattern in PARTNERS if name != brand and pattern.search(words)]
-    for prefix, name in (("KHMG", "Kaido House"), ("BBR", "BBR Models"), ("T64S", "Schuco"), ("T64MC", "Minichamps"), ("T64K", "Kyosho"), ("JC64", "J Collection"), ("TG-", "GreenLight"), ("PRE", "Enigma"), ("PRT", "Tokyo Station"), ("PA64", "PARA64"), ("BM64", "BM Creations")):
+    for prefix, name in (("KHMG", "Kaido House"), ("BBR", "BBR Models"), ("T64S", "Schuco"), ("T64MC", "Minichamps"), ("T64K", "Kyosho"), ("JC64", "J Collection"), ("CWB64", "Curitiba64"), ("TG-", "GreenLight"), ("PRE", "Enigma"), ("PRT", "Tokyo Station"), ("PA64", "PARA64"), ("BM64", "BM Creations")):
         if code.startswith(prefix) and name not in found:
             found.insert(0, name)
     return found

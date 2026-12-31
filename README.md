@@ -12,7 +12,7 @@ Its page notes what is not confirmed yet and where release dates differ. The sou
 | --- | --- | --- |
 | MINI GT | Regular releases, limited and special editions, exclusives, event, dinner, gift and charity cars, OEM models, Kaido House, James Bond 007, BBR × MINI GT, Qube Carz, sets, custom builds | Regular, limited, special, exclusive, event, dinner, gift (not for sale), charity, OEM and dealer, custom |
 | Tarmac Works | HOBBY64, HOBBY64+, GLOBAL64, ROAD64, COLLAB64, TRUCKS64, HOBBY43, HOBBY18 | Regular, special, exclusive, event model, dinner car, members only |
-| Pop Race | Regular releases, limited and special editions, exclusives, event and dinner cars, Enigma, Dark Chrome, TS Exclusives, convention series | Regular, limited, special, exclusive, event, dinner |
+| Pop Race | Regular releases, limited and special editions, exclusives, event and dinner cars, Enigma, Dark Chrome, TS Exclusives, convention series, WORKS | Regular, limited, special, exclusive, event, dinner |
 | Almost Real | AR Box 1:64, Kaizo 1:64, Almost Real 1:43, Almost Real 1:18 | Regular, limited, exclusive, event |
 
 Joint releases (Tarmac Works × MINI GT, BBR × Almost Real, Schuco, Minichamps …) appear under both brands and in the Collaboration filter.

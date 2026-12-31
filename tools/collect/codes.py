@@ -18,12 +18,14 @@ _MINI = re.compile(r"(?<![A-Z0-9])(MGT)?(KHMGT?|KHC|MGTS|MGTAC|MGTOM|MGT|QZ)[\s-
                    r"((?:-(?:007[A-Z]{0,2}|PV|CASE[\w-]*|\d{1,3}|LB|DAMAGED))*)", re.I)
 _BBR = re.compile(r"\bBBR(?:[A-Z]{3})?[\s-]?(64\d{3})\b|\bBBR\s*Models?\b[^#\d]{0,12}#(?:64)?(\d{2,3})\b", re.I)
 _MINI_HASH = re.compile(r"\bMINI[\s-]?GT\s+(?:(?:BLISTER|BOX)(?:\s+PACK(?:AGING)?)?\s*)?(?:NO\.?\s*)?(#?)\s?(\d{1,4})(?![\d/:.])", re.I)
-_KAIDO_HASH = re.compile(r"\bKAIDO[\s*]*(?:HOUSE)?(?:\s*(?:X|×)\s*MINI\s?GT)?(?:\s*1[:/]64)?\s*#?\s?(\d{3})(?![\d/:])", re.I)
+_KAIDO_HASH = re.compile(r"\bKAIDO[\s*]*(?:HOUSE)?(?:\s*(?:X|×)\s*MINI\s?GT)?(?:\s*1[:/]64)?\s*#?\s?(?!510\b)(\d{3})(?![\d/:])", re.I)  # "Kaido 510 Wagon" is the Datsun, not a number
 _POP = re.compile(r"(?<![A-Z0-9])(PR64|PRDC|PRCC|PRBB|PRSS|PRE|PRT|PRB)[\s-]?(\d{1,4})(?!\d)(?:-?(CHASE|C|WH)(?![A-Z0-9]))?", re.I)
-_POP_LONG = re.compile(r"(?<![A-Z0-9])(PR64-(?:850|[A-Z]+[0-9]*[A-Z]*[0-9]*)-[A-Z0-9]+(?:-[A-Z]{2,})?)(?![A-Z0-9])", re.I)
-_POP_BM = re.compile(r"(?<![A-Z0-9])(BM64[AB]\d{4}(?!\d)|PA64-[A-Z]+-[A-Z0-9]+|PR64R-[A-Z]+-[A-Z0-9]+)", re.I)
+# "PR64-185-GRY": in the first years the middle part was the car (185 = Celica ST185, 86 = AE86, 190 = 190E, 850 = Volvo), not the number 185
+_POP_LONG = re.compile(r"(?<![A-Z0-9])(PR64-(?:850|185(?=-(?:WHT?|GRY|BLK|\d))|(?:86|190)(?=-\d\d[A-Z])|[A-Z]+[0-9]*[A-Z]*[0-9]*)-[A-Z0-9]+(?:-[A-Z]{2,})?)(?![A-Z0-9])", re.I)
+_POP_WORKS = re.compile(r"(?<![A-Z0-9])W64-?0?(0\d{2})(?!\d)", re.I)  # WORKS, Pop Race's second line
+_POP_BM = re.compile(r"(?<![A-Z0-9])(BM64[AB]\d{4}(?!\d)|PR43-[A-Z0-9]+-[A-Z0-9]+|PA64-[A-Z]+-[A-Z0-9]+|PR64R-[A-Z]+-[A-Z0-9]+)", re.I)
 _POP_HASH = re.compile(r"\bPOP[\s-]?RACE\s+#?(\d{3})(?=\s*[-–:])", re.I)
-_TARMAC = re.compile(r"(?<![A-Z0-9])(T64[A-Z]{0,2}|JC64|T43[A-Z]?|T18)[\s-]?(TL\d{3}|F\d{3}|\d{3})[\s-]?([A-Z0-9]{1,12})((?:-(?:B|PV|CHASE|C|BL|\d{1,3}|SET|CASE[\w-]*)(?![A-Z0-9]))*)(?![A-Z0-9])", re.I)
+_TARMAC = re.compile(r"(?<![A-Z0-9])(T64[A-Z]{0,2}|JC64|CWB64|T43[A-Z]?|T18)[\s-]?(TL\d{3}|F\d{3}|\d{3})[\s-]?([A-Z0-9]{1,12})((?:-(?:B|PV|CHASE|C|BL|\d{1,3}|SET|CASE[\w-]*)(?![A-Z0-9]))*)(?![A-Z0-9])", re.I)
 _TARMAC_OLD = re.compile(r"(?<![A-Z0-9-])(T(?:0[1-9]|1[0-9]))-([A-Z0-9]{1,12})(?![A-Z0-9-])", re.I)
 
 
@@ -78,11 +80,13 @@ _XCAR = re.compile(r"(?<![A-Z0-9-])((?:S\d{1,2}-in[A-Z0-9]+)|(?:[SX]\d{1,2}-(?:H
 
 
 def _pop(text, loose):
+    text = re.sub(r"\bPR64-(?=(?:PRE|PRT|PRB|PRDC)\d)", "", text)  # a shop's "PR64-PRE017-CHASE"
     found = [(f"{m[1]}{' (VDX)' if m[2] or 'vdx' in text.lower() else ' (Beijing)' if m[1].lower() == 's19-in88' else ''}", []) for m in _XCAR.finditer(text)]
     for m in _POP_LONG.finditer(text):
         found.append((m[1].upper(), []))
     for m in _POP_BM.finditer(text):
         found.append((m[1].upper(), []))
+    found += [(f"W640{m[1]}", []) for m in _POP_WORKS.finditer(text)]
     rest = _POP_LONG.sub(" ", text)
     for m in _POP.finditer(rest):
         kind, number = m[1].upper(), int(m[2])

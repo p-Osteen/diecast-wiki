@@ -130,6 +130,7 @@ Nissan|Silvia (S15)|\bs[\s-]?15\b
 Nissan|180SX|180\s?sx
 Nissan|Silvia RS-2 HKS|hyper silvia|hiper silvia|silvia rs-?2
 Nissan|Silvia|silvia
+Nissan|Fairlady Z NISMO 380RS (Z33)|\b380\s?rs|nismo 380
 Nissan|Fairlady Z (S30)|s30|fairlady z(?!.*(?:super gt|2022|2023|2024|z34|rz34))|kaido fairlady
 Nissan|350Z|350\s?z
 Nissan|370Z|370\s?z
@@ -311,6 +312,7 @@ Brabus|G-Class|brabus
 Mercedes-Benz|Maybach G 650 Landaulet|landaulet
 Mercedes-Benz|Maybach GLS|maybach.{0,6}gls
 Mercedes-Benz|Maybach S-Class|maybach
+Mercedes-Benz|AMG GLS|\bgls\b
 Mercedes-Benz|G-Class 4x4²|4\s?x\s?4
 Mercedes-Benz|AMG G 63 6x6|6\s?x\s?6
 Mercedes-Benz|AMG G 63|\bg\s?-?6[35]\b|g[- ]?class|g-?wagon|g\s?500
@@ -319,7 +321,7 @@ Mercedes-Benz|AMG ONE|amg one|project one
 Mercedes-Benz|AMG GT R|amg.{0,3}gt\s?r
 Mercedes-Benz|AMG GT|amg.{0,3}gt\b|gt\s?63
 Mercedes-Benz|300 SL|300\s?sl
-Mercedes-Benz|EQS|\beqs
+Mercedes-Benz|EQS|\beqs|\beos 580
 Mercedes-Benz|EQG|\beqg
 Mercedes-Benz|Actros|actros|antos
 Mercedes-Benz|Sprinter|mercedes.{0,8}sprinter
@@ -576,6 +578,7 @@ Hyundai|Staria|staria
 Hyundai|Hyundai|hyundai
 Kia|EV / Stinger|\bkia\b
 Hongqi|Hongqi|hongqi
+Yangwang|U7|yangwang u7
 Yangwang|U9|yangwang|\bu9x?\b
 NIO|EP9|\bep\s?9\b|\bnio\b
 Western Star|49X|western star|49x
@@ -603,7 +606,8 @@ Jaguar|XKR|xkr
 Volkswagen|T6 Transporter|\bt\s?6\b|transporter
 Mazda|RX-2 LB-Super Silhouette|rx-?2
 BMW|7 Series|7[- ]series|750li
-BMW|3 Series (E90)|e90|3[- ]series
+BMW|3 Series (E90)|e90
+BMW|3 Series|3[- ]series
 BMW|Isetta|lsetta
 BMW|320i|320\s?i
 Ferrari|SF23|sf\s?23
@@ -615,6 +619,9 @@ Nissan|LB-Super Silhouette Silvia (S15)|super silhouette 15
 Nissan|Pandem Skyline "Pocket Bunny"|pocket bunny
 Mazda|RE-Amemiya RX-7 "Super G"|super g\b
 Tuk-Tuk|Auto rickshaw|tuk-?tuk
+BMW|328 Hommage|328 hommage
+BMW|2002 Hommage|2002 hommage
+Firefly|Firefly|firefly
 """
 
 RULES = []
@@ -630,7 +637,7 @@ _NAMED = [(make, re.compile(r"\b(?:" + words + r")\b", re.I)) for make, words in
     "Red Bull Racing": "red bull racing|oracle red bull", "AlphaTauri / RB": "alphatauri|vcarb", "Pagani": "pagani", "Koenigsegg": "koenigsegg", "Bugatti": "bugatti", "Chevrolet": "chevrolet|corvette",
     "Cadillac": "cadillac", "Ford": "ford", "Lincoln": "lincoln", "Dodge": "dodge", "Jaguar": "jaguar", "Land Rover": "land rover|range rover", "Lancia": "lancia", "Alfa Romeo": "alfa romeo",
     "Peugeot": "peugeot", "Renault": "renault", "Citroën": "citro[eë]n", "Volvo": "volvo", "Saab": "saab", "Opel": "opel", "Hyundai": "hyundai", "RUF": "ruf", "Lotus": "lotus", "Fiat": "fiat",
-    "Hongqi": "hongqi", "Yangwang": "yangwang", "NIO": "nio", "Hino": "hino", "Shelby": "shelby cobra", "Kimera": "kimera"}.items()]
+    "Hongqi": "hongqi", "Yangwang": "yangwang", "NIO": "nio", "Hino": "hino", "Shelby": "shelby cobra", "Kimera": "kimera", "Western Star": "western star", "Scania": "scania"}.items()]
 
 
 SISTERS = [{"Nissan", "Datsun"}, {"Honda", "Acura"}, {"Ford", "Shelby"}, {"Toyota", "Lexus"}, {"Porsche", "RUF"}, {"Mercedes-Benz", "Brabus"}, {"Fiat", "Abarth"}, {"Lancia", "Kimera"}, {"Porsche", "Toyota"}]
@@ -638,10 +645,12 @@ SISTERS = [{"Nissan", "Datsun"}, {"Honda", "Acura"}, {"Ford", "Shelby"}, {"Toyot
 
 def identify(name, hint=""):
     """('Porsche', '911 (992) GT3 R') for a product name; empty strings when unknown."""
-    name = re.sub(r"[★☆*]", " ", name).replace("‑", "-")
+    name = re.sub(r"#\s?\d{1,3}\b", " ", name)  # a race number: "#918" is no 918 Spyder
+    name = re.sub(r"\bporsche (?:centrum|centre|zentrum)\b", " ", re.sub(r"[★☆*]", " ", name).replace("‑", "-"), flags=re.I)  # a dealer, not the car
     named = [make for make, words in _NAMED if words.search(name)]
-    if "Brabus" in named:
-        named = ["Brabus"]
+    for first in ("Brabus", "Western Star", "Scania"):  # the tuner, and the truck that carries another car
+        if first in named:
+            named = [first]
     for make, model, pattern in RULES:
         if (not named or make in named) and pattern.search(name):
             return make, model
