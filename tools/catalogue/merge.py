@@ -489,7 +489,7 @@ def merge(rows):
         for k in [k for k, (one, group) in made.items() if one["confirmed"] == 1 and all(rank(r) == 6 for r in group) and brand != "Almost Real"]:  # there one digit is another colour
             one, group = made[k]
             tail = re.sub(r"^(?:T64[A-Z]{0,2}|JC64)", "", k)
-            twins = [o for o, (other, _) in made.items() if o != k and other["confirmed"] >= 1 and (brand == "Tarmac Works" and re.sub(r"^(?:T64[A-Z]{0,2}|JC64)", "", o) == tail or len(o) == len(k) and sum(a != b for a, b in zip(o, k)) == 1 and re.search(r"\d*$", o)[0] == re.search(r"\d*$", k)[0] or re.fullmatch(re.escape(o) + r"(?:01|\d|WH)", k))
+            twins = [o for o, (other, _) in made.items() if o != k and other["confirmed"] >= 1 and (brand == "Tarmac Works" and re.sub(r"^(?:T64[A-Z]{0,2}|JC64)", "", o) == tail or len(o) == len(k) and sum(a != b for a, b in zip(o, k)) == 1 and (brand != "Tarmac Works" or re.search(r"\d*$", o)[0] == re.search(r"\d*$", k)[0]) or re.fullmatch(re.escape(o) + r"(?:01|\d|WH)", k))
                      and weights.likeness(one["words"], other["words"]) >= 0.72 and (other["make"], other["model"]) == (one["make"], one["model"]) and same_colour(tokens(one["name"]), tokens(other["name"]), True)]
             if len(twins) == 1:
                 for r in group:

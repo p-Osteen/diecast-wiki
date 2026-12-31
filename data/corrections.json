@@ -906,5 +906,21 @@
  "T64-084-25NUR33": {
   "date": "2026-09-26",
   "why": "first sold at the Indonesia Diecast Expo, 26-27 September 2026 (Tarmac's poster)"
+ },
+ "minigt-shell-hong-kong-exclusive-land-rover-defender-110-264": {
+  "same_as": "MGT00264",
+  "why": "the same car under another shop's wording"
+ },
+ "tarmac-nissan-gt-r-nismo-gt3-black-taiwan-7-eleven-exclusive": {
+  "same_as": "T64-035-711D",
+  "why": "the same car under another shop's wording"
+ },
+ "830401": {
+  "name": "Bentley Continental GT3-R 2015 White",
+  "why": "name tidied"
+ },
+ "almostreal-18-bmw-isetta-with-ski-trailer-set-orange": {
+  "same_as": "630301001",
+  "why": "AR Box #18 is 630301001"
  }
 }
